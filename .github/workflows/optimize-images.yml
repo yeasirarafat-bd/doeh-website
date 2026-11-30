@@ -1,0 +1,34 @@
+name: Optimize images
+
+on:
+  push:
+    branches: [staging/doeh-pages, main]
+    paths: ['assets/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install image tool
+        run: npm install --no-save sharp
+      - name: Optimize images
+        run: node scripts/optimize-images.mjs assets
+      - name: Commit the smaller files
+        run: |
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git config user.name "DOEH image optimizer"
+            git config user.email "actions@users.noreply.github.com"
+            git add assets
+            git commit -m "Media: optimize images"
+            git push
+          else
+            echo "No changes to commit."
+          fi
