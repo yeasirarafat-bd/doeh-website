@@ -5,9 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+  <link rel="stylesheet" href="/admin/cms.css">
   <title>DOEH Content Manager</title>
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
+  <script>
+  /* Live previews: show editors how each item will look on the website. */
+  (function(){
+    if(!window.CMS)return;
+    var h=window.h,createClass=window.createClass;
+    CMS.registerPreviewStyle('/admin/preview.css');
+    function items(props){var v=props.entry.getIn(['data','items']);return v?v.toJS():[];}
+    function img(props,p){if(!p)return null;try{var a=props.getAsset(p);return a?String(a):p;}catch(e){return p;}}
+    function fmtDate(d){var m=String(d||'').split('-');if(m.length<3)return d||'';var names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return (+m[2])+' '+names[(+m[1])-1]+' '+m[0];}
+    function chip(it){
+      if(it.status==='draft')return h('span',{className:'pv-chip pv-draft'},'Draft: hidden on the website');
+      if(it.status==='archived')return h('span',{className:'pv-chip pv-arch'},'Archived: hidden on the website');
+      return null;
+    }
+    function altWarn(it){return (it.image&&!it.imageAlt)?h('span',{className:'pv-chip pv-warn'},'Add a photo description'):null;}
+    var News=createClass({render:function(){
+      var self=this,list=items(this.props);
+      return h('div',{className:'pv'},
+        h('p',{className:'pv-note'},'Preview: how stories look on the News page'),
+        list.length?h('div',{className:'pv-grid'},list.map(function(it,i){
+          var src=img(self.props,it.image);
+          return h('article',{key:i,className:'pv-card'+(it.status!=='published'?' pv-dim':'')},
+            src?h('img',{className:'pv-img',src:src,alt:''}):null,
+            h('div',{className:'pv-body'},
+              h('div',{className:'pv-meta'},h('span',{className:'pv-tag'},it.category||'Category'),h('span',{className:'pv-date'},fmtDate(it.date))),
+              h('h3',{className:'pv-title'},it.title||'Untitled story'),
+              it.summary?h('p',{className:'pv-sum'},it.summary):null,
+              it.linkText&&it.link?h('span',{className:'pv-link'},it.linkText):null,
+              chip(it),altWarn(it)));
+        })):h('p',{className:'pv-empty'},'No stories yet. Use Add story.'));
+    }});
+    var Events=createClass({render:function(){
+      var self=this,list=items(this.props);
+      return h('div',{className:'pv'},
+        h('p',{className:'pv-note'},'Preview: how events look on the News and Events page'),
+        list.length?h('div',{className:'pv-col'},list.map(function(it,i){
+          var m=String(it.date||'').split('-'),names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          var src=img(self.props,it.image);
+          return h('article',{key:i,className:'pv-event'+(it.status!=='published'?' pv-dim':'')},
+            h('div',{className:'pv-badge'},h('b',null,m[2]||'--'),h('span',null,names[(+m[1])-1]||''),h('i',null,m[0]||'')),
+            h('div',{className:'pv-body'},
+              h('h3',{className:'pv-title'},it.title||'Untitled event'),
+              (it.time||it.venue)?h('p',{className:'pv-time'},[it.time,it.venue].filter(Boolean).join('  |  ')):null,
+              it.summary?h('p',{className:'pv-sum'},it.summary):null,
+              src?h('img',{className:'pv-img pv-small',src:src,alt:''}):null,
+              chip(it),altWarn(it)));
+        })):h('p',{className:'pv-empty'},'No events yet. Use Add event.'));
+    }});
+    var Partners=createClass({render:function(){
+      var self=this,list=items(this.props);
+      return h('div',{className:'pv'},
+        h('p',{className:'pv-note'},'Preview: the sliding strip on the Home page'),
+        list.length?h('div',{className:'pv-logos'},list.map(function(it,i){
+          var src=img(self.props,it.logo);
+          return h('div',{key:i,className:'pv-logo'+(it.status==='hidden'?' pv-dim':'')},
+            src?h('img',{src:src,alt:it.name||''}):h('span',null,it.name||'Logo'),
+            it.status==='hidden'?h('em',null,'Hidden'):null);
+        })):h('p',{className:'pv-empty'},'No organizations yet. The strip stays hidden until you add one.'));
+    }});
+    CMS.registerPreviewTemplate('stories',News);
+    CMS.registerPreviewTemplate('events',Events);
+    CMS.registerPreviewTemplate('partners',Partners);
+  })();
+  </script>
+  <a class="doeh-guide" href="/admin/help.html" target="_blank" rel="noopener">CMS guide</a>
 </body>
 </html>
