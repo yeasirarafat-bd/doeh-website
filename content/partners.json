@@ -77,6 +77,12 @@
       "name": "Bangladesh Medical Research Council ",
       "logo": "/assets/partners/bmrc.png",
       "link": "https://www.bmrcbd.org/"
+    },
+    {
+      "status": "published",
+      "name": "Universiti Sains Malaysia",
+      "link": "https://www.usm.my/",
+      "logo": "/assets/partners/universiti-sains-malaysia.png"
     }
   ]
 }
