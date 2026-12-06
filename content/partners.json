@@ -59,6 +59,12 @@
       "link": "https://unsung.tech/",
       "name": "Unsung Heroes",
       "logo": "/assets/partners/unsung-heroes.jpg"
+    },
+    {
+      "status": "published",
+      "link": "https://noshtri.dife.gov.bd/",
+      "name": "NOSHTRI (National Occupational Safety and Health Training and Research Institute)",
+      "logo": "/assets/partners/logo-noshtri.jpg"
     }
   ]
 }
