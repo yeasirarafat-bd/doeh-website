@@ -23,6 +23,12 @@
       "name": "Institution of Occupational Safety and Health",
       "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
       "link": "https://iosh.com/"
+    },
+    {
+      "status": "published",
+      "name": "Sun Moon University",
+      "link": "https://lily.sunmoon.ac.kr/MainDefault3.aspx",
+      "logo": "/assets/partners/161315_sunmoon-university.avif"
     }
   ]
 }
