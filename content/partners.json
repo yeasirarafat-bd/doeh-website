@@ -71,6 +71,12 @@
       "logo": "/assets/partners/probha-aurora.jpg",
       "name": "Probha Aurora",
       "link": "https://www.probhaaurora.com/"
+    },
+    {
+      "status": "published",
+      "name": "Bangladesh Medical Research Council ",
+      "logo": "/assets/partners/bmrc.png",
+      "link": "https://www.bmrcbd.org/"
     }
   ]
 }
