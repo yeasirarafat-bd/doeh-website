@@ -14,15 +14,21 @@
     },
     {
       "status": "published",
+      "name": "Institution of Occupational Safety and Health",
+      "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
+      "link": "https://iosh.com/"
+    },
+    {
+      "status": "published",
       "name": "DIFE",
       "logo": "/assets/partners/dife_logo.png",
       "link": "https://dife.gov.bd/"
     },
     {
       "status": "published",
-      "name": "Institution of Occupational Safety and Health",
-      "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
-      "link": "https://iosh.com/"
+      "name": "University of Southern Denmark",
+      "link": "https://www.sdu.dk/en/",
+      "logo": "/assets/partners/images-3-.png"
     },
     {
       "status": "published",
@@ -38,9 +44,9 @@
     },
     {
       "status": "published",
-      "name": "University of Southern Denmark",
-      "link": "https://www.sdu.dk/en/",
-      "logo": "/assets/partners/images-3-.png"
+      "name": "PSDRI",
+      "link": "https://psd-ri.com/",
+      "logo": "/assets/partners/psdri-with-text-logo-final-logo-scaled-1-768x234.png"
     }
   ]
 }
