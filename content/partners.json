@@ -35,6 +35,12 @@
       "name": "Deutsche Gesellschaft für Internationale Zusammenarbeit",
       "link": "https://www.giz.de/en",
       "logo": "/assets/partners/images-2-.png"
+    },
+    {
+      "status": "published",
+      "name": "University of Southern Denmark",
+      "link": "https://www.sdu.dk/en/",
+      "logo": "/assets/partners/images-3-.png"
     }
   ]
 }
