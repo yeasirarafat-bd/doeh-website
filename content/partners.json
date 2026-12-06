@@ -65,6 +65,12 @@
       "link": "https://noshtri.dife.gov.bd/",
       "name": "NOSHTRI (National Occupational Safety and Health Training and Research Institute)",
       "logo": "/assets/partners/logo-noshtri.jpg"
+    },
+    {
+      "status": "published",
+      "logo": "/assets/partners/probha-aurora.jpg",
+      "name": "Probha Aurora",
+      "link": "https://www.probhaaurora.com/"
     }
   ]
 }
