@@ -17,6 +17,12 @@
       "name": "DIFE",
       "logo": "/assets/partners/dife_logo.png",
       "link": "https://dife.gov.bd/"
+    },
+    {
+      "status": "published",
+      "name": "Institution of Occupational Safety and Health",
+      "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
+      "link": "https://iosh.com/"
     }
   ]
 }
