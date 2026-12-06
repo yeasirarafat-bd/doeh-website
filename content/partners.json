@@ -47,6 +47,12 @@
       "name": "PSDRI",
       "link": "https://psd-ri.com/",
       "logo": "/assets/partners/psdri-with-text-logo-final-logo-scaled-1-768x234.png"
+    },
+    {
+      "status": "published",
+      "name": "Db Hse International",
+      "link": "https://dbhseinternational.com/",
+      "logo": "/assets/partners/dbhse.webp"
     }
   ]
 }
