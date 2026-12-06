@@ -11,6 +11,12 @@
       "name": "International Labour Organization",
       "link": "https://www.ilo.org/",
       "logo": "/assets/partners/images-1-.png"
+    },
+    {
+      "status": "published",
+      "name": "DIFE",
+      "logo": "/assets/partners/dife_logo.png",
+      "link": "https://dife.gov.bd/"
     }
   ]
 }
