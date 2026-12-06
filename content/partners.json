@@ -29,6 +29,12 @@
       "name": "Sun Moon University",
       "link": "https://lily.sunmoon.ac.kr/MainDefault3.aspx",
       "logo": "/assets/partners/161315_sunmoon-university.avif"
+    },
+    {
+      "status": "published",
+      "name": "Deutsche Gesellschaft für Internationale Zusammenarbeit",
+      "link": "https://www.giz.de/en",
+      "logo": "/assets/partners/images-2-.png"
     }
   ]
 }
