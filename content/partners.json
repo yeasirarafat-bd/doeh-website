@@ -53,6 +53,12 @@
       "name": "Db Hse International",
       "link": "https://dbhseinternational.com/",
       "logo": "/assets/partners/dbhse.webp"
+    },
+    {
+      "status": "published",
+      "link": "https://unsung.tech/",
+      "name": "Unsung Heroes",
+      "logo": "/assets/partners/unsung-heroes.jpg"
     }
   ]
 }
