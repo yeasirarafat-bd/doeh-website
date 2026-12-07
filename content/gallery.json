@@ -1,3 +1,12 @@
 {
-  "items": []
+  "items": [
+    {
+      "status": "published",
+      "category": "Fieldwork",
+      "title": "Berger Paints Bangladesh",
+      "description": "As part of our ongoing field-visit program, the Department of Occupational and Environmental Health at Bangladesh University of Health Sciences brought a new cohort to Berger Paints Bangladesh in Savar for their first industrial tour. Following a safety briefing and boot fitting, Asiqur Rahman and Abid Shahariyar led a floor tour covering PPE, emergency systems, dust collectors, and static discharge controls. Students examined a Zero Liquid Discharge Effluent Treatment Plant using biological treatment to reuse water for gardening and flushing, alongside ABB and Siemens temperature-control systems supported by ISO standards and HIRA. A closing discussion on AI in safety, ergonomics, and workforce-scale compliance tied industrial practice back to classroom training.",
+      "cover": "/assets/gallery/1.webp",
+      "date": "2026-07-13"
+    }
+  ]
 }
