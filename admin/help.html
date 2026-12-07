@@ -22,6 +22,7 @@ ol,ul{margin:.4rem 0 .2rem;padding-left:1.3rem}li{margin:.3rem 0}
 .note{background:var(--pale);border-left:5px solid var(--t);padding:.7rem 1rem;border-radius:10px;margin:.8rem 0 .2rem}
 a{color:var(--g);font-weight:600}
 code{background:#eef4f0;padding:.1rem .4rem;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.imgtable{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.95rem}.imgtable th,.imgtable td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}.imgtable th{color:var(--g2);font-weight:700}
 </style>
 </head>
 <body>
@@ -105,6 +106,21 @@ code{background:#eef4f0;padding:.1rem .4rem;border-radius:6px;font-size:.92em}
 <li><b>A photo looks missing:</b> wait a minute for it to finish uploading, then reload.</li>
 <li><b>Anything else:</b> message the site owner with a screenshot.</li>
 </ul>
+</section>
+
+<section>
+<h2>9. Image sizes and where they go</h2>
+<p>Use the shape and folder shown for each type, so the Media library stays easy to search. Until automatic shrinking is switched on, please resize large camera photos to about 2 MB or less before uploading. The table shows the size the website will keep.</p>
+<div class="tw"><table class="imgtable">
+<tr><th>Use</th><th>Shape</th><th>Folder</th><th>Largest size saved</th></tr>
+<tr><td>Faculty and leadership photo</td><td>Portrait, 3 by 4</td><td><code>assets/faculty</code>, <code>assets/leadership</code></td><td>800 px</td></tr>
+<tr><td>Partner logo</td><td>Fits a fixed frame. Never cropped.</td><td><code>assets/partners</code></td><td>600 px</td></tr>
+<tr><td>News or event photo</td><td>Wide, 16 by 9</td><td><code>assets/news</code>, <code>assets/events</code></td><td>1600 px</td></tr>
+<tr><td>Gallery album cover</td><td>4 by 3</td><td><code>assets/gallery/&lt;album&gt;</code></td><td>1200 px</td></tr>
+<tr><td>Gallery photo</td><td>Keeps its own shape</td><td><code>assets/gallery/&lt;album&gt;</code></td><td>1800 px</td></tr>
+<tr><td>Page hero</td><td>Wide banner</td><td><code>assets/hero</code></td><td>2400 px</td></tr>
+</table></div>
+<div class="note">Every photo needs a short description (alt text). It is read aloud by screen readers and shown when a photo cannot load.</div>
 </section>
 
 </main>
