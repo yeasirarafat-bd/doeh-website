@@ -192,3 +192,58 @@ collections:
                   - {label: "Show", value: published}
                   - {label: "Hide", value: hidden}
                 default: published
+
+  - name: gallery
+    label: Gallery
+    label_singular: Album
+    description: "Albums of photos for the Gallery page. Each photo is placed where it should appear: the Gallery, Home, Academics, or Alumni. Hidden albums stay out of the website."
+    icon: photo_library
+    files:
+      - name: gallery
+        label: Gallery albums
+        file: content/gallery.json
+        media_folder: /assets/gallery
+        public_folder: /assets/gallery
+        fields:
+          - label: Albums
+            label_singular: Album
+            name: items
+            widget: list
+            collapsed: true
+            summary: "{{fields.status}} | {{fields.date}} | {{fields.title}}"
+            fields:
+              - {label: Album title, name: title, widget: string, hint: "Short and clear, for example: Convocation 2024."}
+              - {label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}
+              - {label: Category, name: category, widget: select, options: [Convocation, Fieldwork, Classroom and Lab, Event, Campus, Field practice], hint: "Used to group albums on the Gallery page."}
+              - {label: Description, name: description, widget: text, required: false, hint: "One or two sentences about the album."}
+              - {label: Cover photo, name: cover, widget: image, hint: "Shown on the album card. Pick one of the photos below, or upload a new one."}
+              - {label: Cover description, name: coverAlt, widget: string, required: false, hint: "Required when you add a cover photo."}
+              - label: Show album
+                name: status
+                widget: select
+                options:
+                  - {label: "Shown on the website", value: published}
+                  - {label: "Hidden (saved, not shown)", value: hidden}
+                default: published
+              - label: Photos
+                label_singular: Photo
+                name: photos
+                widget: list
+                collapsed: true
+                summary: "{{fields.caption}}"
+                hint: "Drag to change the order. Every photo needs a description for screen readers."
+                fields:
+                  - {label: Photo, name: image, widget: image}
+                  - {label: Description (alt text), name: alt, widget: string, hint: "Describe what the photo shows, for example: Students at the OSH conference, Dhaka."}
+                  - {label: Caption, name: caption, widget: string, required: false}
+                  - label: Show this photo on
+                    name: showOn
+                    widget: select
+                    multiple: true
+                    required: false
+                    options:
+                      - {label: "Gallery page", value: gallery}
+                      - {label: "Home page", value: home}
+                      - {label: "Academics page", value: academics}
+                      - {label: "Alumni page", value: alumni}
+                    default: [gallery]
