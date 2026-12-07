@@ -320,30 +320,12 @@ body{margin:0;font-family:'Outfit',sans-serif;background:var(--offwhite);color:v
 </footer>
 <script src="js/main.js?v=20261101"></script>
 <script>
-(function(){
-  /* ============ ADD YOUR PHOTOS HERE ============
-     Upload each photo to assets/gallery/<book>/ and add one line to that book's photos list, like this:
-     {src:'assets/gallery/fieldwork/01.jpg', title:'Noise survey at a worksite', text:'Students measure noise levels during a field training day.'},
-     Empty books render as editorial covers until real photos are supplied. Videos can be injected through window.DOEH_GALLERY_VIDEOS. */
-  var DEFAULT_BOOKS=[
-    {id:'fieldwork',  title:'Fieldwork',  blurb:'Site visits, surveys and field training.',        c:['#0e4526','#1e7a3e'], photos:[
-    ]},
-    {id:'laboratory', title:'Laboratory', blurb:'Hands-on laboratory work and practicals.',        c:['#156030','#27a352'], photos:[
-    ]},
-    {id:'workshops',  title:'Workshops',  blurb:'Trainings, seminars and short courses.',          c:['#0b3a20','#1a6b38'], photos:[
-    ]},
-    {id:'community',  title:'Community',  blurb:'Working with workers and local communities.',     c:['#1e7a3e','#2f9a56'], photos:[
-    ]},
-    {id:'events',     title:'Events',     blurb:'Orientations, celebrations and department days.', c:['#0e4526','#1a6b38'], photos:[
-    ]},
-    {id:'alumni',     title:'Alumni',     blurb:'Our graduates, then and now.',                    c:['#156030','#1e7a3e'], photos:[
-    ]}
-  ];
-  var DEFAULT_VIDEOS=[];
-  var BOOKS=Array.isArray(window.DOEH_GALLERY_BOOKS)?window.DOEH_GALLERY_BOOKS:DEFAULT_BOOKS;
-  var VIDEOS=Array.isArray(window.DOEH_GALLERY_VIDEOS)?window.DOEH_GALLERY_VIDEOS:DEFAULT_VIDEOS;
-  /* ============================================== */
+function DOEH_GALLERY_INIT(){
+  /* Photos and albums come from content/gallery.json, managed in the CMS (Gallery).
+     The loader at the end of this script fills window.DOEH_GALLERY_BOOKS before this runs. */
 
+  var BOOKS=Array.isArray(window.DOEH_GALLERY_BOOKS)?window.DOEH_GALLERY_BOOKS:[];
+  var VIDEOS=Array.isArray(window.DOEH_GALLERY_VIDEOS)?window.DOEH_GALLERY_VIDEOS:[];
   var $=function(i){return document.getElementById(i)};
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
   var LOGO='assets/doeh-logo-icon.png',LOGO_ERR=" onerror=\"this.style.display='none'\"";
@@ -443,6 +425,48 @@ body{margin:0;font-family:'Outfit',sans-serif;background:var(--offwhite);color:v
     else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copied')},function(){done('Copy the address from your browser')})}
     else{done('Copy the address from your browser')}
   });
+}
+
+/* ---------- Loader: builds the books from the CMS data ---------- */
+(function(){
+  var MAP={
+    'Fieldwork':          {id:'fieldwork',       title:'Fieldwork',          blurb:'Site visits, surveys and field training.',          c:['#0e4526','#1e7a3e']},
+    'Classroom and Lab':  {id:'laboratory',       title:'Classroom and Lab',  blurb:'Hands-on laboratory work and practicals.',          c:['#156030','#27a352']},
+    'Convocation':        {id:'convocation',      title:'Convocation',        blurb:'Graduation and celebration days.',                  c:['#0b3a20','#1a6b38']},
+    'Event':              {id:'events',           title:'Events',             blurb:'Orientations, celebrations and department days.',   c:['#0e4526','#1a6b38']},
+    'Campus':             {id:'campus',           title:'Campus',             blurb:'Life on the BUHS campus.',                          c:['#1e7a3e','#2f9a56']},
+    'Field practice':     {id:'field-practice',   title:'Field practice',     blurb:'Working with workers and local communities.',       c:['#156030','#1e7a3e']}
+  };
+  function emptyBooks(){
+    var out=[];for(var k in MAP){out.push({id:MAP[k].id,title:MAP[k].title,blurb:MAP[k].blurb,c:MAP[k].c,photos:[]});}
+    return out;
+  }
+  function build(data){
+    var books=emptyBooks();
+    var byId={};books.forEach(function(b){byId[b.id]=b});
+    (data&&data.items?data.items:[]).forEach(function(album){
+      if(album.status!=='published')return;
+      var meta=MAP[album.category];
+      var book=meta?byId[meta.id]:null;
+      if(!book)return;
+      (album.photos||[]).forEach(function(ph){
+        var where=ph.showOn||[];
+        if(where.indexOf('gallery')===-1||!ph.image)return;
+        book.photos.push({
+          src:ph.image,
+          title:ph.caption||album.title||'Photo',
+          text:ph.alt||''
+        });
+      });
+    });
+    return books;
+  }
+  window.DOEH_GALLERY_BOOKS=emptyBooks();
+  fetch('content/gallery.json',{cache:'no-cache'})
+    .then(function(r){if(!r.ok)throw new Error('gallery data '+r.status);return r.json()})
+    .then(function(data){window.DOEH_GALLERY_BOOKS=build(data)})
+    .catch(function(){/* keep the empty books if the data is missing */})
+    .then(function(){DOEH_GALLERY_INIT()});
 })();
 </script>
 <script>
