@@ -1,0 +1,33 @@
+/* DOEH design tokens. Three layers: primitive (raw values), semantic (purpose), component (specific use).
+   Components use semantic or component tokens only. No raw hex values inside components. */
+
+:root {
+  /* Primitive */
+  --green-900: #0e4526;
+  --green-700: #1e7a3e;
+  --green-500: #1D9E75;
+  --white: #ffffff;
+  --mist: #f3f8f4;
+  --ink: #1b2a20;
+
+  /* Semantic */
+  --color-brand: var(--green-700);
+  --color-brand-strong: var(--green-900);
+  --color-surface: var(--white);
+  --color-surface-soft: var(--mist);
+  --color-text: var(--ink);
+  --color-focus-light: var(--green-900);      /* focus ring on light surfaces */
+  --color-focus-dark-inner: var(--white);     /* double ring on dark bands */
+  --color-focus-dark-outer: var(--green-500);
+
+  /* Component */
+  --album-cover-ratio: 4 / 3;
+  --logo-frame-w: 180px;
+  --logo-frame-h: 84px;
+  --block-gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-light);
+  outline-offset: 2px;
+}
