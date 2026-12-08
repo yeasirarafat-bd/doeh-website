@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Gallery | DOEH, BUHS</title>
 <meta name="description" content="Photo books from the Department of Occupational and Environmental Health at Bangladesh University of Health Sciences: fieldwork, laboratory training, workshops, community work and events."/>
-<link rel="canonical" href="https://doeh-buhs.ac/gallery.html"/>
+<link rel="canonical" href="https://doeh.buhs.ac.bd/gallery.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DOEH, BUHS"/>
 <meta property="og:title" content="Gallery | DOEH, BUHS"/>
 <meta property="og:description" content="Photo books from the Department of Occupational and Environmental Health at Bangladesh University of Health Sciences: fieldwork, laboratory training, workshops, community work and events."/>
-<meta property="og:url" content="https://doeh-buhs.ac/gallery.html"/>
-<meta property="og:image" content="https://doeh-buhs.ac/assets/logo.png"/>
+<meta property="og:url" content="https://doeh.buhs.ac.bd/gallery.html"/>
+<meta property="og:image" content="https://doeh.buhs.ac.bd/assets/logo.png"/>
 <meta name="twitter:card" content="summary"/>
 <link rel="icon" href="assets/favicon-64.png"/>
 <link rel="stylesheet" href="css/style.css?v=20261101"/>
@@ -188,7 +188,7 @@ body{margin:0;font-family:'Outfit',sans-serif;background:var(--offwhite);color:v
         <div class="nav-item"><a href="research.html">Research</a></div>
         <div class="nav-item"><a href="news.html">News &amp; Events</a></div>
         <div class="nav-item active"><a href="gallery.html">Gallery</a></div>
-        <div class="nav-item"><a href="alumni.html">Alumni</a></div>
+        <div class="nav-item"><a href="alumni.html">Alumni</a></div><div class="nav-item"><a href="faq.html">FAQ</a></div>
       </div>
     </div>
   </div>
@@ -217,7 +217,7 @@ body{margin:0;font-family:'Outfit',sans-serif;background:var(--offwhite);color:v
       <div class="g-art-label g-art-label-a">Observe</div><div class="g-art-label g-art-label-b">Measure</div><div class="g-art-label g-art-label-c">Act</div>
     </div>
   </div>
-  <div class="g-hero-foot"><span>People · practice · place</span><span>Scroll to discover <i>↘</i></span></div>
+  <div class="g-hero-foot"><span>People, practice, place</span><span>Scroll to discover <i>↘</i></span></div>
 </section>
 <div class="g-wrap">
   <section aria-labelledby="g-books-h">
@@ -339,7 +339,7 @@ function DOEH_GALLERY_INIT(){
   function plural(n){return n+(n===1?' photo':' photos')}
   function bookHTML(b,i,big){
     var n=b.photos.length;
-    var cover=b.cover?" has-photo":'';var coverStyle=b.cover?' style=\"--cover-image:url(\''+esc(b.cover).replace(/'/g,'%27')+'\')\"':'';return '<button class=\"bk-item'+(big?' big':'')+'\" type=\"button\" data-b=\"'+i+'\" style=\"--c1:'+b.c[0]+';--c2:'+b.c[1]+'\" aria-label=\"Open the '+esc(b.title)+' book'+(n?', '+plural(n):'')+'\"><span class=\"book\"><span class=\"book-pages\"></span><span class=\"book-cover'+cover+'\"'+coverStyle+'><span class=\"book-in\"><img class=\"book-logo\" src=\"'+LOGO+'\" alt=\"\"'+LOGO_ERR+'/><b>'+esc(b.title)+'</b></span></span></span><span class=\"book-open\">Open the book</span><span class=\"book-meta\">'+(n?plural(n):'Cover only · photos coming soon')+'</span></button>';
+    var cover=b.cover?" has-photo":'';var coverStyle=b.cover?' style=\"--cover-image:url(\''+esc(b.cover).replace(/'/g,'%27')+'\')\"':'';return '<button class=\"bk-item'+(big?' big':'')+'\" type=\"button\" data-b=\"'+i+'\" style=\"--c1:'+b.c[0]+';--c2:'+b.c[1]+'\" aria-label=\"Open the '+esc(b.title)+' book'+(n?', '+plural(n):'')+'\"><span class=\"book\"><span class=\"book-pages\"></span><span class=\"book-cover'+cover+'\"'+coverStyle+'><span class=\"book-in\"><img class=\"book-logo\" src=\"'+LOGO+'\" alt=\"\"'+LOGO_ERR+'/><b>'+esc(b.title)+'</b></span></span></span><span class=\"book-open\">Open the book</span><span class=\"book-meta\">'+(n?plural(n):'Cover only, photos coming soon')+'</span></button>';
   }
   function draw(){
     tabsEl.innerHTML=[{id:'all',title:'All',n:total()}].concat(BOOKS.map(function(b){return {id:b.id,title:b.title,n:b.photos.length}})).map(function(t){return '<button class="g-tab" type="button" data-c="'+t.id+'" aria-pressed="'+(t.id===cat)+'">'+esc(t.title)+(t.n?'<span>'+t.n+'</span>':'')+'</button>'}).join('');
@@ -390,7 +390,7 @@ function DOEH_GALLERY_INIT(){
     return '<div class="bk-page"><div class="bk-img"><img src="'+esc(x.src)+'" alt="'+esc(x.title||book.title)+'"/></div><div class="bk-txt">'+no+(x.title?'<h3 class="bk-h">'+esc(x.title)+'</h3>':'')+(x.text?'<p class="bk-p">'+esc(x.text)+'</p>':'')+'</div></div>';
   }
   function stripHTML(){strip.innerHTML=pages.map(function(pg,i){var label=pg.t==='cover'?'Cover':(pg.t==='photo'?(pg.x.title||'Photo'):'Soon');var visual=pg.t==='photo'?'<img src="'+esc(pg.x.src)+'" alt=""/>':'<span>'+(pg.t==='cover'?'DOEH':'+' )+'</span>';return '<button class="bk-thumb" type="button" data-page="'+i+'" aria-label="Go to '+esc(label)+'"><small>'+(i+1)+'</small>'+visual+'</button>'}).join('')}
-  function meta(i){cnt.textContent=(i===0?'Cover':'Page '+i)+' · '+(i+1)+' of '+pages.length;prev.disabled=i===0;next.disabled=i===pages.length-1;strip.querySelectorAll('.bk-thumb').forEach(function(t){var active=+t.dataset.page===i;t.classList.toggle('active',active);t.setAttribute('aria-current',active?'page':'false');if(active)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})})}
+  function meta(i){cnt.textContent=(i===0?'Cover':'Page '+i)+', '+(i+1)+' of '+pages.length;prev.disabled=i===0;next.disabled=i===pages.length-1;strip.querySelectorAll('.bk-thumb').forEach(function(t){var active=+t.dataset.page===i;t.classList.toggle('active',active);t.setAttribute('aria-current',active?'page':'false');if(active)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})})}
   function go(to){
     if(busy||!book||to<0||to>=pages.length||to===idx)return;
     var fwd=to>idx,fl=document.createElement('div');busy=true;
