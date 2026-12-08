@@ -571,9 +571,10 @@ window.doehRenderNews=function(){
       return (state.cat==='all'||n.category===state.cat)&&(!q||((n.title||'')+' '+(n.summary||'')).toLowerCase().indexOf(q)>-1);
     }).sort(function(a,b){return parse(b.date)-parse(a.date);});
     var feat=$('#nw-featured'),feed=$('#nw-feed');
+    feat.setAttribute('aria-live','polite');
     feat.textContent='';feed.textContent='';
     if(items.length){
-      var useFeat=false;
+      var useFeat=items.length>1&&items[0].featured===true;
       if(useFeat)feat.appendChild(newsCard(items[0],true));
       (useFeat?items.slice(1):items).forEach(function(n){var li=el('li');li.appendChild(newsCard(n,false));feed.appendChild(li);});
     }
