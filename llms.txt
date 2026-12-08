@@ -9,6 +9,7 @@
 - [News and Events](https://doeh.buhs.ac.bd/news.html): department news and upcoming events
 - [Gallery](https://doeh.buhs.ac.bd/gallery.html): photographs from fieldwork, classes, and events
 - [Alumni](https://doeh.buhs.ac.bd/alumni.html): graduates and how to join the alumni network
+- [FAQ](https://doeh.buhs.ac.bd/faq.html): common questions on programs, accreditation, admission and contact
 - [Contact](https://doeh.buhs.ac.bd/contact.html): email, phone, and address
 
 ## Contact
