@@ -52,6 +52,12 @@ collections:
                   - {label: "Archived (hidden)", value: archived}
                 default: draft
                 hint: "Only Published stories show on the website."
+              - label: Featured story
+                name: featured
+                widget: boolean
+                default: false
+                required: false
+                hint: "Turn on to show this story large at the top of the News page. Only one story should be featured at a time."
               - label: Date
                 name: date
                 widget: datetime
