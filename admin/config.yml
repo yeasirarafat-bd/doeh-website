@@ -11,245 +11,367 @@ backend:
     delete: 'Content: delete {{collection}} / {{slug}}'
     uploadMedia: 'Media: upload {{path}}'
     deleteMedia: 'Media: delete {{path}}'
-
 site_url: https://doeh-website-git-staging-doeh-pages-yeasir-arafat1.vercel.app
 display_url: https://doeh-website-git-staging-doeh-pages-yeasir-arafat1.vercel.app
 logo_url: /assets/logo.png
-
 media_folder: assets/uploads
 public_folder: /assets/uploads
 publish_mode: simple
 locale: en
-
 collections:
-  - name: news
-    label: News
-    label_singular: News story
-    description: "Stories on the News page and the Home page. Add as many as you like, then press Publish once. New stories start as Draft and stay hidden until you set them to Published."
-    icon: article
-    files:
-      - name: stories
-        label: News stories
-        file: content/news.json
-        media_folder: /assets/news
-        public_folder: /assets/news
+- name: news
+  label: News
+  label_singular: News story
+  description: Stories on the News page and the Home page. Add as many as you like, then press Publish once. New stories start as Draft and stay hidden until you set them to Published.
+  icon: article
+  files:
+  - name: stories
+    label: News stories
+    file: content/news.json
+    media_folder: /assets/news
+    public_folder: /assets/news
+    fields:
+    - label: Stories
+      label_singular: Story
+      name: items
+      widget: list
+      add_to_top: true
+      collapsed: true
+      summary: '{{fields.status}} | {{fields.date}} | {{fields.title}}'
+      hint: Tap a story to open it. Use Add story to write a new one.
+      fields:
+      - label: Status
+        name: status
+        widget: select
+        options:
+        - label: Draft (hidden)
+          value: draft
+        - label: Published (visible)
+          value: published
+        - label: Archived (hidden)
+          value: archived
+        default: draft
+        hint: Only Published stories show on the website.
+      - label: Featured story
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on to show this story large at the top of the News page. Only one story should be featured at a time.
+      - label: Date
+        name: date
+        widget: datetime
+        default: '{{now}}'
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: Category
+        name: category
+        widget: select
+        options:
+        - Announcements
+        - Achievements
+        - Press Releases
+        - Department
+        hint: Announcements for notices, Achievements for awards and milestones, Press Releases for news coverage.
+      - label: Title
+        name: title
+        widget: string
+        pattern:
+        - ^.{5,110}$
+        - Title must be 5 to 110 characters. Put the details in the Summary.
+        hint: A short headline, up to 110 characters.
+      - label: Summary
+        name: summary
+        widget: text
+        required: false
+        pattern:
+        - ^[\s\S]{0,260}$
+        - Summary must be 260 characters or fewer.
+        hint: One or two sentences shown on the card. Up to 260 characters.
+      - label: Full story
+        name: body
+        widget: text
+        required: false
+        hint: Optional. Leave a blank line between paragraphs.
+      - label: Photo
+        name: image
+        widget: image
+        required: false
+        hint: Wide photos work best. The site shrinks large files automatically, so you can upload straight from your phone.
+      - label: Photo description
+        name: imageAlt
+        widget: string
+        required: false
+        hint: 'Required when you add a photo. A short description for screen readers, for example: Students at the OSH conference.'
+      - label: Link
+        name: link
+        widget: string
+        required: false
+        pattern:
+        - ^https?://
+        - The link must start with https://
+        hint: Optional. A page that gives more detail.
+      - label: Link label
+        name: linkText
+        widget: string
+        required: false
+        hint: 'For example: Read more'
+      - label: Photos
+        name: photos
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.caption}}'
+        hint: Add as many photos as you like. Each photo needs a short description for screen readers.
         fields:
-          - label: Stories
-            label_singular: Story
-            name: items
-            widget: list
-            add_to_top: true
-            collapsed: true
-            summary: "{{fields.status}} | {{fields.date}} | {{fields.title}}"
-            hint: "Tap a story to open it. Use Add story to write a new one."
-            fields:
-              - label: Status
-                name: status
-                widget: select
-                options:
-                  - {label: "Draft (hidden)", value: draft}
-                  - {label: "Published (visible)", value: published}
-                  - {label: "Archived (hidden)", value: archived}
-                default: draft
-                hint: "Only Published stories show on the website."
-              - label: Featured story
-                name: featured
-                widget: boolean
-                default: false
-                required: false
-                hint: "Turn on to show this story large at the top of the News page. Only one story should be featured at a time."
-              - label: Date
-                name: date
-                widget: datetime
-                default: "{{now}}"
-                date_format: "YYYY-MM-DD"
-                time_format: false
-                format: "YYYY-MM-DD"
-              - label: Category
-                name: category
-                widget: select
-                options: [Announcements, Achievements, Press Releases, Department]
-                hint: "Announcements for notices, Achievements for awards and milestones, Press Releases for news coverage."
-              - label: Title
-                name: title
-                widget: string
-                pattern: ['^.{5,110}$', 'Title must be 5 to 110 characters. Put the details in the Summary.']
-                hint: "A short headline, up to 110 characters."
-              - label: Summary
-                name: summary
-                widget: text
-                required: false
-                pattern: ['^[\s\S]{0,260}$', 'Summary must be 260 characters or fewer.']
-                hint: "One or two sentences shown on the card. Up to 260 characters."
-              - label: Full story
-                name: body
-                widget: text
-                required: false
-                hint: "Optional. Leave a blank line between paragraphs."
-              - label: Photo
-                name: image
-                widget: image
-                required: false
-                hint: "Wide photos work best. The site shrinks large files automatically, so you can upload straight from your phone."
-              - label: Photo description
-                name: imageAlt
-                widget: string
-                required: false
-                hint: "Required when you add a photo. A short description for screen readers, for example: Students at the OSH conference."
-              - label: Link
-                name: link
-                widget: string
-                required: false
-                pattern: ['^https?://', 'The link must start with https://']
-                hint: "Optional. A page that gives more detail."
-              - label: Link label
-                name: linkText
-                widget: string
-                required: false
-                hint: "For example: Read more"
-
+        - label: Photo
+          name: image
+          widget: image
+        - label: Description (alt text)
+          name: alt
+          widget: string
+        - label: Caption
+          name: caption
+          widget: string
+          required: false
+- name: events
+  label: Events
+  label_singular: Event
+  description: Events on the News and Events page. The date decides whether an event shows under Upcoming or Past. Add several, then press Publish once.
+  icon: event
+  files:
   - name: events
     label: Events
-    label_singular: Event
-    description: "Events on the News and Events page. The date decides whether an event shows under Upcoming or Past. Add several, then press Publish once."
-    icon: event
-    files:
-      - name: events
-        label: Events
-        file: content/events.json
-        media_folder: /assets/events
-        public_folder: /assets/events
+    file: content/events.json
+    media_folder: /assets/events
+    public_folder: /assets/events
+    fields:
+    - label: Events
+      label_singular: Event
+      name: items
+      widget: list
+      add_to_top: true
+      collapsed: true
+      summary: '{{fields.status}} | {{fields.date}} | {{fields.title}}'
+      fields:
+      - label: Status
+        name: status
+        widget: select
+        options:
+        - label: Draft (hidden)
+          value: draft
+        - label: Published (visible)
+          value: published
+        - label: Archived (hidden)
+          value: archived
+        default: draft
+        hint: Only Published events show on the website.
+      - label: Date
+        name: date
+        widget: datetime
+        default: '{{now}}'
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+      - label: Title
+        name: title
+        widget: string
+        pattern:
+        - ^.{5,110}$
+        - Title must be 5 to 110 characters.
+      - label: Time
+        name: time
+        widget: string
+        required: false
+        hint: 'For example: 10:00 AM'
+      - label: Venue
+        name: venue
+        widget: string
+        required: false
+      - label: Summary
+        name: summary
+        widget: text
+        required: false
+        pattern:
+        - ^[\s\S]{0,260}$
+        - Summary must be 260 characters or fewer.
+      - label: Photo
+        name: image
+        widget: image
+        required: false
+        hint: Wide photos work best. Large files are shrunk automatically.
+      - label: Photo description
+        name: imageAlt
+        widget: string
+        required: false
+        hint: Required when you add a photo.
+      - label: Link
+        name: link
+        widget: string
+        required: false
+        pattern:
+        - ^https?://
+        - The link must start with https://
+        hint: Registration or details page.
+      - label: Link label
+        name: linkText
+        widget: string
+        required: false
+      - label: Photos
+        name: photos
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.caption}}'
+        hint: Add as many photos as you like. Each photo needs a short description for screen readers.
         fields:
-          - label: Events
-            label_singular: Event
-            name: items
-            widget: list
-            add_to_top: true
-            collapsed: true
-            summary: "{{fields.status}} | {{fields.date}} | {{fields.title}}"
-            fields:
-              - label: Status
-                name: status
-                widget: select
-                options:
-                  - {label: "Draft (hidden)", value: draft}
-                  - {label: "Published (visible)", value: published}
-                  - {label: "Archived (hidden)", value: archived}
-                default: draft
-                hint: "Only Published events show on the website."
-              - label: Date
-                name: date
-                widget: datetime
-                default: "{{now}}"
-                date_format: "YYYY-MM-DD"
-                time_format: false
-                format: "YYYY-MM-DD"
-              - label: Title
-                name: title
-                widget: string
-                pattern: ['^.{5,110}$', 'Title must be 5 to 110 characters.']
-              - {label: Time, name: time, widget: string, required: false, hint: "For example: 10:00 AM"}
-              - {label: Venue, name: venue, widget: string, required: false}
-              - label: Summary
-                name: summary
-                widget: text
-                required: false
-                pattern: ['^[\s\S]{0,260}$', 'Summary must be 260 characters or fewer.']
-              - {label: Photo, name: image, widget: image, required: false, hint: "Wide photos work best. Large files are shrunk automatically."}
-              - {label: Photo description, name: imageAlt, widget: string, required: false, hint: "Required when you add a photo."}
-              - label: Link
-                name: link
-                widget: string
-                required: false
-                pattern: ['^https?://', 'The link must start with https://']
-                hint: "Registration or details page."
-              - {label: Link label, name: linkText, widget: string, required: false}
-
+        - label: Photo
+          name: image
+          widget: image
+        - label: Description (alt text)
+          name: alt
+          widget: string
+        - label: Caption
+          name: caption
+          widget: string
+          required: false
+- name: partners
+  label: Collaborations
+  label_singular: Organization
+  description: Logos in the sliding strip on the Home page. Drag organizations to change the order. The strip stays hidden until at least one organization is Shown.
+  icon: handshake
+  files:
   - name: partners
-    label: Collaborations
-    label_singular: Organization
-    description: "Logos in the sliding strip on the Home page. Drag organizations to change the order. The strip stays hidden until at least one organization is Shown."
-    icon: handshake
-    files:
-      - name: partners
-        label: Collaborating organizations
-        file: content/partners.json
-        media_folder: /assets/partners
-        public_folder: /assets/partners
-        fields:
-          - label: Organizations
-            label_singular: Organization
-            name: items
-            widget: list
-            collapsed: true
-            summary: "{{fields.status}} | {{fields.name}}"
-            fields:
-              - {label: Name, name: name, widget: string}
-              - {label: Logo, name: logo, widget: image, hint: "PNG or SVG with a transparent background, about 300 px wide. Confirm the organization allows you to show its logo."}
-              - label: Website
-                name: link
-                widget: string
-                required: false
-                pattern: ['^https?://', 'The link must start with https://']
-              - label: Show on Home
-                name: status
-                widget: select
-                options:
-                  - {label: "Show", value: published}
-                  - {label: "Hide", value: hidden}
-                default: published
-
+    label: Collaborating organizations
+    file: content/partners.json
+    media_folder: /assets/partners
+    public_folder: /assets/partners
+    fields:
+    - label: Organizations
+      label_singular: Organization
+      name: items
+      widget: list
+      collapsed: true
+      summary: '{{fields.status}} | {{fields.name}}'
+      fields:
+      - label: Name
+        name: name
+        widget: string
+      - label: Logo
+        name: logo
+        widget: image
+        hint: PNG or SVG with a transparent background, about 300 px wide. Confirm the organization allows you to show its logo.
+      - label: Website
+        name: link
+        widget: string
+        required: false
+        pattern:
+        - ^https?://
+        - The link must start with https://
+      - label: Show on Home
+        name: status
+        widget: select
+        options:
+        - label: Show
+          value: published
+        - label: Hide
+          value: hidden
+        default: published
+- name: gallery
+  label: Gallery
+  label_singular: Album
+  description: 'Albums of photos for the Gallery page. Each photo is placed where it should appear: the Gallery, Home, Academics, or Alumni. Hidden albums stay out of the website.'
+  icon: photo_library
+  files:
   - name: gallery
-    label: Gallery
-    label_singular: Album
-    description: "Albums of photos for the Gallery page. Each photo is placed where it should appear: the Gallery, Home, Academics, or Alumni. Hidden albums stay out of the website."
-    icon: photo_library
-    files:
-      - name: gallery
-        label: Gallery albums
-        file: content/gallery.json
-        media_folder: /assets/gallery
-        public_folder: /assets/gallery
+    label: Gallery albums
+    file: content/gallery.json
+    media_folder: /assets/gallery
+    public_folder: /assets/gallery
+    fields:
+    - label: Albums
+      label_singular: Album
+      name: items
+      widget: list
+      collapsed: true
+      summary: '{{fields.status}} | {{fields.date}} | {{fields.title}}'
+      fields:
+      - label: Album title
+        name: title
+        widget: string
+        hint: 'Short and clear, for example: Convocation 2024.'
+      - label: Date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+      - label: Category
+        name: category
+        widget: select
+        options:
+        - Convocation
+        - Fieldwork
+        - Classroom and Lab
+        - Event
+        - Campus
+        - Field practice
+        hint: Used to group albums on the Gallery page.
+      - label: Description
+        name: description
+        widget: text
+        required: false
+        hint: One or two sentences about the album.
+      - label: Cover photo
+        name: cover
+        widget: image
+        hint: Shown on the album card. Pick one of the photos below, or upload a new one.
+      - label: Cover description
+        name: coverAlt
+        widget: string
+        required: false
+        hint: Required when you add a cover photo.
+      - label: Show album
+        name: status
+        widget: select
+        options:
+        - label: Shown on the website
+          value: published
+        - label: Hidden (saved, not shown)
+          value: hidden
+        default: published
+      - label: Photos
+        label_singular: Photo
+        name: photos
+        widget: list
+        collapsed: true
+        summary: '{{fields.caption}}'
+        hint: Drag to change the order. Every photo needs a description for screen readers.
         fields:
-          - label: Albums
-            label_singular: Album
-            name: items
-            widget: list
-            collapsed: true
-            summary: "{{fields.status}} | {{fields.date}} | {{fields.title}}"
-            fields:
-              - {label: Album title, name: title, widget: string, hint: "Short and clear, for example: Convocation 2024."}
-              - {label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}
-              - {label: Category, name: category, widget: select, options: [Convocation, Fieldwork, Classroom and Lab, Event, Campus, Field practice], hint: "Used to group albums on the Gallery page."}
-              - {label: Description, name: description, widget: text, required: false, hint: "One or two sentences about the album."}
-              - {label: Cover photo, name: cover, widget: image, hint: "Shown on the album card. Pick one of the photos below, or upload a new one."}
-              - {label: Cover description, name: coverAlt, widget: string, required: false, hint: "Required when you add a cover photo."}
-              - label: Show album
-                name: status
-                widget: select
-                options:
-                  - {label: "Shown on the website", value: published}
-                  - {label: "Hidden (saved, not shown)", value: hidden}
-                default: published
-              - label: Photos
-                label_singular: Photo
-                name: photos
-                widget: list
-                collapsed: true
-                summary: "{{fields.caption}}"
-                hint: "Drag to change the order. Every photo needs a description for screen readers."
-                fields:
-                  - {label: Photo, name: image, widget: image}
-                  - {label: Description (alt text), name: alt, widget: string, hint: "Describe what the photo shows, for example: Students at the OSH conference, Dhaka."}
-                  - {label: Caption, name: caption, widget: string, required: false}
-                  - label: Show this photo on
-                    name: showOn
-                    widget: select
-                    multiple: true
-                    required: false
-                    options:
-                      - {label: "Gallery page", value: gallery}
-                      - {label: "Home page", value: home}
-                      - {label: "Academics page", value: academics}
-                      - {label: "Alumni page", value: alumni}
-                    default: [gallery]
+        - label: Photo
+          name: image
+          widget: image
+        - label: Description (alt text)
+          name: alt
+          widget: string
+          hint: 'Describe what the photo shows, for example: Students at the OSH conference, Dhaka.'
+        - label: Caption
+          name: caption
+          widget: string
+          required: false
+        - label: Show this photo on
+          name: showOn
+          widget: select
+          multiple: true
+          required: false
+          options:
+          - label: Gallery page
+            value: gallery
+          - label: Home page
+            value: home
+          - label: Academics page
+            value: academics
+          - label: Alumni page
+            value: alumni
+          default:
+          - gallery
