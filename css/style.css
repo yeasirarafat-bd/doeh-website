@@ -527,7 +527,8 @@ a.news-card{display:block;text-decoration:none;color:inherit}
 .news-sum{margin:.5rem 0 0;font-size:0.875rem;line-height:1.6;color:#43564b}
 
 /* Polish batch 2: readable minimums. These override page-level small sizes. */
-p,li,dd,td,label,h3{font-size:14px!important}
+p,li,dd{font-size:16px!important;line-height:1.6}
+label,h3{font-size:14px!important}
 .hm-eye,.ac-eyebrow,.sec-eyebrow,.mission-label,.cover-eyebrow,.fac-title,.fac-view,.rs-badge,.prog-code-badge,.prog-iosh-badge,.fhint,.st-l,.location-detail-label,.leader-dept,.leader-title,.cg-label,.fl,.r,.g-kicker{font-size:13px!important}
 /* Phone tap targets: at least 44px for buttons and footer links */
 @media (max-width:720px){
@@ -538,3 +539,74 @@ p,li,dd,td,label,h3{font-size:14px!important}
 
 /* Dialogs (story pop-ups, search) stay centred: the global reset above removes margins. */
 dialog{margin:auto}
+
+/* ===== UI polish batch (approved): calm, quick, accessible ===== */
+/* Keyboard focus: deep green on light surfaces, consistent everywhere */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0e4526;outline-offset:3px;border-radius:4px}
+input:focus,textarea:focus,select:focus{border-color:#0e4526;box-shadow:0 0 0 3px rgba(30,122,62,.18);outline:none}
+/* Micro feedback on buttons and links (short, no bounce) */
+button,a.btn,.cta-btn{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+button:hover,.cta-btn:hover{transform:translateY(-1px)}
+/* Reading width for running text in the main content */
+main p{max-width:68ch}
+/* Space held for photos before they load, then a soft reveal */
+main img{background:#e8f1ec}
+main img.img-pending{filter:blur(10px);opacity:.55;transition:filter .5s ease,opacity .5s ease}
+main img{transition:filter .5s ease,opacity .5s ease}
+/* Calm entry for each section, staying visible without JavaScript */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+/* Compact header shadow after scrolling (header height and layout stay identical) */
+.site-header.is-compact{box-shadow:0 2px 14px rgba(14,69,38,.12)}
+/* Breadcrumb trail on inner pages */
+.crumbs{max-width:1200px;margin:1rem auto 0;padding:0 1.25rem;font-size:14px;color:#3f5348}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-right:.4rem;color:#7a8c82}
+.crumbs a{color:#0e4526;text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+/* Academics: comparison table, quick answers, admission steps */
+.ac-compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #d7e6dc;border-radius:14px;overflow:hidden;font-size:15px}
+.ac-compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-compare th,.ac-compare td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid #e6efe9;vertical-align:top}
+.ac-compare thead th{background:#f3f8f4;color:#0e4526;font-family:Merriweather,Georgia,serif;font-size:15px}
+.ac-compare tbody th{font-weight:700;color:#1b2a20;width:26%}
+.ac-compare tr:last-child th,.ac-compare tr:last-child td{border-bottom:0}
+.ac-qa{display:grid;gap:.6rem;max-width:860px}
+.ac-qa details{background:#fff;border:1px solid #d7e6dc;border-radius:12px;padding:0 1.1rem}
+.ac-qa summary{cursor:pointer;list-style:none;padding:1rem 2rem 1rem 0;position:relative;font-weight:700;color:#0e4526;font-size:16px;min-height:44px;display:flex;align-items:center}
+.ac-qa summary::-webkit-details-marker{display:none}
+.ac-qa summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:#1e7a3e}
+.ac-qa details[open] summary::after{content:"\2212"}
+.ac-qa details p{margin:0 0 1rem;color:#1b2a20;font-size:15px;line-height:1.65}
+.ac-steps{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;max-width:860px;counter-reset:step}
+.ac-steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:1rem;align-items:start;background:#fff;border:1px solid #d7e6dc;border-radius:12px;padding:1rem 1.1rem}
+.ac-steps li::before{content:counter(step);width:44px;height:44px;border-radius:50%;background:#0e4526;color:#fff;font-weight:700;display:grid;place-items:center;font-family:Merriweather,Georgia,serif}
+.ac-steps strong{display:block;color:#0e4526;font-size:16px;margin-bottom:.2rem}
+.ac-steps span{font-size:15px;color:#1b2a20;line-height:1.6}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  main img,main img.img-pending{transition:none;filter:none;opacity:1}
+  button,button:hover,.cta-btn:hover,.cta-btn{transition:none;transform:none}
+}
+@media (max-width:560px){
+  .ac-steps li{grid-template-columns:36px 1fr}
+  .ac-steps li::before{width:36px;height:36px}
+}
+
+@media (max-width:560px){.ac-compare{font-size:14px;table-layout:fixed;width:100%}.ac-compare th,.ac-compare td{padding:.7rem .5rem;word-wrap:break-word}.ac-compare tbody th,.ac-compare thead th:first-child,.ac-compare tbody td:first-child{width:36%}.ac-compare th,.ac-compare td{overflow-wrap:normal}.ac-compare thead th{font-size:14px}}
+
+/* ===== Polish v2 (design skills): clear hierarchy, calm motion ===== */
+/* Labels above headings in sentence case, not tracked capitals */
+.hm-eye,.ac-eyebrow,.sec-eyebrow,.mission-label,.cover-eyebrow,.fac-title,.fac-view,.rs-badge,.prog-code-badge,.prog-iosh-badge,.fhint,.st-l,.location-detail-label,.cg-label,.g-kicker{text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+/* Section rhythm: one vertical spacing for every content section */
+main > section.sec{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+/* One orchestrated moment: the page's opening section settles in once */
+@keyframes doeh-settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main > section:first-child{animation:doeh-settle .8s cubic-bezier(.2,.7,.2,1) both}
+/* Motion that answers an action: the question answer opens with a short fade */
+@keyframes doeh-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ac-qa details[open] p{animation:doeh-open .25s ease both}
+@media (prefers-reduced-motion:reduce){
+  main > section:first-child{animation:none}
+  .ac-qa details[open] p{animation:none}
+}
