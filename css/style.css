@@ -535,3 +535,6 @@ p,li,dd,td,label,h3{font-size:14px!important}
   footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 .dz-text,.dz-hint,.clear-btn,.pf-label,.programs-heading,.certificate-badge,.certificate-hint,.apply-button,.section-eyebrow,.cta-banner-eyebrow,.g-hero-jump{font-size:13px!important}
+
+/* Dialogs (story pop-ups, search) stay centred: the global reset above removes margins. */
+dialog{margin:auto}
