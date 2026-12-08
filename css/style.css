@@ -525,3 +525,13 @@ img[width][height]{height:auto}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.cover-sprout path{animation:none;stroke-dashoffset:0}}
 a.news-card{display:block;text-decoration:none;color:inherit}
 .news-sum{margin:.5rem 0 0;font-size:0.875rem;line-height:1.6;color:#43564b}
+
+/* Polish batch 2: readable minimums. These override page-level small sizes. */
+p,li,dd,td,label,h3{font-size:14px!important}
+.hm-eye,.ac-eyebrow,.sec-eyebrow,.mission-label,.cover-eyebrow,.fac-title,.fac-view,.rs-badge,.prog-code-badge,.prog-iosh-badge,.fhint,.st-l,.location-detail-label,.leader-dept,.leader-title,.cg-label,.fl,.r,.g-kicker{font-size:13px!important}
+/* Phone tap targets: at least 44px for buttons and footer links */
+@media (max-width:720px){
+  button,.cta-btn,.btn{min-height:44px}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+}
+.dz-text,.dz-hint,.clear-btn,.pf-label,.programs-heading,.certificate-badge,.certificate-hint,.apply-button,.section-eyebrow,.cta-banner-eyebrow,.g-hero-jump{font-size:13px!important}
