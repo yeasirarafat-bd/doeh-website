@@ -28,6 +28,43 @@
    typography, alignment (same --wrap width as the header and cover) and proportions. */
 .nw-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
 html.nw-lock{overflow:hidden}
+
+/* ---- Magazine layout: lead story left, stacked stories right ---- */
+.nw-mag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.nw-mag #nw-featured{min-width:0}
+.nw-mag .nw-featured{margin-bottom:0;height:100%}
+.nw-mag .nw-featured .nw-img{min-height:0;aspect-ratio:16/10}
+.nw-mag .nw-featured .nw-img img{position:absolute}
+.nw-mag .nw-featured .nw-body{padding:1.6rem 1.8rem 1.8rem}
+.nw-mag .nw-featured .nw-title{font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.nw-stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.nw-stack>li{display:block}
+.nw-stack .nw-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--border2);border-radius:14px;overflow:hidden;height:100%}
+.nw-stack .nw-card .nw-img{position:relative;min-height:112px;background:#e8f1ec}
+.nw-stack .nw-card .nw-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nw-stack .nw-card .nw-body{padding:.9rem 1rem;gap:.35rem;justify-content:center;min-width:0}
+.nw-stack .nw-card .nw-title{font-size:1.1rem!important;line-height:1.35;margin:0;font-family:Merriweather,Georgia,serif;color:var(--green3,#0e4526)}
+.nw-stack .nw-card .nw-sum{display:none}
+.nw-stack .nw-card:not(:has(.nw-img)){grid-template-columns:minmax(0,1fr)}
+.nw-stack .nw-card{position:relative}
+.nw-stack .nw-card::before{position:absolute;left:0;right:0;top:0;height:4px;width:auto;content:""}
+.nw-stack .nw-card .nw-img,.nw-stack .nw-card .nw-body{grid-row:1}
+.nw-stack .nw-card .nw-img{grid-column:1;margin:0;width:auto;aspect-ratio:auto}
+.nw-stack .nw-card .nw-body{grid-column:2}
+.nw-stack .nw-card:not(:has(.nw-img)) .nw-body{grid-column:1}
+.nw-stack .nw-card .nw-meta{margin:0;gap:.45rem;flex-wrap:wrap;font-size:.8rem}
+.nw-stack .nw-card .nw-more{font-size:.85rem;padding:0;margin-top:.1rem}
+@media (max-width:900px){
+  .nw-mag{grid-template-columns:minmax(0,1fr)}
+  .nw-mag .nw-featured{height:auto}
+}
+@media (max-width:560px){
+  .nw-chips{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:thin}
+  .nw-chips>*{flex:0 0 auto}
+  .nw-stack .nw-card{grid-template-columns:104px minmax(0,1fr)}
+  .nw-stack .nw-card .nw-body{padding:.75rem .8rem}
+  .nw-stack .nw-card .nw-title{font-size:1rem!important}
+}
 .nw-photos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1.25rem 0 0}.nw-ph{margin:0}.nw-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#e8f1ec}.nw-ph figcaption{font-size:13px;line-height:1.4;color:#4a5d52;margin-top:.4rem}@media(max-width:560px){.nw-photos{grid-template-columns:1fr}}
 .nw-wrap{max-width:var(--wrap);margin:0 auto}
 .nw-sec,.nw-events-sec,.nw-help{padding:clamp(3rem,5vw,4.5rem) 2rem}
@@ -349,8 +386,10 @@ window.DOEH_EVENTS=[
       </div>
     </div>
     <p class="nw-status" id="nw-status" role="status" aria-live="polite"></p>
-    <div id="nw-featured"></div>
-    <ul class="nw-grid" id="nw-feed" role="list"></ul>
+    <div class="nw-mag">
+      <div id="nw-featured"></div>
+      <ul class="nw-grid nw-stack" id="nw-feed" role="list"></ul>
+    </div>
     <div class="nw-empty" id="nw-empty" hidden>
       <p id="nw-empty-text"></p>
       <button class="nw-btn" id="nw-reset" type="button" hidden>Show all stories</button>
@@ -576,9 +615,10 @@ window.doehRenderNews=function(){
     feat.setAttribute('aria-live','polite');
     feat.textContent='';feed.textContent='';
     if(items.length){
-      var useFeat=items.length>1&&items[0].featured===true;
-      if(useFeat)feat.appendChild(newsCard(items[0],true));
-      (useFeat?items.slice(1):items).forEach(function(n){var li=el('li');li.appendChild(newsCard(n,false));feed.appendChild(li);});
+      var flagged=items.filter(function(x){return x.featured===true;})[0];
+      var lead=items.length>1?(flagged||items[0]):null;
+      if(lead)feat.appendChild(newsCard(lead,true));
+      items.filter(function(x){return x!==lead;}).forEach(function(n){var li=el('li');li.appendChild(newsCard(n,false));feed.appendChild(li);});
     }
     var filtered=state.cat!=='all'||q;
     $('#nw-empty').hidden=items.length>0;
