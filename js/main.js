@@ -238,3 +238,35 @@ document.addEventListener('error', function(e){
     show(j.data);
   }).catch(function(){});
 })();
+
+/* ===== UI polish batch (approved) ===== */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Compact header shadow after scrolling
+  var hdr=document.querySelector('.site-header');
+  function onScroll(){ if(hdr){ hdr.classList.toggle('is-compact', window.scrollY>120); } }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  // Calm reveal for each main section
+  var secs=document.querySelectorAll('main > section');
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+    // Per-section fade removed: the page-load moment in style.css replaces it.
+  }
+  // Photo placeholders: blur until each image has loaded
+  document.querySelectorAll('main img').forEach(function(img){
+    if(img.complete && img.naturalWidth>0) return;
+    img.classList.add('img-pending');
+    var done=function(){img.classList.remove('img-pending');};
+    img.addEventListener('load',done,{once:true}); img.addEventListener('error',done,{once:true});
+  });
+  // Breadcrumbs on inner pages (not the home page)
+  var file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+  var names={about:'About',academics:'Academics',research:'Research',news:'News & Events',alumni:'Alumni',gallery:'Gallery',contact:'Contact'};
+  var main=document.querySelector('main');
+  if(main && names[file] && !main.querySelector('.crumbs')){
+    var nav=document.createElement('nav'); nav.className='crumbs'; nav.setAttribute('aria-label','Breadcrumb');
+    nav.innerHTML='<ol><li><a href="index.html">Home</a></li><li aria-current="page">'+names[file]+'</li></ol>';
+    var first=main.firstElementChild;
+    if(first && first.nextElementSibling){ first.insertAdjacentElement('afterend',nav); } else { main.insertBefore(nav,main.firstChild); }
+  }
+})();
