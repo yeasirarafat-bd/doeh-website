@@ -9,10 +9,10 @@
 <meta property="og:site_name" content="DOEH, BUHS"/>
 <meta property="og:title" content="News and Events | DOEH, BUHS"/>
 <meta property="og:description" content="News, announcements and events from the Department of Occupational and Environmental Health, Bangladesh University of Health Sciences."/>
-<meta property="og:url" content="https://doeh-buhs.ac/news.html"/>
-<meta property="og:image" content="https://doeh-buhs.ac/assets/logo.png"/>
+<meta property="og:url" content="https://doeh.buhs.ac.bd/news.html"/>
+<meta property="og:image" content="https://doeh.buhs.ac.bd/assets/logo.png"/>
 <meta name="twitter:card" content="summary"/>
-<link rel="canonical" href="https://doeh-buhs.ac/news.html"/>
+<link rel="canonical" href="https://doeh.buhs.ac.bd/news.html"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -28,6 +28,7 @@
    typography, alignment (same --wrap width as the header and cover) and proportions. */
 .nw-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
 html.nw-lock{overflow:hidden}
+.nw-photos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1.25rem 0 0}.nw-ph{margin:0}.nw-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#e8f1ec}.nw-ph figcaption{font-size:13px;line-height:1.4;color:#4a5d52;margin-top:.4rem}@media(max-width:560px){.nw-photos{grid-template-columns:1fr}}
 .nw-wrap{max-width:var(--wrap);margin:0 auto}
 .nw-sec,.nw-events-sec,.nw-help{padding:clamp(3rem,5vw,4.5rem) 2rem}
 .nw-sec{background:var(--white)}
@@ -122,7 +123,7 @@ html.nw-lock{overflow:hidden}
 .nw-wa:hover{border-color:#25D366}.nw-fb:hover{border-color:#1877F2}.nw-yt:hover{border-color:#FF0000}
 
 /* story pop-up */
-.nw-dialog{width:100%;max-width:min(42rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 30px 80px rgba(13,35,24,.35)}
+.nw-dialog{margin:auto;width:100%;max-width:min(42rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 30px 80px rgba(13,35,24,.35)}
 .nw-dialog::backdrop{background:rgba(13,35,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .nw-d-in{position:relative;display:flex;flex-direction:column;gap:.85rem;max-height:calc(100dvh - 2rem);padding:2.3rem 2.3rem 2.1rem;overflow:auto}
 .nw-d-title{font-size:clamp(1.4rem,3.4vw,1.8rem);line-height:1.3;padding-right:2.5rem}
@@ -202,11 +203,11 @@ html.nw-lock{overflow:hidden}
 .nw-event .nw-title{font-size:1.02rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nw-event .nw-sum{font-size:.93rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nw-dialog{overflow:auto}
-.nw-d-in{position:relative;padding:0 0 1.6rem}
+.nw-d-in{position:relative;padding:0 0 1.6rem}.nw-d-in>*{flex-shrink:0}
 .nw-d-close{position:sticky;top:.6rem;float:right;margin:.6rem .7rem 0 0;z-index:3}
 .nw-d-img{margin:0 0 1.2rem;aspect-ratio:16/9;overflow:hidden;border-radius:18px 18px 0 0;background:#0b3a20}
 .nw-d-img img{display:block;width:100%;height:100%;object-fit:cover}
-.nw-d-in .nw-meta,.nw-d-in .nw-d-title,.nw-d-facts,.nw-d-lead,.nw-d-body,.nw-d-actions{margin-left:1.6rem;margin-right:1.6rem}
+.nw-d-in .nw-meta,.nw-d-in .nw-d-title,.nw-d-facts,.nw-d-lead,.nw-d-body,.nw-d-actions,.nw-d-in .nw-photos{margin-left:1.6rem;margin-right:1.6rem}
 .nw-d-title{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.3;margin-top:.5rem;margin-bottom:.8rem}
 .nw-d-facts{font-weight:600;color:var(--green2)}
 .nw-d-lead{font-size:1.1rem;line-height:1.7;font-weight:500;color:var(--navy)}
@@ -429,6 +430,7 @@ window.DOEH_EVENTS=[
     <p class="nw-d-facts" id="nw-d-facts" hidden></p>
     <p class="nw-d-lead" id="nw-d-lead" hidden></p>
     <div class="nw-d-body" id="nw-d-body"></div>
+    <div class="nw-photos" id="nw-d-photos" hidden></div>
     <div class="nw-d-actions" id="nw-d-actions"></div>
   </div>
 </dialog>
@@ -621,11 +623,15 @@ window.doehRenderNews=function(){
     meta.appendChild(el('span','nw-cat',type==='event'?'Event':(n.category||'News')));meta.appendChild(when(n.date));
     $('#nw-d-title').textContent=n.title;
     var fig=$('#nw-d-img');fig.textContent='';fig.hidden=true;
-    if(n.image){var im=document.createElement('img');im.alt=n.imageAlt||'';im.addEventListener('load',function(){fig.hidden=false;});im.addEventListener('error',function(){fig.hidden=true;});im.src=n.image;fig.appendChild(im);}
+    if(n.image){fig.hidden=false;var im=document.createElement('img');im.alt=n.imageAlt||'';im.addEventListener('error',function(){fig.hidden=true;});im.src=n.image;fig.appendChild(im);}
     var facts=$('#nw-d-facts'),fl=[n.time,n.venue].filter(Boolean);facts.hidden=!fl.length;facts.textContent=fl.join('  |  ');
     var lead=$('#nw-d-lead');lead.hidden=!n.summary;lead.textContent=n.summary||'';
     var body=$('#nw-d-body');body.textContent='';
     String(n.body||'').split(/\n\s*\n/).forEach(function(p){if(p.trim())body.appendChild(el('p','',p.trim()));});
+    var pw=$('#nw-d-photos');pw.textContent='';
+    var extra=Array.isArray(n.photos)?n.photos.filter(function(p){return p&&p.image}):[];
+    pw.hidden=!extra.length;
+    extra.forEach(function(p){var f=el('figure','nw-ph');var im=document.createElement('img');im.loading='lazy';im.alt=p.alt||'';im.src=p.image;f.appendChild(im);if(p.caption)f.appendChild(el('figcaption','',p.caption));pw.appendChild(f);});
     var act=$('#nw-d-actions');act.textContent='';
     if(safeUrl(n.link)){var l=el('a','nw-d-link',n.linkText||'Read more');l.href=n.link;l.target='_blank';l.rel='noopener';l.appendChild(el('span','nw-sr',' (opens in a new tab)'));act.appendChild(l);}
     document.documentElement.classList.add('nw-lock');
