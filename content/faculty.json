@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "name": "Prof. Dr. Sk Akhtar Ahmad",
+      "title": "Professor & Advisor",
+      "photo": "assets/faculty/photos/sk-akhtar-ahmad.jpg",
+      "initials": "AA",
+      "overview": "Professor of Occupational and Environmental Health at BUHS and Treasurer of the university. Former Director of NIPSOM, with more than 40 years of experience teaching undergraduate and postgraduate public health students.",
+      "research": "<ul><li>Environmental health, especially arsenic contamination of water</li><li>Climate change, air and noise pollution, and waste disposal</li><li>Occupational health: hazard assessment, occupational diseases and injury, agricultural workers</li><li>Community health: tobacco use and the health of school children</li><li>Developed an arsenic field test kit widely used in Bangladesh and contributed to national and regional arsenicosis protocols</li></ul>",
+      "education": "<ul><li>MBBS, Rajshahi Medical College (1976)</li><li>DPH, NIPSOM, University of Dhaka (1980)</li><li>MPH, University of Malaya, Malaysia (1984)</li><li>Certificate in Environmental Science, Asian Institute of Technology, Thailand (2000)</li></ul>",
+      "experience": "<ul><li>Professor of Occupational and Environmental Health, BIHS and BUHS (from 2011)</li><li>Treasurer, Bangladesh University of Health Sciences (from 2013)</li><li>Director, NIPSOM (2009 to 2010)</li><li>Head, Department of Occupational and Environmental Health, NIPSOM (2004 to 2009)</li><li>Guided about 15 PhD and MPhil theses and about 70 MPH dissertations, as stated in his CV</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Prof. Dr. M H Faruquee",
+      "title": "Professor & Head of Department",
+      "photo": "assets/faculty/photos/mh-faruquee.jpg",
+      "initials": "MF",
+      "overview": "Professor and Head of the Department of Occupational and Environmental Health at BUHS. Public health specialist and researcher with more than 25 years of experience in public health research, climate change and health, maternal and child health, nutrition, and occupational and environmental health.",
+      "research": "<ul><li>Climate change and health</li><li>Occupational health and safety</li><li>Environmental health and health systems assessment</li><li>Maternal and child health and nutrition</li><li>Mixed-methods and policy research with vulnerable and climate-vulnerable communities</li></ul>",
+      "education": "<ul><li>MBBS, Rajshahi University (1986)</li><li>MPH in Occupational and Environmental Health, University of Dhaka (1997)</li></ul>",
+      "experience": "<ul><li>Professor, Department of Occupational and Environmental Health, BUHS (from October 2023)</li><li>Associate Professor, BUHS (2017 to 2023)</li><li>Assistant Professor, BUHS (2013 to 2017)</li><li>Senior Occupational Health Specialist, Padma Multipurpose Bridge project, Bangladesh Bridge Authority (from March 2015)</li><li>National consultant and principal investigator on research and policy assignments for international organizations and government agencies</li><li>Supervised more than 200 postgraduate dissertations and published over 120 peer-reviewed papers, as stated in his CV</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Dr Saika Nizam",
+      "title": "Associate Professor",
+      "photo": "assets/faculty/photos/saika-nizam.jpg",
+      "initials": "SN",
+      "overview": "Associate Professor in the Department of Occupational and Environmental Health at BUHS. Researcher in occupational and environmental health, with a PhD from Nagoya University, Japan.",
+      "research": "<ul><li>Arsenic exposure and health</li><li>Occupational noise exposure</li><li>Non-communicable disease epidemiology</li><li>Maternal nutrition research</li><li>Principal or co-investigator on funded research projects</li></ul>",
+      "education": "<ul><li>PhD in Occupational and Environmental Health, Nagoya University, Japan (2013)</li><li>MPH in Epidemiology, North South University (2018)</li><li>MPhil in Medical Geography, University of Dhaka</li><li>MSc in Geography and Environment, National University</li><li>Short courses in agricultural health (University of Iowa) and global environmental and occupational health (University of Chicago)</li></ul>",
+      "experience": "<ul><li>Associate Professor, Department of Occupational and Environmental Health, BUHS (from January 2025)</li><li>Assistant Professor, BUHS (from November 2017)</li><li>Earlier research officer and research associate roles at Bangabandhu Sheikh Mujib Medical University</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Prof. A F M Sarwar",
+      "title": "Honorary Professor",
+      "photo": "assets/faculty/photos/afm-sarwar.jpg",
+      "initials": "AS",
+      "overview": "Professor in the Department of Occupational and Environmental Health at BUHS. Former Vice Principal of Dhaka Dental College and Head of its Department of Children, Preventive and Community Dentistry.",
+      "research": "<ul><li>Oral health among arsenic-exposed and non-exposed populations</li><li>Arsenicosis, fluoride and their health consequences</li><li>Indoor air pollution and behaviour change training</li><li>Ergonomics in dentistry and work-related musculoskeletal disorders among brickfield workers</li></ul>",
+      "education": "<ul><li>BDS, Dhaka Dental College, University of Dhaka (1986)</li><li>MPH in Occupational and Environmental Health, NIPSOM (2002)</li><li>MPhil in Preventive and Social Medicine, NIPSOM, University of Dhaka (2006)</li></ul>",
+      "experience": "<ul><li>Professor, Department of Occupational and Environmental Health, BUHS (from October 2021)</li><li>Vice Principal and Head, Department of Children, Preventive and Community Dentistry, Dhaka Dental College (2020 to 2021)</li><li>Lecturer, Assistant Professor and Associate Professor, Dhaka Dental College and Chittagong Medical College</li><li>Dental surgeon in upazila health complexes (1991 to 2002)</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Mr. Abu Nayeem Md Shahidullah",
+      "title": "Ex Director General, Fire Service & Civil Defence",
+      "photo": "assets/faculty/photos/abu-nayeem-shahidullah.jpg",
+      "initials": "AN",
+      "overview": "Disaster risk management, emergency response, fire safety and occupational health and safety specialist with more than 35 years of leadership experience across government, development and private-sector organisations. Former Director General of Bangladesh Fire Service and Civil Defence.",
+      "research": "<ul><li>Disaster risk reduction and emergency response</li><li>Fire safety and occupational health and safety</li><li>Institutional development and capacity building</li><li>Community-based disaster risk management and climate resilience</li><li>Business continuity and public-private partnerships</li></ul>",
+      "education": "<ul><li>MPH in Occupational Health and Safety, Bangladesh University of Health Sciences</li><li>BA in Social Welfare, National University, Bangladesh</li></ul>",
+      "experience": "<ul><li>Advisor, FBCCI Safety Council (from September 2021)</li><li>Director General (Fire Chief), Bangladesh Fire Service and Civil Defence (2008 to 2013)</li><li>Chairman, Khulna Development Authority (2006 to 2008)</li><li>Bangladesh Army (1977 to 2006), retired as Brigadier General</li><li>National consultant to development agencies on fire safety training and emergency service reform</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Dr. Md. Shafiur Rahman",
+      "title": "Associate Professor",
+      "photo": "assets/faculty/photos/shafiur-rahman.jpg",
+      "initials": "SR",
+      "overview": "Medical doctor and public health specialist. Former Associate Professor and Head of the Department of Occupational and Environmental Health at NIPSOM.",
+      "research": "<ul><li>Tuberculosis among garment workers and in healthcare settings</li><li>Musculoskeletal disorders among weaving workers</li><li>Health problems of nurses, media workers and healthcare workers</li><li>Food security and nutrition</li><li>Community perception of climate vulnerability</li></ul>",
+      "education": "<ul><li>MBBS, Rajshahi (1990)</li><li>DTCE, Tokyo, Japan (2008)</li><li>MPH in Occupational and Environmental Health, BSMMU (2010)</li><li>PhD in Environmental Health, BUP (ongoing)</li></ul>",
+      "experience": "<ul><li>Associate Professor and Head, Department of Occupational and Environmental Health, NIPSOM (to July 2024)</li><li>Assistant Professor and Programme Coordinator (MPH), NIPSOM (2012 to 2022)</li><li>Deputy Programme Manager, School Health Programme (2010 to 2012)</li><li>Medical Officer, National TB Control Programme and civil surgeon offices (1993 to 2010)</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Dr. Md. Abul Ehsan",
+      "title": "Associate Professor",
+      "photo": "assets/faculty/photos/abul-ehsan.jpg",
+      "initials": "AE",
+      "overview": "Medical doctor and occupational safety and health professional. Former Joint Inspector General (Admin and Development) at the Department of Inspection for Factories and Establishments.",
+      "research": "<ul><li>Factory inspection and occupational safety and health policy</li><li>Structural, fire and electrical risk assessment in garment, plastic and chemical factories</li><li>Employment injury compensation schemes</li></ul>",
+      "education": "<ul><li>MPH in Occupational Health and Safety, Bangladesh University of Health Sciences</li><li>MBBS, Rajshahi Medical College (1988)</li></ul>",
+      "experience": "<ul><li>Joint Inspector General (Admin and Development), Department of Inspection for Factories and Establishments, Ministry of Labour and Employment (from 1993)</li><li>Project Director, factory risk assessment and corrective action plan projects (2018 to 2020)</li><li>International training and study visits on occupational safety and health in Malaysia, South Korea, Germany and Japan</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Mr. A K M Masum Ul Alam",
+      "title": "Adjunct Faculty",
+      "photo": "assets/faculty/photos/masum-ul-alam.jpg",
+      "initials": "MA",
+      "overview": "Occupational safety and health professional who has developed OSH guidelines, training manuals and awareness campaigns in Bangladesh.",
+      "research": "<ul><li>Guidelines on safety committees, risk assessment, chemical safety, fire safety and emergency preparedness</li><li>Guidelines on personal protective equipment and electrical safety</li><li>OSH training manuals for employers and youth</li><li>Support for the national OSH action plan and labour inspection checklist</li></ul>",
+      "education": "<ul><li>Master in Occupational Safety and Health, University of Turin, Italy (2016)</li><li>Master in Development Studies, North South University (2014)</li><li>Post-graduate course in Occupational Health and Safety at Workplace, University of Turin (2011)</li><li>Master of Philosophy, University of Dhaka (1995)</li></ul>",
+      "experience": "<ul><li>Programme Officer, Occupational Safety and Health, ILO Bangladesh Country Office (from February 2014, as stated in his CV)</li><li>Earlier programme and research roles in education, youth employment and child labour (1996 to 2014)</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Dr. AFM Wali Islam",
+      "title": "Professor",
+      "photo": "assets/faculty/photos/afm-wali-islam.jpg",
+      "initials": "WI",
+      "overview": "Medical doctor, biomedical scientist and academic. Visiting Academic and Research Fellow at BUHS, with research in infection, immunity and mucosal immunology.",
+      "research": "<ul><li>Mucosal immunology and epithelial barrier function</li><li>Gut and liver immune interactions</li><li>Inflammatory bowel disease and host-microbiome interactions</li><li>Cytokine biology and infection-driven inflammation</li></ul>",
+      "education": "<ul><li>PhD in Immunology, University of New South Wales, Australia (WHO Scholar)</li><li>Graduate Diploma in Microbiology and Immunology, UNSW</li><li>MBBS, University of Rajshahi (University Medallist)</li></ul>",
+      "experience": "<ul><li>Visiting Academic and Research Fellow, BUHS</li><li>Global Vice-President, Sun Moon University, South Korea</li><li>Academic, School of Medical Sciences, UNSW (5+ years)</li><li>Scientist, Prince of Wales Hospital, Sydney (3+ years)</li></ul>",
+      "status": "published"
+    },
+    {
+      "name": "Tanzir Nawaz Khan",
+      "title": "Adjunct Faculty",
+      "photo": "assets/faculty/photos/tanzir-nawaz-khan.jpg",
+      "initials": "TN",
+      "overview": "",
+      "research": "",
+      "education": "",
+      "experience": "",
+      "status": "published"
+    },
+    {
+      "name": "Dr. ABM Rafiqul Islam",
+      "title": "Adjunct Faculty",
+      "photo": "assets/faculty/photos/abm-rafiqul-islam.jpg",
+      "initials": "RI",
+      "overview": "",
+      "research": "",
+      "education": "",
+      "experience": "",
+      "status": "published"
+    },
+    {
+      "name": "Dr. Maliha Farzana",
+      "title": "Adjunct Faculty",
+      "photo": "assets/faculty/photos/maliha-farzana.jpg",
+      "initials": "MF",
+      "overview": "Dentist and public health specialist in environmental health and safety, and guest lecturer at BUHS.",
+      "research": "<ul><li>Environmental risk and hazard analysis</li><li>Dental public health</li><li>Data analysis with SPSS and GIS training</li></ul>",
+      "education": "<ul><li>Dental studies, University of Dhaka</li><li>Public health coursework including epidemiology, biostatistics, environmental toxicology and environmental risk analysis, BUHS</li><li>Post-graduation training in Periodontology and in Oral and Maxillofacial Surgery, Dhaka Dental College</li><li>Training in GIS, BUHS</li></ul>",
+      "experience": "<ul><li>Guest lecturer, BUHS (from July 2025)</li><li>Junior Dental Surgeon (from May 2023)</li></ul>",
+      "status": "published"
+    }
+  ]
+}
