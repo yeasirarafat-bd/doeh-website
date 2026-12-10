@@ -327,6 +327,31 @@
  }
 }
 </script>
+<style>
+.rs-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1rem;align-items:end}
+.rs-field{display:flex;flex-direction:column;gap:.4rem}
+.rs-field label{font-size:14px;font-weight:700;color:#0e4526}
+.rs-field input,.rs-field select{min-height:44px;padding:.6rem .8rem;border:1px solid #b9cfc0;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:#1b2a20}
+.rs-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.rs-item{background:#fff;border:1px solid #d7e6dc;border-radius:14px;padding:1.2rem 1.3rem}
+.rs-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:14px;color:#3f5348;margin:0 0 .6rem}
+.rs-type{background:#e8f5ed;color:#0e4526;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.rs-cite{font-family:Merriweather,Georgia,serif;font-size:17px;line-height:1.5;color:#1b2a20;margin:0}
+.rs-sum{font-size:15px;line-height:1.6;color:#1b2a20;margin:.5rem 0 0}
+.rs-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;font-weight:700;color:#0e4526}
+@media (max-width:860px){.rs-filters{grid-template-columns:1fr 1fr}.rs-wide{grid-column:1/-1}}
+@media (max-width:560px){.rs-filters{grid-template-columns:1fr}}
+</style>
+<style>
+main>section.fx-hero:first-child,main>section.rs-hero:first-child{min-height:0!important}
+main .fx-name{font-size:18px!important;line-height:1.3!important}
+main .rs-cite{font-size:17px!important;line-height:1.5!important}
+</style>
+<style>
+.pg-wrap{max-width:1320px;margin:0 auto;padding:0 1.25rem}
+@media (min-width:1360px){.pg-wrap{padding:0}}
+</style>
+<style>main>section.fx-hero,main>section.rs-hero,main>section.sec{padding-left:0!important;padding-right:0!important}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -400,184 +425,23 @@
 <!-- legacy hooks kept hidden so js/main.js does not break -->
 <div class="legacy-nav-stub" aria-hidden="true"><button class="hamburger" id="hamburger" onclick="toggleMenu()" tabindex="-1"></button><div class="mobile-menu" id="mobile-menu"></div></div>
 <main id="main" tabindex="-1">
-
-<!-- A. HERO -->
-<section class="cover" aria-labelledby="rs-h1">
-  <div class="cover-inner">
-    <div class="cover-text">
-      <h1 id="rs-h1">Research for Healthier Environments and Safer Workplaces</h1>
-      <p class="cover-lead">Research at DOEH looks at occupational, environmental and public health challenges, to support evidence-informed decisions, safer workplaces and healthier communities.</p>
-      <div class="cover-actions">
-        <a class="btn btn-white" href="#themes">Explore Research</a>
-        <a class="btn btn-outline-w" href="#publications">Browse Publications</a>
-      </div>
-    </div>
-    <div class="cover-media"><div class="cover-glass"><p class="cg-label">Research themes</p><ul class="cg-list"><li><a href="#themes">Occupational Health and Safety</a></li><li><a href="#themes">Environmental Health and Water Quality</a></li><li><a href="#themes">Climate, Disaster and Emergency Response</a></li><li><a href="#themes">Community and Public Health</a></li></ul></div></div>
+<section class="sec rs-hero" style="padding-top:clamp(3rem,7vw,4.5rem);padding-bottom:1.5rem;background:var(--offwhite)">
+  <div class="pg-wrap">
+    <h1 style="font-family:Merriweather,Georgia,serif;color:#0e4526;font-size:50px;line-height:1.15;margin:0 0 .75rem">Research</h1>
+    <p style="font-size:16px;line-height:1.6;color:#1b2a20;max-width:68ch;margin:0">Publications, theses and projects from the department. Search, or narrow the list by type, year and research area.</p>
   </div>
 </section>
-
-<!-- B. RESEARCH THEMES (proposed groupings built from faculty profile interests; not formal research centres) -->
-<section class="sec" id="themes" aria-labelledby="themes-h">
-  <div class="sec-inner">
-    <h2 class="sec-title" id="themes-h">Research themes</h2>
-    <div class="sec-divider"></div>
-    <p class="sec-sub">Themes drawn from the research interests listed on faculty profiles. They describe areas of expertise, not formal research centres or laboratories.</p>
-    <div class="rs-grid">
-      <article class="rs-theme"><div class="rs-theme-head"><span class="rs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <h3>Occupational Health and Safety</h3></div><p>Workplace hazards, injury prevention, ergonomics and the health of workers, with a focus on garment and other industrial settings.</p>
-        <ul class="rs-tags" aria-label="Topics"><li>Musculoskeletal disorders</li><li>Factory safety and inspection</li><li>Chemical and fire safety</li><li>Worker health</li></ul></article>
-      <article class="rs-theme"><div class="rs-theme-head"><span class="rs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/></svg></span>
-        <h3>Environmental Health and Water Quality</h3></div><p>Environmental exposures and their effects on health, including arsenic in drinking water, pollution and waste.</p>
-        <ul class="rs-tags" aria-label="Topics"><li>Arsenic and drinking water</li><li>Air and noise pollution</li><li>Waste disposal</li><li>Indoor air pollution</li></ul></article>
-      <article class="rs-theme"><div class="rs-theme-head"><span class="rs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/><path d="M3 19c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/><circle cx="12" cy="6" r="2.5"/></svg></span>
-        <h3>Climate, Disaster and Emergency Response</h3></div><p>How climate change, disasters and emergencies affect health and how communities can prepare and respond.</p>
-        <ul class="rs-tags" aria-label="Topics"><li>Disaster risk reduction</li><li>Climate change and health</li><li>Community resilience</li><li>Fire safety</li></ul></article>
-      <article class="rs-theme"><div class="rs-theme-head"><span class="rs-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.2 5 2.5 5 5.8"/></svg></span>
-        <h3>Community and Public Health</h3></div><p>The health of communities and vulnerable groups, including nutrition, maternal and child health and non-communicable disease.</p>
-        <ul class="rs-tags" aria-label="Topics"><li>Maternal and child health</li><li>Nutrition and food security</li><li>Non-communicable diseases</li><li>Epidemiology</li></ul></article>
-    </div>
-  </div>
-</section>
-
-<!-- C. RESEARCH IN PRACTICE (only items verified against the publisher or PubMed record) -->
-<section class="sec rs-alt" id="research-in-practice" aria-labelledby="rip-h">
-  <div class="sec-inner">
-    <h2 class="sec-title" id="rip-h">Research in practice</h2>
-    <div class="sec-divider"></div>
-    <p class="sec-sub">Two studies by DOEH faculty that look at the health of workers in Bangladesh.</p>
-    <div class="rs-feature-grid">
-      <article class="rs-feature"><span class="rs-badge">Occupational health</span>
-        <h3>Blood Lead Levels and Health Problems of Lead Acid Battery Workers in Bangladesh</h3><p class="rs-meta">Sk Akhtar Ahmad, Manzurul Haque Khan, Salamat Khandker, A F M Sarwar, Nahid Yasmin, M H Faruquee, Rabeya Yasmin</p><p class="rs-meta"><em>The Scientific World Journal</em>, 2014</p>
-        <p class="rs-sum">Cross-sectional study of 118 workers in 15 lead acid battery industries in Dhaka. Mean blood lead level was 65.25 μg/dL, and higher levels were associated with hypertension and anaemia among the workers.</p>
-        <p class="rs-meta">DOEH faculty authors: Sk Akhtar Ahmad, A F M Sarwar, M H Faruquee.</p>
-        <p class="rs-meta">Affiliation listed on the paper includes the Department of Occupational and Environmental Health, BUHS.</p>
-        <a class="rs-link" href="https://doi.org/10.1155/2014/974104" target="_blank" rel="noopener">Read the article<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-feature"><span class="rs-badge">Occupational health</span>
-        <h3>Slips, Trips and Falls among the workers in a garment industry in Dhaka, Bangladesh</h3><p class="rs-meta">Ali Kamal Mostofa Rubel, Sarmin Sultana, AKM Masum Ul Alam, Saika Nizam, Rabeya Yasmin, Sk Akhtar Ahmad, Mahmud Hossain Faruquee</p><p class="rs-meta"><em>International Journal of Occupational Safety and Health</em>, 2021</p>
-        <p class="rs-sum">Cross-sectional study of 208 garment workers in one Dhaka factory. 29.8% reported a slip, trip or fall in the previous six months, and workplace stress was the most commonly reported contributing factor.</p>
-        <p class="rs-meta">DOEH faculty authors: AKM Masum Ul Alam, Saika Nizam, Sk Akhtar Ahmad, Mahmud Hossain Faruquee.</p>
-        
-        <a class="rs-link" href="https://nepjol.info/index.php/IJOSH/article/view/36062" target="_blank" rel="noopener">Read the article<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a></article>
-    </div>
-  </div>
-</section>
-
-<!-- D. PUBLICATIONS AND STUDENT RESEARCH -->
-<section class="sec" id="publications" aria-labelledby="pubs-h">
-  <div class="sec-inner">
-    <h2 class="sec-title" id="pubs-h">Publications</h2>
-    <div class="sec-divider"></div>
-    <p class="sec-sub">Journal articles by DOEH faculty. Each entry was checked against the publisher or PubMed record and links to the original source.</p>
-    <ol class="rs-pubs">
-        <li class="rs-pub"><span class="rs-badge rs-badge-sm">Occupational health</span>
-          <h3><a href="https://nepjol.info/index.php/IJOSH/article/view/36062" target="_blank" rel="noopener">Slips, Trips and Falls among the workers in a garment industry in Dhaka, Bangladesh<span class="sr-only"> (opens in a new tab)</span></a></h3>
-          <p class="rs-meta">Ali Kamal Mostofa Rubel, Sarmin Sultana, AKM Masum Ul Alam, Saika Nizam, Rabeya Yasmin, Sk Akhtar Ahmad, Mahmud Hossain Faruquee</p>
-          <p class="rs-meta"><em>International Journal of Occupational Safety and Health</em>, 2021</p></li>
-        <li class="rs-pub"><span class="rs-badge rs-badge-sm">Occupational health</span>
-          <h3><a href="https://doi.org/10.1155/2014/974104" target="_blank" rel="noopener">Blood Lead Levels and Health Problems of Lead Acid Battery Workers in Bangladesh<span class="sr-only"> (opens in a new tab)</span></a></h3>
-          <p class="rs-meta">Sk Akhtar Ahmad, Manzurul Haque Khan, Salamat Khandker, A F M Sarwar, Nahid Yasmin, M H Faruquee, Rabeya Yasmin</p>
-          <p class="rs-meta"><em>The Scientific World Journal</em>, 2014</p></li>
-        <li class="rs-pub"><span class="rs-badge rs-badge-sm">Environmental health</span>
-          <h3><a href="https://link.springer.com/article/10.1007/s00204-012-0964-6" target="_blank" rel="noopener">Enhanced carcinogenicity by coexposure to arsenic and iron and a novel remediation system for the elements in well drinking water<span class="sr-only"> (opens in a new tab)</span></a></h3>
-          <p class="rs-meta">Kumasaka MY, Yamanoshita O, Shimizu S, Ohnuma S, Furuta A, Yajima I, Nizam S, Khalequzzaman M, Shekhar HU, Nakajima T, Kato M</p>
-          <p class="rs-meta"><em>Archives of Toxicology 87(3):439 to 447</em>, 2013</p></li>
-        <li class="rs-pub"><span class="rs-badge rs-badge-sm">Environmental health</span>
-          <h3><a href="https://www.mdpi.com/1660-4601/10/3/1006/html" target="_blank" rel="noopener">Differences in Urinary Arsenic Metabolites between Diabetic and Non-Diabetic Subjects in Bangladesh<span class="sr-only"> (opens in a new tab)</span></a></h3>
-          <p class="rs-meta">Saika Nizam, Masashi Kato, Hiroshi Yatsuya, Md. Khalequzzaman, Shoko Ohnuma, Hisao Naito, Tamie Nakajima</p>
-          <p class="rs-meta"><em>International Journal of Environmental Research and Public Health 10(3):1006 to 1019</em>, 2013</p></li>
-        <li class="rs-pub"><span class="rs-badge rs-badge-sm">Environmental health</span>
-          <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1240346" target="_blank" rel="noopener">Arsenic in drinking water and pregnancy outcomes<span class="sr-only"> (opens in a new tab)</span></a></h3>
-          <p class="rs-meta">S A Ahmad, M H Sayed, S Barua, M H Khan, M H Faruquee, A Jalil, S A Hadi, H K Talukder</p>
-          <p class="rs-meta"><em>Environmental Health Perspectives 109(6):629 to 631</em>, 2001</p></li>
-    </ol>
-    <div class="rs-empty"><strong>Student dissertations and theses</strong>Student research will be listed here once the department confirms what can be shared publicly.</div>
-  </div>
-</section>
-
-<!-- E. FACULTY RESEARCH EXPERTISE (interests as listed on the existing faculty profiles) -->
-<section class="sec rs-alt" id="faculty-expertise" aria-labelledby="fx-h">
-  <div class="sec-inner">
-    <h2 class="sec-title" id="fx-h">Faculty research expertise</h2>
-    <div class="sec-divider"></div>
-    <p class="sec-sub">Research interests as listed on each faculty profile.</p>
-    <div class="rs-fac">
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;SA&lt;/span&gt;'"/>
-          <div><h3>Prof. Dr. Sk Akhtar Ahmad</h3><p class="rs-role">Professor &amp; Advisor</p></div></div>
-        <ul><li>Environmental health, especially arsenic contamination of water</li><li>Climate change, air and noise pollution, and waste disposal</li><li>Occupational health: hazard assessment, occupational diseases and injury, agricultural workers</li></ul>
-        <a class="rs-link" href="academics.html#profile-akhtar">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/mh-faruquee.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;MF&lt;/span&gt;'"/>
-          <div><h3>Prof. Dr. M H Faruquee</h3><p class="rs-role">Professor &amp; Head of Department</p></div></div>
-        <ul><li>Climate change and health</li><li>Occupational health and safety</li><li>Environmental health and health systems assessment</li></ul>
-        <a class="rs-link" href="academics.html#profile-faruquee">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/saika-nizam.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;SN&lt;/span&gt;'"/>
-          <div><h3>Dr Saika Nizam</h3><p class="rs-role">Associate Professor</p></div></div>
-        <ul><li>Arsenic exposure and health</li><li>Occupational noise exposure</li><li>Non-communicable disease epidemiology</li></ul>
-        <a class="rs-link" href="academics.html#profile-nizam">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/afm-sarwar.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;AS&lt;/span&gt;'"/>
-          <div><h3>Prof. A F M Sarwar</h3><p class="rs-role">Honorary Professor</p></div></div>
-        <ul><li>Oral health among arsenic-exposed and non-exposed populations</li><li>Arsenicosis, fluoride and their health consequences</li><li>Indoor air pollution and behaviour change training</li></ul>
-        <a class="rs-link" href="academics.html#profile-sarwar">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/abu-nayeem-shahidullah.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;AS&lt;/span&gt;'"/>
-          <div><h3>Mr. Abu Nayeem Md Shahidullah</h3><p class="rs-role">Ex Director General, Fire Service &amp; Civil Defence</p></div></div>
-        <ul><li>Disaster risk reduction and emergency response</li><li>Fire safety and occupational health and safety</li><li>Institutional development and capacity building</li></ul>
-        <a class="rs-link" href="academics.html#profile-shahidullah">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/shafiur-rahman.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;MR&lt;/span&gt;'"/>
-          <div><h3>Dr. Md. Shafiur Rahman</h3><p class="rs-role">Associate Professor</p></div></div>
-        <ul><li>Tuberculosis among garment workers and in healthcare settings</li><li>Musculoskeletal disorders among weaving workers</li><li>Health problems of nurses, media workers and healthcare workers</li></ul>
-        <a class="rs-link" href="academics.html#profile-shafiur">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/abul-ehsan.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;ME&lt;/span&gt;'"/>
-          <div><h3>Dr. Md. Abul Ehsan</h3><p class="rs-role">Associate Professor</p></div></div>
-        <ul><li>Factory inspection and occupational safety and health policy</li><li>Structural, fire and electrical risk assessment in garment, plastic and chemical factories</li><li>Employment injury compensation schemes</li></ul>
-        <a class="rs-link" href="academics.html#profile-ehsan">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/masum-ul-alam.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;AA&lt;/span&gt;'"/>
-          <div><h3>Mr. A K M Masum Ul Alam</h3><p class="rs-role">Adjunct Faculty</p></div></div>
-        <ul><li>Guidelines on safety committees, risk assessment, chemical safety, fire safety and emergency preparedness</li><li>Guidelines on personal protective equipment and electrical safety</li><li>OSH training manuals for employers and youth</li></ul>
-        <a class="rs-link" href="academics.html#profile-masum">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/afm-wali-islam.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;AI&lt;/span&gt;'"/>
-          <div><h3>Dr. AFM Wali Islam</h3><p class="rs-role">Professor</p></div></div>
-        <ul><li>Mucosal immunology and epithelial barrier function</li><li>Gut and liver immune interactions</li><li>Inflammatory bowel disease and host-microbiome interactions</li></ul>
-        <a class="rs-link" href="academics.html#profile-wali">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="rs-person"><div class="rs-person-top">
-          <img class="rs-avatar" src="assets/faculty/photos/maliha-farzana.jpg" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;rs-avatar-fb&quot; aria-hidden=&quot;true&quot;&gt;MF&lt;/span&gt;'"/>
-          <div><h3>Dr. Maliha Farzana</h3><p class="rs-role">Adjunct Faculty</p></div></div>
-        <ul><li>Environmental risk and hazard analysis</li><li>Dental public health</li><li>Data analysis with SPSS and GIS training</li></ul>
-        <a class="rs-link" href="academics.html#profile-maliha">View full profile <span aria-hidden="true">&rarr;</span></a></article>
-    </div>
-  </div>
-</section>
-
-<!-- F. STUDENT RESEARCH PATHWAY -->
-<section class="sec" id="student-research" aria-labelledby="sr-h">
-  <div class="sec-inner">
-    <h2 class="sec-title" id="sr-h">Doing research as a student</h2>
-    <div class="sec-divider"></div>
-    <p class="sec-sub">The steps of a typical research project, to help you think about your own question.</p>
-    <ol class="rs-steps"><li><h3>Ask a clear question</h3><p>Start from a real problem in a workplace, community or environment, and state what you want to find out.</p></li><li><h3>Review the literature</h3><p>See what is already known, including the studies listed on this page, and find the gap your question fills.</p></li><li><h3>Choose a study design</h3><p>Match the design to the question, for example a cross-sectional survey, a case-control study or an exposure assessment.</p></li><li><h3>Collect and analyse data</h3><p>Plan the sample and measures, collect the data carefully and analyse it with an appropriate method.</p></li><li><h3>Protect participants and data</h3><p>Follow research ethics, obtain informed consent and handle personal data responsibly.</p></li><li><h3>Share the findings</h3><p>Write up the results clearly and communicate them to the people who can use them.</p></li></ol>
-    <p class="rs-note">Thesis requirements and supervision arrangements are set by each program. To ask about current requirements, <a href="contact.html">contact the department</a>.</p>
-  </div>
-</section>
-
-<!-- G+H. CLOSING CALL TO ACTION -->
-<section class="cta-band" aria-labelledby="cta-heading">
-  <div class="cta-inner">
-    <div class="cta-text">
-      <h2 class="cta-title" id="cta-heading">Explore Research with DOEH</h2>
-      <p class="cta-sub">Meet the faculty, read the publications, or get in touch to talk about research or collaboration.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="cta-btn cta-btn-primary" href="academics.html#faculty">Faculty profiles</a>
-      <a class="cta-btn cta-btn-ghost" href="#publications">Browse publications</a>
-      <a class="cta-btn cta-btn-ghost" href="contact.html">Contact the department</a>
-    </div>
+<section class="sec" style="padding-top:0">
+  <div class="pg-wrap">
+    <form class="rs-filters" role="search" onsubmit="return false">
+      <div class="rs-field rs-wide"><label for="rsQ">Search</label><input id="rsQ" type="search" placeholder="Title, faculty or keyword" autocomplete="off"/></div>
+      <div class="rs-field"><label for="rsType">Type</label><select id="rsType"><option value="">All types</option></select></div>
+      <div class="rs-field"><label for="rsYear">Year</label><select id="rsYear"><option value="">All years</option></select></div>
+      <div class="rs-field"><label for="rsArea">Research area</label><select id="rsArea"><option value="">All areas</option></select></div>
+    </form>
+    <p id="rsCount" style="font-size:15px;color:#3f5348;margin:1rem 0" aria-live="polite"></p>
+    <ul id="rsList" class="rs-list" role="list"></ul>
+    <p id="rsEmpty" hidden style="font-size:16px;color:#1b2a20">No entries match these filters. Try a different search or clear the filters.</p>
   </div>
 </section>
 </main>
@@ -644,5 +508,50 @@
 
 <script src="js/main.js?v=20261101"></script>
 
+<script>
+(function(){
+  var items=[], list=document.getElementById('rsList'), count=document.getElementById('rsCount'), empty=document.getElementById('rsEmpty');
+  var q=document.getElementById('rsQ'), type=document.getElementById('rsType'), year=document.getElementById('rsYear'), area=document.getElementById('rsArea');
+  function el(tag,cls,text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+  function uniq(a){return a.filter(function(v,i){return v && a.indexOf(v)===i;});}
+  function fill(sel,values){values.sort().reverse().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);});}
+  function safeHttps(u){return /^https:\/\//.test(u||'');}
+  function draw(){
+    var term=(q.value||'').trim().toLowerCase();
+    var t=type.value, y=year.value, a=area.value;
+    var rows=items.filter(function(it){
+      if(t && it.type!==t) return false;
+      if(y && String(it.year)!==y) return false;
+      if(a && it.area!==a) return false;
+      if(term){var hay=(it.citation+' '+it.faculty+' '+it.area+' '+it.summary).toLowerCase(); if(hay.indexOf(term)===-1) return false;}
+      return true;
+    });
+    list.textContent='';
+    count.textContent=rows.length+(rows.length===1?' entry':' entries');
+    empty.hidden=rows.length>0;
+    rows.forEach(function(it){
+      var li=el('li','rs-item');
+      var meta=el('div','rs-meta');
+      meta.appendChild(el('span','rs-type',it.type||'Entry'));
+      if(it.year)meta.appendChild(el('span','',it.year));
+      if(it.area)meta.appendChild(el('span','',it.area));
+      li.appendChild(meta);
+      li.appendChild(el('p','rs-cite',it.citation));
+      if(it.faculty)li.appendChild(el('p','rs-sum','Faculty: '+it.faculty));
+      if(it.summary)li.appendChild(el('p','rs-sum',it.summary));
+      if(safeHttps(it.link)){var a=el('a','rs-link','Read more'); a.href=it.link; a.rel='noopener'; li.appendChild(a);}
+      list.appendChild(li);
+    });
+  }
+  [q,type,year,area].forEach(function(c){c.addEventListener('input',draw);c.addEventListener('change',draw);});
+  fetch('content/research.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+    items=(d.items||[]).filter(function(it){return it && it.status!=='hidden' && it.citation;});
+    fill(type,uniq(items.map(function(i){return i.type;})));
+    fill(year,uniq(items.map(function(i){return String(i.year||'');})));
+    fill(area,uniq(items.map(function(i){return i.area;})));
+    draw();
+  }).catch(function(){draw();});
+})();
+</script>
 </body>
 </html>
