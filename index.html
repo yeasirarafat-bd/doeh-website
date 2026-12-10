@@ -300,6 +300,33 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 
 <script>document.documentElement.classList.add('pl')</script>
 
+<style>
+/* Home hero: full-screen video, nothing on top of it */
+.hm-video-hero{position:relative;height:calc(100vh - var(--hdr-h,97px));height:calc(100svh - var(--hdr-h,97px));min-height:420px;overflow:hidden;background:#0e4526}
+.hm-video-frame{position:absolute;inset:0;overflow:hidden;opacity:var(--vo,1);transition:opacity .2s linear}
+.hm-video-frame iframe{position:absolute;top:50%;left:50%;width:max(100%,calc((100svh - var(--hdr-h,97px))*16/9));height:max(100%,calc(100vw*9/16));min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(var(--s,1));border:0;pointer-events:none;will-change:transform}
+.hm-video-pause{position:absolute;right:clamp(1rem,3vw,2.25rem);bottom:clamp(1rem,3vw,2.25rem);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(14,69,38,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.hm-video-pause:hover{background:rgba(14,69,38,.6);transform:scale(1.06)}
+.hm-video-pause:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hm-video-pause svg{width:18px;height:18px;fill:currentColor}
+.hm-video-pause .ic-play{display:none}
+.hm-video-hero.is-paused .ic-pause{display:none}
+.hm-video-hero.is-paused .ic-play{display:block}
+.hm-video-hero.is-still{background:#0e4526}
+.hm-video-hero.is-still .hm-video-frame,.hm-video-hero.is-still .hm-video-pause{display:none}
+/* Field visit loop: continuous, pauses on hover and focus */
+.hm-field-loop{background:#f3f8f4;padding:clamp(2.5rem,5vw,4rem) 0;overflow:hidden}
+.fl-track{display:flex;gap:1.25rem;width:max-content;animation:fl-scroll var(--fl-dur,48s) linear infinite;will-change:transform}
+.hm-field-loop:hover .fl-track,.hm-field-loop:focus-within .fl-track{animation-play-state:paused}
+.fl-item{flex:0 0 auto;width:clamp(260px,30vw,420px);margin:0}
+.fl-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#e8f1ec}
+.fl-item figcaption{font-size:15px;line-height:1.5;color:#1b2a20;margin-top:.6rem}
+@keyframes fl-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - .625rem))}}
+@media (prefers-reduced-motion:reduce){
+  .fl-track{animation:none;width:auto;overflow-x:auto}
+  .hm-video-frame{opacity:1!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -375,26 +402,21 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <div class="legacy-nav-stub" aria-hidden="true"><button class="hamburger" id="hamburger" onclick="toggleMenu()" tabindex="-1"></button><div class="mobile-menu" id="mobile-menu"></div></div>
 <main id="main" tabindex="-1">
 <!-- HERO -->
-<section class="cover hm-hero" aria-label="Welcome to DOEH">
-  <div class="hm-media" id="hm-media" aria-hidden="true"></div>
-  <div class="welcome" id="welcome" aria-hidden="true"></div>
-  <div class="cover-inner">
-    <div class="cover-text">
-      <p class="cover-eyebrow">Dhaka, Bangladesh</p>
-      <h1 class="hm-h1"><span class="w" style="--i:0">Occupational</span> <span class="w" style="--i:1">and</span> <em><span class="w" style="--i:2">Environmental</span> <span class="w" style="--i:3">Health</span></em></h1>
-      <p class="cover-institution">Department of Occupational &amp; Environmental Health, Bangladesh University of Health Sciences</p>
-      <p class="cover-lead">We prepare professionals to protect people and the environment where the risk is highest: factory floors, construction sites, and industries across Bangladesh.</p>
-      <div class="cover-actions">
-        <a class="btn btn-white" href="academics.html">Explore programs</a>
-        <a class="btn btn-outline-w" href="alumni.html">Meet our alumni</a>
-      </div>
-    </div>
-    <div class="cover-media">
-      <div class="cover-stack">
-        <div class="cover-glass"><div class="cg-row"><img src="assets/iosh-logo.png" alt="IOSH logo" width="704" height="385"/><div><p class="cg-label">IOSH accredited</p><p class="cg-desc">BPH &amp; MPH programs</p></div></div></div>
-      </div>
-    </div>
+<section class="hm-video-hero" aria-label="DOEH video">
+  <div class="hm-video-frame" id="hmVideoFrame">
+    <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1"
+      src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1"
+      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
+  <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
+    <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+</section>
+
+<!-- FIELD VISIT LOOP: appears when photos are published in the CMS -->
+<section class="hm-field-loop" id="fieldLoop" aria-label="Field visits" hidden>
+  <div class="fl-track" id="flTrack"></div>
 </section>
 
 <!-- STATS -->
@@ -471,7 +493,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  </div>
 </section>
 <!-- CAMPUS -->
-<section class="hm-sec hm-campussec">
+<section class="hm-sec hm-campussec" hidden>
  <div class="hm-in hm-campus">
   <div class="hm-campus-copy">
    <div class="hm-eye" data-r>Our campus</div>
@@ -784,6 +806,67 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   var p=vid.play();if(p&&p.catch)p.catch(function(){slides();});
   setTimeout(function(){if(!videoOn)slides();},6000);
   document.addEventListener('visibilitychange',function(){if(!vid||!videoOn||paused)return;if(document.hidden)vid.pause();else{var q=vid.play();if(q&&q.catch)q.catch(function(){});}});
+})();
+</script>
+<script>
+/* Home hero: video control, scroll-linked depth, field visit loop */
+(function(){
+  var hero=document.querySelector('.hm-video-hero'); if(!hero) return;
+  // Keep the hero exactly under the header, at every width
+  var hdr=document.querySelector('.site-header');
+  function setHdr(){ if(hdr) document.documentElement.style.setProperty('--hdr-h',hdr.getBoundingClientRect().height+'px'); }
+  setHdr(); window.addEventListener('resize',setHdr);
+  var frame=document.getElementById('hmVideoFrame'), iframe=document.getElementById('hmVideo'), btn=document.getElementById('hmPause');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ hero.classList.add('is-still'); }
+  function send(fn){ if(iframe&&iframe.contentWindow){ iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*'); } }
+  if(btn&&!reduce){
+    btn.addEventListener('click',function(){
+      var paused=hero.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed',paused?'true':'false');
+      btn.setAttribute('aria-label',paused?'Play video':'Pause video');
+      send(paused?'pauseVideo':'playVideo');
+    });
+  }
+  // Scroll depth: the video settles slightly as the visitor scrolls past it
+  if(!reduce){
+    var ticking=false;
+    function depth(){
+      var r=hero.getBoundingClientRect(), h=r.height||1;
+      var p=Math.min(1,Math.max(0,-r.top/h));
+      if(iframe) iframe.style.setProperty('--s',(1+p*0.08).toFixed(4));
+      if(frame) frame.style.setProperty('--vo',(1-p*0.6).toFixed(3));
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(depth);} },{passive:true});
+    depth();
+  }
+  // Field visit loop: built from the CMS list, hidden when empty
+  var sec=document.getElementById('fieldLoop'), track=document.getElementById('flTrack');
+  if(sec&&track){
+    fetch('content/gallery.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
+      var items=[];
+      ((d&&Array.isArray(d.items))?d.items:[]).forEach(function(a){
+        if(!a||a.status==='hidden')return;
+        (a.photos||[]).forEach(function(p){
+          if(p&&p.image&&Array.isArray(p.showOn)&&p.showOn.indexOf('home')!==-1){items.push({image:p.image,alt:p.alt||'',caption:p.caption||''});}
+        });
+      });
+      if(!items.length) return;
+      function slide(it,clone){
+        var f=document.createElement('figure'); f.className='fl-item';
+        var im=document.createElement('img'); im.src=it.image; im.loading='lazy'; im.decoding='async';
+        im.alt=clone?'':(it.alt||''); if(clone) im.setAttribute('aria-hidden','true');
+        f.appendChild(im);
+        if(it.caption&&!clone){ var c=document.createElement('figcaption'); c.textContent=it.caption; f.appendChild(c); }
+        return f;
+      }
+      items.forEach(function(it){track.appendChild(slide(it,false));});
+      items.forEach(function(it){track.appendChild(slide(it,true));});
+      track.style.setProperty('--fl-dur',Math.max(24,items.length*7)+'s');
+      sec.hidden=false;
+    });
+  }
 })();
 </script>
 </body>
