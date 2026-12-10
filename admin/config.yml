@@ -464,6 +464,7 @@ collections:
         - Thesis
         - Project
         - Research area
+        - Student project or research
         hint: Visitors filter by this.
       - label: Year
         name: year
