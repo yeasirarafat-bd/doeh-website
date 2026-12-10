@@ -9,6 +9,24 @@
 - [News and Events](https://doeh.buhs.ac.bd/news.html): department news and upcoming events
 - [Gallery](https://doeh.buhs.ac.bd/gallery.html): photographs from fieldwork, classes, and events
 - [Alumni](https://doeh.buhs.ac.bd/alumni.html): graduates and how to join the alumni network
+- [Faculty](https://doeh.buhs.ac.bd/faculty.html): all teachers and advisors, with designations and research interests
+- [FAQ](https://doeh.buhs.ac.bd/faq.html): common questions on programs, accreditation, admission and contact
+- [Contact](https://doeh.buhs.ac.bd/contact.html): email, phone, and address
+
+## Contact
+- Email: oeh@buhs.ac.bd
+- Address: 125/1 Darus Salam (Technical Crossing), Mirpur, Dhaka-1216, Bangladesh# Department of Occupational and Environmental Health (DOEH), Bangladesh University of Health Sciences (BUHS)
+
+> The DOEH at BUHS, Dhaka, teaches occupational and environmental health and safety. Established in 2012. Programs: Bachelor of Public Health (BPH), Master of Public Health in Occupational Health and Safety (MPH-OHS), and Master of Public Health in Environmental Health and Safety (MPH-EHS). BPH and MPH-OHS are accredited by IOSH. Intakes are in Spring (April) and Fall (October). The department has 12 faculty and advisors and is approved by the University Grants Commission (UGC).
+
+## Key pages
+- [Home](https://doeh.buhs.ac.bd/): overview of the department and its programs
+- [Academics](https://doeh.buhs.ac.bd/academics.html): programs, credits, faculty, and the academic calendar
+- [Research](https://doeh.buhs.ac.bd/research.html): research work and publications
+- [News and Events](https://doeh.buhs.ac.bd/news.html): department news and upcoming events
+- [Gallery](https://doeh.buhs.ac.bd/gallery.html): photographs from fieldwork, classes, and events
+- [Alumni](https://doeh.buhs.ac.bd/alumni.html): graduates and how to join the alumni network
+- [Faculty](https://doeh.buhs.ac.bd/faculty.html): all teachers and advisors, with designations and research interests
 - [FAQ](https://doeh.buhs.ac.bd/faq.html): common questions on programs, accreditation, admission and contact
 - [Contact](https://doeh.buhs.ac.bd/contact.html): email, phone, and address
 
