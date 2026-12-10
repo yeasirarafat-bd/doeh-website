@@ -375,3 +375,130 @@ collections:
             value: alumni
           default:
           - gallery
+- name: faculty
+  label: Faculty
+  label_singular: Teacher
+  description: Every teacher shown on the Faculty page. Hidden teachers are saved but not shown.
+  icon: school
+  files:
+  - name: faculty
+    label: Faculty list
+    file: content/faculty.json
+    media_folder: assets/faculty/photos
+    public_folder: assets/faculty/photos
+    fields:
+    - label: Teachers
+      label_singular: Teacher
+      name: items
+      widget: list
+      collapsed: true
+      summary: '{{fields.status}} | {{fields.name}}'
+      fields:
+      - label: Full name with title
+        name: name
+        widget: string
+        hint: 'For example: Dr. Saika Nizam'
+      - label: Designation
+        name: title
+        widget: string
+        hint: 'For example: Associate Professor'
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+        hint: Portrait, about 3 by 4. Large files are shrunk automatically.
+      - label: Initials (used if there is no photo)
+        name: initials
+        widget: string
+        required: false
+      - label: Profile overview
+        name: overview
+        widget: text
+        required: false
+      - label: Research interests
+        name: research
+        widget: text
+        required: false
+      - label: Education
+        name: education
+        widget: text
+        required: false
+      - label: Experience
+        name: experience
+        widget: text
+        required: false
+      - label: Show on the website
+        name: status
+        widget: select
+        default: published
+        options:
+        - label: Shown
+          value: published
+        - label: Hidden
+          value: hidden
+- name: research
+  label: Research
+  label_singular: Entry
+  description: Research publications, theses and projects. Use Type, Year and Research area so visitors can filter the list.
+  icon: science
+  files:
+  - name: research
+    label: Research list
+    file: content/research.json
+    media_folder: assets/research
+    public_folder: assets/research
+    fields:
+    - label: Entries
+      label_singular: Entry
+      name: items
+      widget: list
+      collapsed: true
+      summary: '{{fields.year}} | {{fields.type}} | {{fields.citation}}'
+      fields:
+      - label: Type
+        name: type
+        widget: select
+        default: Publication
+        options:
+        - Publication
+        - Thesis
+        - Project
+        - Research area
+        hint: Visitors filter by this.
+      - label: Year
+        name: year
+        widget: string
+        hint: 'For example: 2013'
+      - label: Research area
+        name: area
+        widget: string
+        required: false
+        hint: 'Topic, for example: Arsenic exposure, Occupational health. Visitors filter by this.'
+      - label: Faculty (name as shown on the Faculty page)
+        name: faculty
+        widget: string
+        required: false
+      - label: Title and citation
+        name: citation
+        widget: text
+        hint: Full title, journal and year.
+      - label: Short summary
+        name: summary
+        widget: text
+        required: false
+      - label: Link (must start with https)
+        name: link
+        widget: string
+        required: false
+        pattern:
+        - ^(https://.*)?$
+        - Links must start with https://
+      - label: Show on the website
+        name: status
+        widget: select
+        default: published
+        options:
+        - label: Shown
+          value: published
+        - label: Hidden
+          value: hidden
