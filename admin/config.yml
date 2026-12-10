@@ -322,10 +322,10 @@ collections:
         widget: text
         required: false
         hint: One or two sentences about the album.
-      - label: Cover photo
+      - label: Book cover (optional, front of the book only)
         name: cover
         widget: image
-        hint: Shown on the album card. Pick one of the photos below, or upload a new one.
+        hint: Only for the front of the book. Field visit and other photos go in Photos below.
       - label: Cover description
         name: coverAlt
         widget: string
@@ -340,41 +340,11 @@ collections:
         - label: Hidden (saved, not shown)
           value: hidden
         default: published
-      - label: Photos
-        label_singular: Photo
+      - label: Photos (select or drop many at once)
         name: photos
-        widget: list
-        collapsed: true
-        summary: '{{fields.caption}}'
-        hint: Drag to change the order. Every photo needs a description for screen readers.
-        fields:
-        - label: Photo
-          name: image
-          widget: image
-        - label: Description (alt text)
-          name: alt
-          widget: string
-          hint: 'Describe what the photo shows, for example: Students at the OSH conference, Dhaka.'
-        - label: Caption
-          name: caption
-          widget: string
-          required: false
-        - label: Show this photo on
-          name: showOn
-          widget: select
-          multiple: true
-          required: false
-          options:
-          - label: Gallery page
-            value: gallery
-          - label: Home page
-            value: home
-          - label: Academics page
-            value: academics
-          - label: Alumni page
-            value: alumni
-          default:
-          - gallery
+        widget: doeh-photos
+        default: []
+        hint: Add as many photos as you like. Give each one a description, and tick where it should appear. Photos ticked Home page appear in the moving strip on the Home page.
 - name: faculty
   label: Faculty
   label_singular: Teacher
