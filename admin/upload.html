@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add photos to an album | DOEH admin</title>
+<link rel="stylesheet" href="/admin/upload.css">
+</head>
+<body>
+<main class="up-wrap">
+  <h1>Add photos to an album</h1>
+  <p class="up-intro">Choose many photos at once. Each one is made smaller in your browser, uploaded, and added to the album. Then save the album.</p>
+  <p id="upAuth" class="up-note" role="status" hidden>You need to log in first. Open <a href="/admin/">the admin</a>, log in, then come back to this page.</p>
+
+  <section class="up-card" aria-labelledby="albumH">
+    <h2 id="albumH">1. Choose the album</h2>
+    <label for="upAlbum">Album</label>
+    <select id="upAlbum"></select>
+    <div id="upNew" hidden>
+      <label for="upTitle">Album title</label>
+      <input id="upTitle" type="text" placeholder="For example: Field visit, Barisal 2026">
+      <label for="upDate">Date</label>
+      <input id="upDate" type="date">
+      <label for="upCat">Category</label>
+      <select id="upCat">
+        <option>Convocation</option><option>Fieldwork</option><option>Classroom and Lab</option><option>Event</option><option>Campus</option><option>Field practice</option>
+      </select>
+      <label for="upDesc">Short description (optional)</label>
+      <textarea id="upDesc" rows="2"></textarea>
+    </div>
+    <label for="upStatus">Show this album on the website</label>
+    <select id="upStatus"><option value="published">Shown</option><option value="hidden">Hidden</option></select>
+  </section>
+
+  <section class="up-card" aria-labelledby="photosH">
+    <h2 id="photosH">2. Choose the photos</h2>
+    <label for="upFiles" class="up-drop">Choose many photos (hold Ctrl or Shift, or select them all)</label>
+    <input id="upFiles" type="file" accept="image/*" multiple>
+    <p id="upStatusLine" class="up-note" role="status" aria-live="polite"></p>
+    <div id="upList" class="up-list"></div>
+  </section>
+
+  <section class="up-card">
+    <h2>3. Save the album</h2>
+    <button id="upSave" type="button" class="up-btn" disabled>Save album</button>
+    <p id="upDone" class="up-note" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script src="/admin/compress.js"></script>
+<script src="/admin/upload.js"></script>
+</body>
+</html>
