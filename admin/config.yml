@@ -340,11 +340,43 @@ collections:
         - label: Hidden (saved, not shown)
           value: hidden
         default: published
-      - label: Photos (select or drop many at once)
+      - label: Photos (add as many as you like)
+        label_singular: Photo
         name: photos
-        widget: doeh-photos
-        default: []
-        hint: Add as many photos as you like. Give each one a description, and tick where it should appear. Photos ticked Home page appear in the moving strip on the Home page.
+        widget: list
+        collapsed: false
+        summary: '{{fields.caption}}'
+        hint: 'Each photo: pick its image, write a short description, and tick where it should appear: Gallery page and/or Home page. Photos ticked Home page appear in the moving strip on the Home page.'
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+        - label: Description (alt text)
+          name: alt
+          widget: string
+          hint: 'Describe what the photo shows, for example: Students at the OSH conference, Dhaka.'
+        - label: Caption
+          name: caption
+          widget: string
+          required: false
+        - label: Show this photo on
+          name: showOn
+          widget: select
+          multiple: true
+          required: false
+          options:
+          - label: Gallery page
+            value: gallery
+          - label: Home page
+            value: home
+          - label: Academics page
+            value: academics
+          - label: Alumni page
+            value: alumni
+          default:
+          - gallery
+          hint: Tick Home page for the moving strip on the Home page.
+        add_to_top: false
 - name: faculty
   label: Faculty
   label_singular: Teacher
