@@ -30,6 +30,48 @@
           "alt": "Berger Paints Field visit image 3"
         }
       ]
+    },
+    {
+      "status": "published",
+      "category": "Fieldwork",
+      "photos": [
+        {
+          "showOn": [
+            "gallery"
+          ],
+          "image": "/assets/gallery/_field-visit-1.webp",
+          "alt": "Field Visit 1"
+        },
+        {
+          "showOn": [
+            "gallery"
+          ],
+          "image": "/assets/gallery/_field-visit-2.webp",
+          "alt": "Field Visit 2"
+        },
+        {
+          "showOn": [
+            "gallery"
+          ],
+          "image": "/assets/gallery/_field-visit-3.webp",
+          "alt": "Field Visit 3"
+        },
+        {
+          "showOn": [
+            "gallery"
+          ],
+          "image": "/assets/gallery/_field-visit-4.webp",
+          "alt": "Field Visit 4"
+        },
+        {
+          "showOn": [
+            "gallery"
+          ],
+          "image": "/assets/gallery/_field-visit-5.webp",
+          "alt": "Field Visit 5"
+        }
+      ],
+      "title": "Field Visit "
     }
   ]
 }
