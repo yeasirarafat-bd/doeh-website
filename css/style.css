@@ -834,3 +834,144 @@ h3{
 
 
 /* ===== END SITE HEADER (single source) ===== */
+/* DOEH: ONE PASTE. Add all of this at the END of css/style.css. */
+
+/* STEP 1: show all content without waiting for scroll.
+   Paste at the END of css/style.css. Nothing else. */
+[class*="reveal"],
+.rv{
+  opacity:1 !important;
+  transform:none !important;
+  transition:none !important;
+}
+
+/* ==========================================================
+   CHECKPOINT 2: SHARED COMPONENTS
+   Paste at the END of css/style.css (after checkpoint 1).
+   These classes do nothing until a page uses them, so pasting
+   this block cannot change how any current page looks.
+   ========================================================== */
+
+/* Section heading block: eyebrow, title, short lead */
+.sec-head{max-width:46rem;margin:0 0 clamp(1.5rem,3vw,2.25rem)}
+.sec-head .eyebrow{display:block;font-size:var(--fs-small);font-weight:700;color:var(--green);margin-bottom:.5rem}
+.sec-head h2{color:var(--green3);margin:0 0 .6rem}
+.sec-head .lead{font-size:var(--fs-body);color:var(--gray);margin:0}
+
+/* Buttons: one size, one focus style */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.7rem 1.35rem;border-radius:10px;font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn-primary{background:var(--green3);color:#fff}
+.btn-primary:hover{background:var(--green2)}
+.btn-ghost{background:transparent;color:var(--green3);border-color:var(--green3)}
+.btn-ghost:hover{background:var(--green-pale)}
+.btn:focus-visible{outline:3px solid var(--green3);outline-offset:3px}
+
+/* Tabs and filter chips: scroll sideways on phones instead of wrapping */
+.tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.25rem 0 .5rem;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--border2);background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--green)}
+.tab[aria-selected="true"],.tab.is-active{background:var(--green3);border-color:var(--green3);color:#fff}
+.tab:focus-visible{outline:3px solid var(--green3);outline-offset:2px}
+
+/* Card: one surface style for every card */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1.25rem,2.4vw,1.75rem);min-width:0}
+.card h3{color:var(--green3);margin:0 0 .5rem}
+.card p{color:var(--navy);margin:0}
+
+/* Media card: fixed frame so images never shift the layout */
+.media-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.media-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.media-card .body{padding:1rem 1.15rem 1.25rem}
+.media-card .body h3{font-size:1.05rem;color:var(--green3);margin:0 0 .35rem}
+.media-card .body p{font-size:var(--fs-small);color:var(--gray);margin:0}
+
+/* Responsive grids: reflow by available width, never leave a lonely column */
+.grid-auto{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.grid-2{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+
+/* Inner-page intro: title and lead on one left edge, same on every device */
+.page-intro{max-width:1320px;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) var(--hpad,2rem) clamp(1.5rem,3vw,2.5rem)}
+.page-intro h1{color:var(--green3);margin:0 0 .75rem}
+.page-intro .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--gray);max-width:44rem;margin:0}
+
+/* Reduced motion: no transitions or movement */
+@media (prefers-reduced-motion:reduce){
+  .btn,.tab{transition:none}
+}
+
+/* ==========================================================
+   CHECKPOINT 3: VISIBILITY FIX + SHARED PAGE HERO
+   Paste at the END of css/style.css (after checkpoint 2).
+   ========================================================== */
+
+/* 1. Visibility: content never waits for a scroll event.
+      Pages hide their sections until a scroll observer reveals them;
+      where that observer is missing or has not fired, the section
+      stays blank. Motion is removed; the content is always shown. */
+[class*="reveal"],
+.rv{
+  opacity:1 !important;
+  transform:none !important;
+  transition:none !important;
+}
+
+/* 2. Shared page hero: one pattern for every inner page.
+      Deep green band, left-aligned text, optional framed image.
+      Same type scale on every device. */
+.page-hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0e4526 0%,#156030 100%);
+  color:#fff;
+  padding:clamp(3rem,7vw,5.5rem) var(--hpad,2rem) clamp(3rem,6vw,4.5rem);
+}
+.page-hero .wrap{
+  max-width:1320px;
+  margin:0 auto;
+  display:grid;
+  gap:clamp(2rem,4vw,3.5rem);
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  align-items:end;
+}
+.page-hero .copy{min-width:0}
+.page-hero .eyebrow{
+  display:inline-block;
+  font-size:var(--fs-small);
+  font-weight:700;
+  color:#a8e6bc;
+  margin-bottom:1rem;
+}
+.page-hero h1{
+  font-family:'Merriweather',serif;
+  font-size:var(--fs-h1) !important;
+  font-weight:900;
+  line-height:1.1 !important;
+  letter-spacing:0 !important;
+  color:#fff !important;
+  margin:0 0 1rem;
+  text-wrap:balance;
+}
+.page-hero .lead{
+  font-size:clamp(1.05rem,1.4vw,1.2rem);
+  line-height:1.6;
+  color:#d6eedf;
+  max-width:40rem;
+  margin:0;
+}
+.page-hero .frame{
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:4/3;
+  background:rgba(255,255,255,.08);
+}
+.page-hero .frame img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media (max-width:860px){
+  .page-hero .wrap{grid-template-columns:1fr}
+  .page-hero .frame{aspect-ratio:16/10}
+}
