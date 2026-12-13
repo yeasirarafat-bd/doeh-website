@@ -780,7 +780,61 @@ body{padding-top:0!important}
 .ssr-list b{display:block;font-size:.98rem;color:var(--green3,#0e4526)}
 .ssr-list small{color:var(--gray,#5b6e63);font-size:.82rem}
 .ssr-empty{margin:.9rem .25rem 0;color:var(--gray,#5b6e63);font-size:.92rem}
+/* ==========================================================
+   CHECKPOINT 1: TYPE AND SPACING SYSTEM
+   Paste this whole block at the END of css/style.css.
+   Nothing else in the file is changed.
+   ========================================================== */
 
+:root{
+  --fs-body:1rem;                          /* 16px, minimum for paragraphs and list items */
+  --fs-small:0.875rem;                     /* 14px, captions and meta text only */
+  --fs-h3:1.25rem;                         /* 20px */
+  --fs-h2:clamp(1.75rem,2.8vw,2.5rem);     /* 28px on phones, 40px on desktop */
+  --fs-h1:clamp(2rem,4vw,3.125rem);        /* 32px on phones, 50px on desktop (inner pages) */
+  --lh-body:1.6;
+  --lh-head:1.2;
+  --space-section:clamp(2.5rem,5vw,4rem);  /* top and bottom rhythm for each section */
+  --fw-head:700;
+}
+
+body{
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+}
+
+p,li{
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+}
+
+h1,h2,h3{
+  font-family:'Merriweather',serif;
+  line-height:var(--lh-head);
+  letter-spacing:0;
+}
+
+h2{
+  font-size:var(--fs-h2);
+  font-weight:var(--fw-head);
+}
+
+h3{
+  font-size:var(--fs-h3);
+  font-weight:var(--fw-head);
+}
+
+/* Section rhythm for content sections (not the hero or the first band) */
+.sec + .sec{
+  padding-top:var(--space-section);
+  padding-bottom:var(--space-section);
+}
+
+/* Small text that must never fall below the minimum */
+.caption,.meta,figcaption{
+  font-size:var(--fs-small);
+  line-height:1.5;
+}
 
 
 /* ===== END SITE HEADER (single source) ===== */
