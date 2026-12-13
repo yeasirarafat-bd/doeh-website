@@ -284,6 +284,32 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 @media(max-width:1000px){.hm-campus{grid-template-columns:1fr}}
 @media(max-width:768px){.hm-partners .hm-in{padding:0 1.25rem}.hm-logo{width:140px;height:66px;padding:.45rem .6rem}.hm-helmet{width:150px;top:-3.2rem;right:-.4rem}}
 @media(prefers-reduced-motion:reduce){.hm-helmet img{animation:none}.hm-campus-tilt{transition:none;transform:none}.hm-marq{-webkit-mask-image:none;mask-image:none}.hm-marq-track{width:auto;flex-wrap:wrap;justify-content:center;transform:none!important}.hm-helmet{transform:rotate(-7deg)!important}.hm-campus-img{transform:scale(1.04)!important}}
+
+/* Home: field practice slideshow */
+.hs{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem)}
+.hs-stage{position:relative;aspect-ratio:16/8;border-radius:26px;overflow:hidden;background:#0b2a18;box-shadow:0 30px 70px rgba(14,69,38,.25)}
+.hs-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.hs-slide.on{opacity:1}
+.hs-slide img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.hs-slide.on img{animation:hsZoom 9s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes hsZoom{to{transform:scale(1)}}
+.hs-slide figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:3.5rem clamp(1.25rem,3vw,2.5rem) 1.5rem;color:#fff;background:linear-gradient(180deg,rgba(7,30,17,0),rgba(7,30,17,.85));opacity:0;translate:0 14px;transition:opacity .9s ease .45s,translate .9s cubic-bezier(.2,.7,.2,1) .45s}
+.hs-slide.on figcaption{opacity:1;translate:0 0}
+.hs-name{font-family:'Merriweather',serif;font-size:clamp(1.1rem,2vw,1.6rem);font-weight:700}
+.hs-count{font-weight:700;font-size:.95rem;color:#a8e6bc;letter-spacing:.04em}
+.hs-arrow{position:absolute;top:50%;translate:0 -50%;z-index:3;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(7,30,17,.5);color:#fff;font:400 2rem/1 'Outfit',sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s}
+.hs-arrow:hover{background:rgba(255,255,255,.22);transform:translateY(-50%) scale(1.06)}
+.hs-arrow.prev{left:1rem}.hs-arrow.next{right:1rem}
+.hs-arrow:focus-visible,.hs-dot:focus-visible{outline:3px solid #0e4526;outline-offset:3px}
+.hs-bar{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-top:1.1rem;flex-wrap:wrap}
+.hs-dots{display:flex;gap:.25rem}
+.hs-dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs-dot::before{content:'';width:10px;height:10px;border-radius:50%;background:#a9cdb6;transition:width .4s,background .3s}
+.hs-dot.on::before{width:30px;border-radius:6px;background:#1e7a3e}
+.hs-track{flex:1;min-width:120px;max-width:340px;height:4px;border-radius:4px;background:#d4e6da;overflow:hidden}
+.hs-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e7a3e,#27a352);transition:width .1s linear}
+@media (max-width:720px){.hs-stage{aspect-ratio:4/3}.hs-arrow{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.hs-slide,.hs-slide figcaption{transition:none}.hs-slide.on img{animation:none;transform:none}}
 </style>
 
 <style>
@@ -485,10 +511,13 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    </div>
    <a class="btn btn-ghost" data-r href="gallery.html">Open the gallery</a>
   </div>
-  <div class="hm-field" data-stagger>
-   <figure class="hm-fcard"><div class="hm-fimg" data-par="0.12" style="background-image:url(assets/hero/hero-2.webp)" role="img" aria-label="Students and faculty in safety vests at the Padma Bridge Museum"></div><figcaption>Padma Bridge Museum</figcaption></figure>
-   <figure class="hm-fcard"><div class="hm-fimg" data-par="0.12" style="background-image:url(assets/hero/hero-3.webp)" role="img" aria-label="Students and faculty in safety vests and helmets at Berger Paints Bangladesh"></div><figcaption>Berger Paints Bangladesh</figcaption></figure>
-   <figure class="hm-fcard"><div class="hm-fimg" data-par="0.12" style="background-image:url(assets/hero/hero-4.webp)" role="img" aria-label="Students and faculty at the Into My Lungs exhibition"></div><figcaption>Into My Lungs exhibition</figcaption></figure>
+  <div class="hs" id="hs" data-r>
+   <div class="hs-stage" id="hs-stage">
+    <figure class="hs-slide on"><img src="assets/gallery/_field-visit-1.webp" alt="Field visit photograph 1 of 5" loading="eager" decoding="async"/><figcaption><span class="hs-count">1 / 5</span><span class="hs-name">Field visit</span></figcaption></figure><figure class="hs-slide"><img src="assets/gallery/_field-visit-2.webp" alt="Field visit photograph 2 of 5" loading="lazy" decoding="async"/><figcaption><span class="hs-count">2 / 5</span><span class="hs-name">Field visit</span></figcaption></figure><figure class="hs-slide"><img src="assets/gallery/_field-visit-3.webp" alt="Field visit photograph 3 of 5" loading="lazy" decoding="async"/><figcaption><span class="hs-count">3 / 5</span><span class="hs-name">Field visit</span></figcaption></figure><figure class="hs-slide"><img src="assets/gallery/_field-visit-4.webp" alt="Field visit photograph 4 of 5" loading="lazy" decoding="async"/><figcaption><span class="hs-count">4 / 5</span><span class="hs-name">Field visit</span></figcaption></figure><figure class="hs-slide"><img src="assets/gallery/_field-visit-5.webp" alt="Field visit photograph 5 of 5" loading="lazy" decoding="async"/><figcaption><span class="hs-count">5 / 5</span><span class="hs-name">Field visit</span></figcaption></figure>
+    <button type="button" class="hs-arrow prev" id="hs-prev" aria-label="Previous photograph">&#8249;</button>
+    <button type="button" class="hs-arrow next" id="hs-next" aria-label="Next photograph">&#8250;</button>
+   </div>
+   <div class="hs-bar"><div class="hs-dots" id="hs-dots"><button type="button" class="hs-dot on" data-k="0" aria-label="Show field visit photograph 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Show field visit photograph 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Show field visit photograph 3"></button><button type="button" class="hs-dot" data-k="3" aria-label="Show field visit photograph 4"></button><button type="button" class="hs-dot" data-k="4" aria-label="Show field visit photograph 5"></button></div><div class="hs-track" aria-hidden="true"><span id="hs-prog"></span></div></div>
   </div>
  </div>
 </section>
@@ -867,6 +896,50 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
       sec.hidden=false;
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#hs-stage .hs-slide'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#hs-dots .hs-dot'));
+  var prog = document.getElementById('hs-prog');
+  if(!slides.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR = 6500, cur = 0, start = 0, elapsed = 0, timer = null, raf = null, paused = false;
+  function show(k){
+    cur = (k + slides.length) % slides.length;
+    slides.forEach(function(el, i){ el.classList.toggle('on', i === cur); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    elapsed = 0; start = performance.now();
+  }
+  function tick(now){
+    if(!paused){
+      elapsed = now - start;
+      if(prog) prog.style.width = Math.min(100, elapsed / DUR * 100) + '%';
+      if(elapsed >= DUR){ show(cur + 1); }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function go(k){ show(k); if(prog) prog.style.width = '0%'; }
+  document.getElementById('hs-prev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('hs-next').addEventListener('click', function(){ go(cur + 1); });
+  dots.forEach(function(d){ d.addEventListener('click', function(){ go(parseInt(d.getAttribute('data-k'), 10)); }); });
+  var stage = document.getElementById('hs-stage');
+  stage.addEventListener('mouseenter', function(){ paused = true; });
+  stage.addEventListener('mouseleave', function(){ paused = false; start = performance.now() - elapsed; });
+  stage.addEventListener('focusin', function(){ paused = true; });
+  stage.addEventListener('focusout', function(){ paused = false; start = performance.now() - elapsed; });
+  var sx = null;
+  stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+  stage.addEventListener('touchend', function(e){ if(sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if(Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1)); });
+  document.addEventListener('keydown', function(e){
+    if(!stage.matches(':hover') && document.activeElement !== stage) return;
+    if(e.key === 'ArrowRight') go(cur + 1);
+    if(e.key === 'ArrowLeft') go(cur - 1);
+  });
+  show(0);
+  if(!reduce){ raf = requestAnimationFrame(tick); }
 })();
 </script>
 </body>
