@@ -623,12 +623,8 @@ main > section:first-child{animation:doeh-settle .8s cubic-bezier(.2,.7,.2,1) bo
 /* Header line height is the same on every page */
 .site-header a,.site-header button,.site-header .brand-title-only{line-height:normal!important}
 /* Headings: one size for the main heading of every inner page, and one for section headings */
-main h1:not(.hm-h1){font-size:50px!important;line-height:1.15!important;letter-spacing:0!important}
-main section h2{font-size:40px!important;line-height:1.2!important}
-@media (max-width:720px){
-  main h1:not(.hm-h1){font-size:32px!important;line-height:1.2!important}
-  main section h2{font-size:28px!important}
-}
+main h1:not(.hm-h1){font-size:var(--fs-h1)!important;line-height:1.15!important;letter-spacing:0!important}
+main section h2{font-size:var(--fs-h2)!important;line-height:1.2!important}
 /* One content width for every section */
 main section>div[style*="max-width"],main section>.container{max-width:1320px!important}
 /* One vertical rhythm for every section after the opening one */
