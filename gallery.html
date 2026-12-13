@@ -241,6 +241,23 @@
   .gg-head h2{font-size:3.6rem}
   .gg-card-title{font-size:1.5rem}
 }
+
+/* ===== Fluid scale: the page grows with the window, not at fixed breakpoints ===== */
+.gg-wrap,.gg-cover .cover-inner{max-width:min(1560px,94vw) !important}
+.gg-cover h1{font-size:clamp(2.6rem,4.6vw,5rem) !important}
+.gg-cover .cover-lead{font-size:clamp(1.05rem,1.25vw,1.4rem)}
+.gg-cover .cover-eyebrow{font-size:clamp(.8rem,.9vw,1rem)}
+.gg-cover .cover-inner{gap:clamp(2rem,4vw,5rem)}
+.gg-hero-media{max-width:none;width:100%;justify-self:stretch}
+.gg-head h2{font-size:clamp(2rem,3.4vw,3.4rem)}
+.gg-sub{font-size:clamp(1rem,1.1vw,1.2rem)}
+.gg-card-title{font-size:clamp(1.15rem,1.35vw,1.5rem)}
+.gg-card-desc{font-size:clamp(.95rem,1vw,1.08rem)}
+.gg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
+.gg-tab,.gg-pill{font-size:clamp(1rem,1.05vw,1.12rem)}
+.gg-section{padding-top:clamp(3rem,6vw,6rem);padding-bottom:clamp(3rem,6vw,6rem)}
+.gg-story h2{font-size:clamp(1.9rem,3vw,3.2rem)}
+.gg-story p{font-size:clamp(1rem,1.1vw,1.2rem)}
 </style>
 </head>
 <body>
