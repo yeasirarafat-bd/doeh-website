@@ -283,7 +283,7 @@ section[id]{scroll-margin-top:110px}
 .ac-learn{background:linear-gradient(180deg,#fff 0%,#f3f9f5 100%)}
 .ac-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:.5rem}
 .ac-fcard{position:relative;display:block;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#0b3a20;box-shadow:0 12px 30px rgba(14,69,38,.14);text-decoration:none}
-.ac-fimg{position:absolute;inset:0;background-size:cover;background-position:50% 55%;transition:transform .6s ease}
+.ac-fimg{position:absolute;inset:0;background-size:cover;background-position:center center;transition:transform .6s ease}
 .ac-fcard:hover .ac-fimg{transform:scale(1.06)}
 .ac-fcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.2rem 1.1rem;color:#fff;font:600 1.05rem 'Outfit',sans-serif;background:linear-gradient(0deg,rgba(9,52,29,.88),rgba(9,52,29,0))}
 .ac-fmore::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(9,52,29,.78),rgba(29,158,117,.55))}
@@ -753,7 +753,7 @@ section[id]{scroll-margin-top:110px}
 <!-- CREDIBILITY STRIP -->
 <section class="sec ac-cred" style="background:var(--green3);padding:3.2rem 2rem">
   <div class="sec-inner">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;max-width:900px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto">
       <div style="text-align:center">
         <div style="width:52px;height:52px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:0 8px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25);border-radius:15px;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d0f4db" stroke-width="1.8" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
@@ -1097,9 +1097,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!facOverlay.classList.
   <div class="sec-divider"></div>
   <p class="sec-sub">Field visits take students from the lecture room into real workplaces.</p>
   <div class="ac-field">
-   <figure class="ac-fcard ac-reveal"><div class="ac-fimg" style="background-image:url(assets/hero/hero-2.webp)" role="img" aria-label="Students and faculty in safety vests at the Padma Bridge Museum"></div><figcaption>Padma Bridge Museum</figcaption></figure>
-   <figure class="ac-fcard ac-reveal"><div class="ac-fimg" style="background-image:url(assets/hero/hero-4.webp)" role="img" aria-label="Students and faculty at the Into My Lungs exhibition"></div><figcaption>Into My Lungs exhibition</figcaption></figure>
-   <a class="ac-fcard ac-fmore ac-reveal" href="gallery.html"><div class="ac-fimg" style="background-image:url(assets/hero/hero-1.webp)" aria-hidden="true"></div><span class="ac-fmore-t">More from the field<small>Open the gallery</small></span></a>
+   <figure class="ac-fcard ac-reveal"><div class="ac-fimg" style="background-image:url(assets/gallery/_field-visit-1.webp)" role="img" aria-label="Students and faculty in safety vests on a field visit"></div><figcaption>Field visit</figcaption></figure>
+   <figure class="ac-fcard ac-reveal"><div class="ac-fimg" style="background-image:url(assets/gallery/_field-visit-2.webp)" role="img" aria-label="Students and faculty on a field visit"></div><figcaption>Field visit</figcaption></figure>
+   <a class="ac-fcard ac-fmore ac-reveal" href="gallery.html"><div class="ac-fimg" style="background-image:url(assets/gallery/_field-visit-3.webp)" aria-hidden="true"></div><span class="ac-fmore-t">More from the field<small>Open the gallery</small></span></a>
   </div>
  </div>
 </section>
@@ -1116,7 +1116,6 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!facOverlay.classList.
      <div class="ac-int-card"><span class="ac-int-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="ac-int-k">Fall intake</span><span class="ac-int-v">October</span></div>
     </div>
     <p class="ac-cal-note">Programs commence in Spring (April) and Fall (October) each year.</p>
-    <figure class="ac-poster ac-reveal"><img src="assets/gateway-international-jobs.webp" alt="Poster: Gateway open now to professional international jobs. IOSH UK accredited programs: BPH in Occupational and Environmental Health and Safety, MPH in Occupational Health and Safety, MPH in Environmental Health and Safety. Department of Occupational and Environmental Health, BUHS." loading="lazy" onerror="this.closest('figure').style.display='none'"/></figure>
    </div>
    <div class="ac-planner ac-reveal">
     <button type="button" class="ac-planner-btn" aria-label="Open the 2026 yearly planner full size">
