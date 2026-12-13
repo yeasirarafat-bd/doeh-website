@@ -139,6 +139,33 @@
 @media (prefers-reduced-motion:reduce){.ng-photo img,.ng-card,.ng-cta{transition:none;transform:none}}
 @media (max-width:720px){.ng-section,.ng-cta-band{padding-left:1.25rem;padding-right:1.25rem}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero: field photographs */
+.gg-cover .cover-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.gg-hero-media{position:relative;min-width:0}
+.gg-hero-frame{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#0b2a18;box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)}
+.gg-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.8s ease}
+.gg-slide.on{opacity:1}
+.gg-slide img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.gg-slide.on img{animation:ggZoom 8s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes ggZoom{to{transform:scale(1)}}
+.gg-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.1rem 1rem;color:#fff;font:700 .95rem 'Outfit',sans-serif;background:linear-gradient(180deg,rgba(7,30,17,0),rgba(7,30,17,.82));opacity:0;translate:0 12px;transition:opacity 1s ease .5s,translate 1s var(--gg-ease) .5s}
+.gg-slide.on figcaption{opacity:1;translate:0 0}
+.gg-hero-dots{display:flex;gap:.25rem;justify-content:center;margin-top:.75rem}
+.gg-dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.gg-dot::before{content:'';width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);transition:width .4s var(--gg-ease),background .3s}
+.gg-dot.on::before{width:28px;border-radius:6px;background:var(--gg-mint)}
+.gg-dot:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+.gg-collection .gg-frame{background:linear-gradient(135deg,var(--gg-deep),var(--gg-green))}
+@media (max-width:860px){.gg-cover .cover-inner{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gg-slide,.gg-slide figcaption{transition:none}.gg-slide.on img{animation:none;transform:none}}
+
+/* Contact line-art, used as small corner accents (asset: assets/doeh-line-art.webp) */
+.gg-section{position:relative;isolation:isolate;overflow:hidden}
+.gg-section::before,.gg-section::after{content:'';position:absolute;z-index:-1;pointer-events:none;background:url(assets/doeh-line-art.webp) center/contain no-repeat;opacity:.11;width:min(320px,40vw);aspect-ratio:1}
+.gg-section::before{top:-30px;right:-50px;transform:rotate(-8deg)}
+.gg-section::after{bottom:-60px;left:-70px;width:min(260px,34vw);transform:rotate(6deg) scaleX(-1);opacity:.08}
+@media (max-width:720px){.gg-section::before{width:200px;right:-70px;top:-20px;opacity:.08}.gg-section::after{display:none}}
 </style>
 </head>
 <body>
@@ -202,12 +229,16 @@
 </header>
 
 <main id="main">
-  <section class="cover" aria-labelledby="ng-title">
+  <section class="cover gg-cover" aria-labelledby="ng-title">
     <div class="cover-inner">
       <div class="cover-text">
         <p class="cover-eyebrow">DOEH / Visual archive</p>
         <h1 id="ng-title">Life <em>at DOEH</em></h1>
         <p class="cover-lead">Fieldwork, labs, workshops and the people who make up this department.</p>
+      </div>
+      <div class="gg-hero-media" id="gg-hero" aria-label="Photographs from the field">
+        <div class="gg-hero-frame" id="gg-hero-frame"></div>
+        <div class="gg-hero-dots" id="gg-hero-dots"></div>
       </div>
     </div>
   </section>
@@ -216,26 +247,38 @@
     <div class="gg-wrap">
       <div class="gg-head">
         <div>
-          <h2 id="gg-albums-h">Albums</h2>
-          <p class="gg-sub">Choose a category or search for a place. Open an album to see every photograph, or read it as a book.</p>
+          <h2 id="gg-albums-h">Collections</h2>
+          <p class="gg-sub">Choose a collection to see its stories, then open a story to see every photograph.</p>
         </div>
         <label class="gg-search">
-          <span class="sr-only">Search albums</span>
+          <span class="sr-only">Search the archive</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="gg-q" type="search" placeholder="Search albums" autocomplete="off"/>
+          <input id="gg-q" type="search" placeholder="Search stories" autocomplete="off"/>
         </label>
       </div>
-      <div class="gg-tabs" id="gg-tabs" role="tablist" aria-label="Categories"></div>
       <p class="gg-count" id="gg-count" aria-live="polite"></p>
       <div class="gg-grid" id="gg-grid"></div>
-      <p class="gg-empty" id="gg-empty" hidden>No albums match your search.</p>
+      <p class="gg-empty" id="gg-empty" hidden>No stories match your search.</p>
+    </div>
+  </section>
+
+  <section class="gg-section" id="gg-category" hidden aria-labelledby="gg-cat-title">
+    <div class="gg-wrap">
+      <div class="gg-bar">
+        <button class="gg-btn" id="gg-cat-back" type="button">All collections</button>
+      </div>
+      <div class="gg-story gg-cat-story">
+        <p class="gg-kicker" id="gg-cat-meta"></p>
+        <h2 id="gg-cat-title" tabindex="-1"></h2>
+      </div>
+      <div class="gg-grid gg-stories" id="gg-stories"></div>
     </div>
   </section>
 
   <section class="gg-section gg-album" id="gg-album" hidden aria-labelledby="gg-album-title">
     <div class="gg-wrap">
       <div class="gg-bar">
-        <button class="gg-btn" id="gg-back" type="button">All albums</button>
+        <button class="gg-btn" id="gg-back" type="button">Back</button>
       </div>
       <div class="gg-story" id="gg-story">
         <p class="gg-kicker" id="gg-album-meta"></p>
@@ -248,14 +291,14 @@
         <div class="gg-prog" aria-hidden="true"><span id="gg-prog"></span></div>
       </div>
       <div class="gg-photos" id="gg-photos"></div>
-      <nav class="gg-nav" aria-label="Other albums">
-        <button class="gg-btn" id="gg-prev" type="button">Previous album</button>
-        <button class="gg-btn" id="gg-next" type="button">Next album</button>
+      <nav class="gg-nav" aria-label="Other stories">
+        <button class="gg-btn" id="gg-prev" type="button">Previous story</button>
+        <button class="gg-btn" id="gg-next" type="button">Next story</button>
       </nav>
     </div>
   </section>
 
-    <section class="ng-cta-band" aria-labelledby="ng-cta-h">
+  <section class="ng-cta-band" aria-labelledby="ng-cta-h">
     <div class="ng-cta-inner">
       <div>
         <h2 id="ng-cta-h">Ready to take the next step?</h2>
@@ -269,6 +312,7 @@
     </div>
   </section>
 </main>
+
 
 <div class="gg-viewer" id="gg-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
   <div class="gg-v-top">
@@ -353,7 +397,8 @@
 <script>
 (function(){
   document.documentElement.classList.add('js');
-  var albums = [], cat = 'All', query = '', current = null, idx = 0, busy = false, lastFocus = null;
+  var albums = [], query = '', view = 'index', currentCat = null, current = null, idx = 0, busy = false, lastFocus = null;
+  var heroTimer = null, heroIdx = 0;
   var $ = function(id){ return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -365,14 +410,15 @@
     return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
   }
   function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+  function photoCount(list){ return list.reduce(function(n, a){ return n + a.photos.length; }, 0); }
 
   function build(data){
     var seen = {};
     albums = ((data && data.items) || []).filter(function(a){ return a.status === 'published'; }).map(function(a){
       var photos = (a.photos || []).filter(function(ph){ return (ph.showOn || []).indexOf('gallery') > -1 && ph.image; })
         .map(function(ph){ return {src: ph.image, alt: ph.alt || a.title || 'Photograph'}; });
-      var title = String(a.title || '').trim() || String(a.category || 'Album');
-      var base = slug(title) || 'album', id = base, n = 2;
+      var title = String(a.title || '').trim() || String(a.category || 'Story');
+      var base = slug(title) || 'story', id = base, n = 2;
       while(seen[id]){ id = base + '-' + (n++); }
       seen[id] = true;
       return {
@@ -385,79 +431,164 @@
       };
     }).filter(function(a){ return a.photos.length > 0; });
   }
-  function find(id){ for(var i = 0; i < albums.length; i++){ if(albums[i].id === id) return i; } return -1; }
-  function categories(){
-    var list = ['All'];
-    albums.forEach(function(a){ if(list.indexOf(a.category) === -1) list.push(a.category); });
-    return list;
-  }
-  function filtered(){
-    return albums.filter(function(a){
-      if(cat !== 'All' && a.category !== cat) return false;
-      if(!query) return true;
-      return (a.title + ' ' + a.description + ' ' + a.category).toLowerCase().indexOf(query) > -1;
+
+  /* Collections: one per category, in the order they first appear */
+  function collections(){
+    var out = [], by = {};
+    albums.forEach(function(a){
+      if(!by[a.category]){ by[a.category] = {name: a.category, slug: slug(a.category), stories: []}; out.push(by[a.category]); }
+      by[a.category].stories.push(a);
     });
+    return out;
+  }
+  function findCollection(s){
+    var list = collections();
+    for(var i = 0; i < list.length; i++){ if(list[i].slug === s) return list[i]; }
+    return null;
+  }
+  function findAlbum(id){
+    for(var i = 0; i < albums.length; i++){ if(albums[i].id === id) return albums[i]; }
+    return null;
   }
 
-  function renderTabs(){
-    var cats = categories();
-    $('gg-tabs').hidden = cats.length < 2;
-    $('gg-tabs').innerHTML = cats.map(function(c){
-      return '<button class="gg-tab" type="button" role="tab" aria-selected="' + (c === cat) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-    }).join('');
+  function storyCard(a, i){
+    var date = fmtDate(a.date);
+    return '<a class="gg-card" style="--i:' + i + '" href="#album/' + esc(a.id) + '">' +
+      '<div class="gg-frame"><img src="' + esc(a.cover) + '" alt="" loading="lazy" decoding="async"/><span class="gg-view">Open story</span></div>' +
+      '<div class="gg-card-body">' +
+        '<p class="gg-meta">' + esc(a.category) + (date ? ' \u00b7 ' + esc(date) : '') + '</p>' +
+        '<h3 class="gg-card-title">' + esc(a.title) + '</h3>' +
+        (a.description ? '<p class="gg-card-desc">' + esc(a.description) + '</p>' : '') +
+        '<span class="gg-n">' + esc(plural(a.photos.length, 'photograph', 'photographs')) + '</span>' +
+      '</div></a>';
   }
-  function renderGrid(){
-    var list = filtered();
-    $('gg-grid').innerHTML = list.map(function(a, i){
-      var date = fmtDate(a.date);
-      return '<a class="gg-card" style="--i:' + i + '" href="#album/' + esc(a.id) + '">' +
-        '<div class="gg-frame"><img src="' + esc(a.cover) + '" alt="" loading="lazy" decoding="async"/><span class="gg-view">View album</span></div>' +
-        '<div class="gg-card-body">' +
-          '<p class="gg-meta">' + esc(a.category) + (date ? ' \u00b7 ' + esc(date) : '') + '</p>' +
-          '<h3 class="gg-card-title">' + esc(a.title) + '</h3>' +
-          (a.description ? '<p class="gg-card-desc">' + esc(a.description) + '</p>' : '') +
-          '<span class="gg-n">' + esc(plural(a.photos.length, 'photograph', 'photographs')) + '</span>' +
-        '</div></a>';
-    }).join('');
-    $('gg-count').textContent = list.length ? plural(list.length, 'album', 'albums') : '';
-    $('gg-empty').hidden = list.length > 0;
+  function collectionCard(c, i){
+    var cover = c.stories[0].cover;
+    return '<a class="gg-card gg-collection" style="--i:' + i + '" href="#category/' + esc(c.slug) + '">' +
+      '<div class="gg-frame"><img src="' + esc(cover) + '" alt="" loading="lazy" decoding="async"/><span class="gg-view">Open collection</span></div>' +
+      '<div class="gg-card-body">' +
+        '<p class="gg-meta">' + esc(plural(c.stories.length, 'story', 'stories')) + '</p>' +
+        '<h3 class="gg-card-title">' + esc(c.name) + '</h3>' +
+        '<span class="gg-n">' + esc(plural(photoCount(c.stories), 'photograph', 'photographs')) + '</span>' +
+      '</div></a>';
   }
-  function showIndex(){
-    $('gg-album').hidden = true;
-    $('gg-explore').hidden = !albums.length;
-    renderTabs();
-    renderGrid();
+
+  function showView(v){
+    view = v;
+    $('gg-explore').hidden = v !== 'index';
+    $('gg-category').hidden = v !== 'category';
+    $('gg-album').hidden = v !== 'album';
+  }
+
+  function renderIndex(){
+    showView('index');
+    var grid = $('gg-grid'), count = $('gg-count'), empty = $('gg-empty');
+    if(!albums.length){ $('gg-explore').hidden = true; return; }
+    if(query){
+      var matches = albums.filter(function(a){
+        return (a.title + ' ' + a.description + ' ' + a.category).toLowerCase().indexOf(query) > -1;
+      });
+      grid.innerHTML = matches.map(storyCard).join('');
+      count.textContent = matches.length ? plural(matches.length, 'story', 'stories') : '';
+      empty.hidden = matches.length > 0;
+      grid.hidden = !matches.length;
+    } else {
+      var list = collections();
+      grid.innerHTML = list.map(collectionCard).join('');
+      count.textContent = plural(list.length, 'collection', 'collections') + ' \u00b7 ' + plural(albums.length, 'story', 'stories');
+      empty.hidden = true;
+      grid.hidden = false;
+    }
+  }
+
+  function openCategory(s){
+    var c = findCollection(s);
+    if(!c){ renderIndex(); return; }
+    currentCat = c;
+    showView('category');
+    $('gg-cat-meta').textContent = plural(c.stories.length, 'story', 'stories') + ' \u00b7 ' + plural(photoCount(c.stories), 'photograph', 'photographs');
+    $('gg-cat-title').textContent = c.name;
+    $('gg-stories').innerHTML = c.stories.map(storyCard).join('');
+    window.scrollTo({top: $('gg-category').getBoundingClientRect().top + window.pageYOffset - 24, behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(function(){ $('gg-cat-title').focus({preventScroll: true}); }, 250);
   }
 
   function openAlbum(id){
-    var i = find(id);
-    if(i < 0){ showIndex(); return; }
-    current = albums[i];
-    $('gg-explore').hidden = true;
-    $('gg-album').hidden = false;
-    $('gg-album-meta').textContent = [current.category, fmtDate(current.date)].filter(Boolean).join(' \u00b7 ');
-    $('gg-album-title').textContent = current.title;
-    $('gg-album-desc').textContent = current.description;
-    $('gg-photos').innerHTML = current.photos.map(function(p, k){
-      return '<button class="gg-photo" type="button" style="--i:' + k + '" data-i="' + k + '" aria-label="Open photograph ' + (k + 1) + ' of ' + current.photos.length + '">' +
+    var a = findAlbum(id);
+    if(!a){ renderIndex(); return; }
+    current = a;
+    var c = findCollection(slug(a.category));
+    currentCat = c;
+    var list = c ? c.stories : [a];
+    var i = list.indexOf(a), n = list.length;
+    showView('album');
+    $('gg-album-meta').textContent = [a.category, fmtDate(a.date)].filter(Boolean).join(' \u00b7 ');
+    $('gg-album-title').textContent = a.title;
+    $('gg-album-desc').textContent = a.description;
+    $('gg-back').textContent = 'Back to ' + a.category;
+    $('gg-photos').innerHTML = a.photos.map(function(p, k){
+      return '<button class="gg-photo" type="button" style="--i:' + k + '" data-i="' + k + '" aria-label="Open photograph ' + (k + 1) + ' of ' + a.photos.length + '">' +
         '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"/></button>';
     }).join('');
     $('gg-prog').style.width = '0%';
-    var n = albums.length;
-    $('gg-prev').textContent = 'Previous album';
-    $('gg-next').textContent = 'Next album';
-    $('gg-prev').dataset.to = albums[(i - 1 + n) % n].id;
-    $('gg-next').dataset.to = albums[(i + 1) % n].id;
     $('gg-prev').hidden = n < 2;
     $('gg-next').hidden = n < 2;
+    if(n > 1){
+      $('gg-prev').dataset.to = list[(i - 1 + n) % n].id;
+      $('gg-next').dataset.to = list[(i + 1) % n].id;
+    }
     window.scrollTo({top: $('gg-album').getBoundingClientRect().top + window.pageYOffset - 24, behavior: reduce ? 'auto' : 'smooth'});
     setTimeout(function(){ $('gg-album-title').focus({preventScroll: true}); }, 250);
   }
 
   function route(){
-    var m = (location.hash || '').match(/^#album\/(.+)$/);
+    var h = location.hash || '';
+    var m = h.match(/^#album\/(.+)$/), c = h.match(/^#category\/(.+)$/);
     if(m) openAlbum(decodeURIComponent(m[1]));
-    else showIndex();
+    else if(c) openCategory(decodeURIComponent(c[1]));
+    else renderIndex();
+  }
+
+  /* ----- Hero: field photographs, slow and layered ----- */
+  function startHero(){
+    var list = collections();
+    if(!list.length){ $('gg-hero').hidden = true; return; }
+    var pick = list.filter(function(c){ return c.slug === 'fieldwork'; })[0] || list[0];
+    var pool = [];
+    pick.stories.forEach(function(a){ a.photos.forEach(function(p){ pool.push({src: p.src, alt: p.alt, title: a.title}); }); });
+    pool = pool.slice(0, 8);
+    if(!pool.length){ $('gg-hero').hidden = true; return; }
+    var frame = $('gg-hero-frame'), dots = $('gg-hero-dots');
+    frame.innerHTML = pool.map(function(p, k){
+      return '<figure class="gg-slide' + (k === 0 ? ' on' : '') + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '"' + (k === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"/>' +
+        '<figcaption>' + esc(p.title) + '</figcaption></figure>';
+    }).join('');
+    dots.innerHTML = pool.map(function(p, k){
+      return '<button class="gg-dot' + (k === 0 ? ' on' : '') + '" type="button" data-k="' + k + '" aria-label="Show photograph ' + (k + 1) + '"></button>';
+    }).join('');
+    if(pool.length < 2){ dots.hidden = true; return; }
+    function show(k){
+      var slides = frame.children, n = slides.length;
+      heroIdx = (k + n) % n;
+      for(var s = 0; s < n; s++){ slides[s].classList.toggle('on', s === heroIdx); }
+      var ds = dots.children;
+      for(var d = 0; d < ds.length; d++){ ds[d].classList.toggle('on', d === heroIdx); ds[d].setAttribute('aria-current', d === heroIdx ? 'true' : 'false'); }
+    }
+    function play(){ if(reduce || heroTimer) return; heroTimer = setInterval(function(){ show(heroIdx + 1); }, 6200); }
+    function stop(){ clearInterval(heroTimer); heroTimer = null; }
+    dots.addEventListener('click', function(e){
+      var b = e.target.closest('.gg-dot');
+      if(!b) return;
+      stop(); show(parseInt(b.getAttribute('data-k'), 10)); play();
+    });
+    var media = $('gg-hero');
+    media.addEventListener('mouseenter', stop);
+    media.addEventListener('mouseleave', play);
+    media.addEventListener('focusin', stop);
+    media.addEventListener('focusout', play);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else play(); });
+    show(0);
+    play();
   }
 
   /* ----- Viewer ----- */
@@ -475,8 +606,9 @@
       $('gg-v-count').textContent = (i + 1) + ' of ' + n;
       $('gg-v-cap').textContent = next.alt;
       idx = i;
-      Array.prototype.forEach.call($('gg-v-thumbs').children, function(b, k){ b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-      var t = $('gg-v-thumbs').children[i];
+      var thumbs = $('gg-v-thumbs').children;
+      for(var k = 0; k < thumbs.length; k++){ thumbs[k].setAttribute('aria-current', k === i ? 'true' : 'false'); }
+      var t = thumbs[i];
       if(t && t.scrollIntoView) t.scrollIntoView({block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth'});
       page.classList.remove('in-l', 'in-r');
       void page.offsetWidth;
@@ -484,7 +616,7 @@
       busy = false;
       var pre = new Image(); pre.src = current.photos[(i + 1) % n].src;
     }
-    if(reduce || !img.src){ apply(); return; }
+    if(reduce || !img.getAttribute('src')){ apply(); return; }
     page.classList.add(dir >= 0 ? 'out-l' : 'out-r');
     setTimeout(function(){
       page.classList.remove('out-l', 'out-r');
@@ -492,12 +624,10 @@
       apply();
     }, 230);
   }
-
   function openViewer(start){
     if(!current || !current.photos.length) return;
     lastFocus = document.activeElement;
-    var thumbs = $('gg-v-thumbs');
-    thumbs.innerHTML = current.photos.map(function(p, k){
+    $('gg-v-thumbs').innerHTML = current.photos.map(function(p, k){
       return '<button class="gg-v-thumb" type="button" data-i="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img src="' + esc(p.src) + '" alt="" loading="lazy"/></button>';
     }).join('');
     $('gg-v-title').textContent = current.title;
@@ -518,18 +648,14 @@
     busy = false;
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  function step(d){ if(busy === false || busy === undefined) setImage(idx + d, d); }
+  function step(d){ if(!busy) setImage(idx + d, d); }
 
-  /* Click and key handling */
-  $('gg-tabs').addEventListener('click', function(e){
-    var b = e.target.closest('.gg-tab');
-    if(!b) return;
-    cat = b.getAttribute('data-cat');
-    renderTabs(); renderGrid();
-  });
+  /* ----- Events ----- */
+  $('gg-grid').addEventListener('click', function(e){ /* links handle navigation */ });
   $('gg-q').addEventListener('input', function(e){
     query = e.target.value.trim().toLowerCase();
-    renderGrid();
+    if(location.hash){ history.pushState('', document.title, location.pathname + location.search); }
+    renderIndex();
   });
   $('gg-photos').addEventListener('click', function(e){
     var b = e.target.closest('.gg-photo');
@@ -541,8 +667,12 @@
     if(first) first.scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'});
   });
   $('gg-back').addEventListener('click', function(){
+    if(currentCat){ location.hash = 'category/' + currentCat.slug; }
+    else { history.pushState('', document.title, location.pathname + location.search); route(); }
+  });
+  $('gg-cat-back').addEventListener('click', function(){
     history.pushState('', document.title, location.pathname + location.search);
-    showIndex();
+    route();
     $('gg-albums-h').scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
   });
   $('gg-prev').addEventListener('click', function(){ location.hash = 'album/' + this.dataset.to; });
@@ -552,16 +682,19 @@
   $('gg-v-next').addEventListener('click', function(){ step(1); });
   $('gg-v-thumbs').addEventListener('click', function(e){
     var b = e.target.closest('.gg-v-thumb');
-    if(b) setImage(parseInt(b.getAttribute('data-i'), 10), parseInt(b.getAttribute('data-i'), 10) >= idx ? 1 : -1);
+    if(!b) return;
+    var k = parseInt(b.getAttribute('data-i'), 10);
+    setImage(k, k >= idx ? 1 : -1);
   });
+  $('gg-viewer').addEventListener('click', function(e){ if(e.target.id === 'gg-viewer') closeViewer(); });
 
   document.addEventListener('keydown', function(e){
     if(!$('gg-viewer').classList.contains('open')) return;
     if(e.key === 'Escape'){ closeViewer(); return; }
-    if(e.key === 'ArrowRight'){ step(1); }
-    if(e.key === 'ArrowLeft'){ step(-1); }
-    if(e.key === 'Home'){ setImage(0, -1); }
-    if(e.key === 'End'){ setImage(current.photos.length - 1, 1); }
+    if(e.key === 'ArrowRight') step(1);
+    if(e.key === 'ArrowLeft') step(-1);
+    if(e.key === 'Home') setImage(0, -1);
+    if(e.key === 'End') setImage(current.photos.length - 1, 1);
     if(e.key === 'Tab'){
       var f = Array.prototype.slice.call($('gg-viewer').querySelectorAll('button')).filter(function(b){ return b.offsetParent !== null; });
       if(!f.length) return;
@@ -571,10 +704,9 @@
     }
   });
 
-  var sx = null;
-  var page = $('gg-v-page');
-  page.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
-  page.addEventListener('touchend', function(e){
+  var sx = null, pageEl = $('gg-v-page');
+  pageEl.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+  pageEl.addEventListener('touchend', function(e){
     if(sx === null) return;
     var dx = e.changedTouches[0].clientX - sx;
     sx = null;
@@ -596,7 +728,8 @@
     .then(build)
     .catch(function(){ albums = []; })
     .then(function(){
-      if(!albums.length){ $('gg-explore').hidden = true; $('gg-album').hidden = true; return; }
+      if(!albums.length){ $('gg-explore').hidden = true; $('gg-album').hidden = true; $('gg-category').hidden = true; return; }
+      startHero();
       route();
     });
 })();
