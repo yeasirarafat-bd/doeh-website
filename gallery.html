@@ -9,52 +9,123 @@
 <link rel="icon" type="image/png" href="assets/logo.png"/>
 <link rel="stylesheet" href="css/style.css?v=20261101"/>
 <style>
-/* ---------- Gallery page: built on the shared type and token scale ---------- */
-.ng-wrap{max-width:1320px;margin:0 auto}
+/* ===== Gallery: explore, animate, read ===== */
+:root{--gg-deep:#0e4526;--gg-mid:#156030;--gg-green:#1e7a3e;--gg-light:#27a352;--gg-mint:#a8e6bc;--gg-ink:#0d2318;--gg-muted:#5b6f63;--gg-line:#d4e6da;--gg-ease:cubic-bezier(.2,.7,.2,1)}
+.gg-wrap{max-width:1320px;margin:0 auto;padding:0 2rem}
+.gg-section{padding:clamp(2.5rem,5vw,4rem) 0}
+.gg-head{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:end;justify-content:space-between;margin-bottom:1.5rem}
+.gg-head h2{font-family:'Merriweather',serif;font-size:clamp(1.75rem,2.8vw,2.5rem);font-weight:700;line-height:1.2;color:var(--gg-deep);margin:0 0 .5rem}
+.gg-sub{margin:0;font-size:1rem;line-height:1.6;color:var(--gg-muted);max-width:44rem}
+.gg-search{position:relative;display:flex;align-items:center;min-width:min(100%,280px)}
+.gg-search svg{position:absolute;left:.9rem;width:18px;height:18px;stroke:var(--gg-muted);fill:none;stroke-width:2;pointer-events:none}
+.gg-search input{width:100%;min-height:48px;padding:.7rem 1rem .7rem 2.6rem;border:1.5px solid #c2dbc9;border-radius:12px;background:#fff;font:500 1rem 'Outfit',sans-serif;color:var(--gg-ink);transition:border-color .25s,box-shadow .25s}
+.gg-search input:focus{outline:none;border-color:var(--gg-deep);box-shadow:0 0 0 3px rgba(30,122,62,.18)}
 
+.gg-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.25rem 0 .75rem;margin:0 0 .5rem;-webkit-overflow-scrolling:touch}
+.gg-tabs::-webkit-scrollbar{display:none}
+.gg-tab{flex:0 0 auto;min-height:44px;padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid #c2dbc9;background:#fff;color:var(--gg-ink);font:600 1rem 'Outfit',sans-serif;cursor:pointer;white-space:nowrap;transition:background .35s var(--gg-ease),color .35s,border-color .35s,transform .25s}
+.gg-tab:hover{border-color:var(--gg-green);transform:translateY(-1px)}
+.gg-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--gg-deep),var(--gg-green));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(14,69,38,.25)}
+.gg-count{margin:.25rem 0 1.5rem;font-size:.95rem;font-weight:600;color:var(--gg-muted);min-height:1.5em}
 
-.ng-section{max-width:1320px;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) 2rem}
-.ng-section h2{font-family:'Merriweather',serif;font-size:clamp(1.75rem,2.8vw,2.5rem);font-weight:700;line-height:1.2;color:#0e4526;margin:0 0 .6rem}
-.ng-section .ng-sub{font-size:1rem;line-height:1.6;color:#6b7c72;max-width:46rem;margin:0 0 2rem}
+.gg-grid{display:grid;gap:clamp(1rem,2vw,1.6rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.gg-card{position:relative;display:block;background:#fff;border:1px solid var(--gg-line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 2px 16px rgba(14,69,38,.08);transition:transform .45s var(--gg-ease),box-shadow .45s var(--gg-ease),border-color .3s;min-width:0}
+.gg-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(14,69,38,.18);border-color:var(--gg-green)}
+.gg-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#d7ebdd,#eef6f0)}
+.gg-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--gg-ease)}
+.gg-card:hover .gg-frame img{transform:scale(1.07)}
+.gg-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,17,0) 45%,rgba(7,30,17,.55) 100%);opacity:.9;transition:opacity .4s}
+.gg-view{position:absolute;left:1rem;bottom:1rem;z-index:1;color:#fff;font:700 .95rem 'Outfit',sans-serif;letter-spacing:.02em;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);opacity:0;translate:0 10px;transition:opacity .4s,translate .45s var(--gg-ease)}
+.gg-card:hover .gg-view,.gg-card:focus-visible .gg-view{opacity:1;translate:0 0}
+.gg-card:focus-visible{outline:3px solid var(--gg-deep);outline-offset:3px}
+.gg-card-body{padding:1.15rem 1.3rem 1.35rem}
+.gg-meta{margin:0 0 .35rem;font-size:.875rem;font-weight:600;color:var(--gg-muted)}
+.gg-card-title{font-family:'Merriweather',serif;font-size:1.15rem;font-weight:700;line-height:1.3;color:var(--gg-deep);margin:0 0 .5rem}
+.gg-card-desc{margin:0;font-size:.95rem;line-height:1.55;color:var(--gg-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gg-n{display:inline-block;margin-top:.85rem;padding:.3rem .7rem;border-radius:8px;background:var(--gg-mint);color:var(--gg-deep);font-size:.85rem;font-weight:700}
+.gg-empty{padding:2.5rem 0;text-align:center;color:var(--gg-muted);font-size:1.05rem}
 
-.ng-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.25rem 0 .5rem;margin:0 0 2rem}
-.ng-tabs::-webkit-scrollbar{display:none}
-.ng-tab{flex:0 0 auto;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid #c2dbc9;background:#fff;color:#0d2318;font:600 1rem 'Outfit',sans-serif;cursor:pointer;white-space:nowrap}
-.ng-tab:hover{border-color:#1e7a3e}
-.ng-tab[aria-selected="true"]{background:#0e4526;border-color:#0e4526;color:#fff}
+/* Album view */
+.gg-album{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.gg-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0 0}
+.gg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem 1.25rem;border-radius:12px;border:1.5px solid var(--gg-deep);background:#fff;color:var(--gg-deep);font:700 1rem 'Outfit',sans-serif;cursor:pointer;transition:background .3s,color .3s,transform .25s,box-shadow .3s}
+.gg-btn:hover{background:var(--gg-deep);color:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,69,38,.2)}
+.gg-btn.solid{background:linear-gradient(135deg,var(--gg-deep),var(--gg-green));border-color:transparent;color:#fff}
+.gg-btn.solid:hover{filter:brightness(1.08)}
+.gg-btn:focus-visible,.gg-tab:focus-visible,.gg-photo:focus-visible,.gg-v-btn:focus-visible,.gg-v-thumb:focus-visible{outline:3px solid var(--gg-deep);outline-offset:3px}
+.gg-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gg-line);overflow:hidden;border-radius:3px}
+.gg-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gg-green),var(--gg-light));transition:width .15s linear}
+
+.gg-story{position:relative;margin-top:1.5rem;border-radius:24px;overflow:hidden;padding:clamp(1.75rem,4vw,3rem);color:#fff;background:linear-gradient(135deg,var(--gg-deep) 0%,var(--gg-mid) 55%,var(--gg-green) 100%);box-shadow:0 24px 60px rgba(14,69,38,.28)}
+.gg-story::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(168,230,188,.35),rgba(168,230,188,0) 70%);pointer-events:none}
+.gg-story::after{content:'';position:absolute;left:-60px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(157,225,138,.25),rgba(157,225,138,0) 70%);pointer-events:none}
+.gg-story>*{position:relative;z-index:1}
+.gg-kicker{margin:0 0 .6rem;font-size:.875rem;font-weight:700;color:var(--gg-mint);letter-spacing:.02em}
+.gg-story h2{font-family:'Merriweather',serif;font-size:clamp(1.75rem,3.2vw,2.6rem);line-height:1.15;color:#fff;margin:0 0 .9rem;text-wrap:balance}
+.gg-story p{margin:0;font-size:1.05rem;line-height:1.7;color:#e3f4e8;max-width:52rem}
+.gg-story-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.gg-story .gg-btn{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff}
+.gg-story .gg-btn:hover{background:#fff;color:var(--gg-deep)}
+.gg-story .gg-btn.solid{background:#fff;color:var(--gg-deep);border-color:#fff}
+.gg-story .gg-btn.solid:hover{background:var(--gg-mint);color:var(--gg-deep)}
+
+.gg-photos{margin-top:2rem;display:grid;gap:clamp(.75rem,1.6vw,1.1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.gg-photo{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;background:#e8f1ec;box-shadow:0 2px 14px rgba(14,69,38,.1);transition:transform .45s var(--gg-ease),box-shadow .45s}
+.gg-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--gg-ease),filter .5s}
+.gg-photo:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(14,69,38,.22)}
+.gg-photo:hover img{transform:scale(1.06)}
+.gg-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,30,17,.35));opacity:0;transition:opacity .4s}
+.gg-photo:hover::after{opacity:1}
+.gg-photo:first-child{grid-column:span 2}
+@media (max-width:640px){.gg-photo:first-child{grid-column:auto}}
+
+.gg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--gg-line)}
+
+/* Viewer (read as a book / open a photo) */
+.gg-viewer{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#1f5a36 0%,#0b2a18 55%,#06160d 100%);color:#fff}
+.gg-viewer.open{display:flex;animation:ggFade .35s var(--gg-ease)}
+.gg-v-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,3vw,2rem)}
+.gg-v-title{margin:0;font-family:'Merriweather',serif;font-size:1.05rem;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gg-v-count{margin:0;font-size:.9rem;font-weight:700;color:var(--gg-mint);white-space:nowrap}
+.gg-v-btn{min-width:44px;min-height:44px;padding:.55rem 1rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font:700 1rem 'Outfit',sans-serif;cursor:pointer;transition:background .25s,transform .2s}
+.gg-v-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.gg-v-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(.5rem,4vw,3.5rem);perspective:1400px}
+.gg-v-page{position:relative;max-width:100%;max-height:100%;transition:opacity .25s var(--gg-ease),transform .3s var(--gg-ease);transform-origin:center;touch-action:pan-y}
+.gg-v-page img{display:block;max-width:min(92vw,1100px);max-height:calc(100vh - 230px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.04)}
+.gg-v-page.out-l{opacity:0;transform:translateX(-46px) rotateY(10deg)}
+.gg-v-page.out-r{opacity:0;transform:translateX(46px) rotateY(-10deg)}
+.gg-v-page.in-l{opacity:0;transform:translateX(-46px) rotateY(10deg);transition:none}
+.gg-v-page.in-r{opacity:0;transform:translateX(46px) rotateY(-10deg);transition:none}
+.gg-v-arrow{position:absolute;top:50%;translate:0 -50%;z-index:2;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(7,30,17,.55);color:#fff;font:400 2rem/1 'Outfit',sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s}
+.gg-v-arrow:hover{background:rgba(255,255,255,.22);transform:translateY(-50%) scale(1.06)}
+.gg-v-arrow.prev{left:clamp(.25rem,1.5vw,1rem)}
+.gg-v-arrow.next{right:clamp(.25rem,1.5vw,1rem)}
+.gg-v-cap{margin:.75rem 1rem 0;text-align:center;font-size:1rem;line-height:1.5;color:#d6eedf;min-height:1.5em}
+.gg-v-thumbs{display:flex;gap:.5rem;justify-content:flex-start;overflow-x:auto;padding:1rem clamp(1rem,3vw,2rem) 1.25rem;scrollbar-width:thin;scroll-behavior:smooth}
+.gg-v-thumb{flex:0 0 auto;width:72px;height:54px;border-radius:8px;overflow:hidden;padding:0;border:2px solid transparent;opacity:.55;cursor:pointer;transition:opacity .25s,border-color .25s,transform .25s;background:#0b2a18}
+.gg-v-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.gg-v-thumb:hover{opacity:.9}
+.gg-v-thumb[aria-current="true"]{opacity:1;border-color:var(--gg-light);transform:translateY(-2px)}
+
+@keyframes ggUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes ggFade{from{opacity:0}to{opacity:1}}
+.js .gg-card{opacity:0;animation:ggUp .7s var(--gg-ease) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+.js .gg-photo{opacity:0;animation:ggUp .6s var(--gg-ease) forwards;animation-delay:calc(var(--i,0) * 45ms)}
+.js .gg-story{animation:ggUp .8s var(--gg-ease) both}
+
+@media (max-width:720px){
+  .gg-wrap{padding:0 1.25rem}
+  .gg-story{border-radius:18px}
+  .gg-v-arrow{width:44px;height:44px}
+  .gg-v-page img{max-height:calc(100vh - 260px)}
+  .gg-v-title{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .gg-card,.js .gg-photo,.js .gg-story,.gg-viewer.open{animation:none;opacity:1}
+  .gg-card,.gg-card:hover,.gg-photo,.gg-photo:hover,.gg-btn:hover,.gg-tab:hover,.gg-v-arrow:hover,.gg-frame img,.gg-photo img{transition:none;transform:none;translate:none}
+  .gg-v-page{transition:none}
+}
 .ng-tab:focus-visible,.ng-card:focus-visible,.ng-back:focus-visible,.ng-photo:focus-visible,.ng-lb button:focus-visible,.ng-cta:focus-visible{outline:3px solid #0e4526;outline-offset:3px}
-
-.ng-grid{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
-.ng-card{display:block;background:#fff;border:1px solid #d4e6da;border-radius:14px;overflow:hidden;box-shadow:0 2px 16px rgba(14,69,38,.08);text-decoration:none;color:inherit;min-width:0}
-.ng-card:hover{border-color:#1e7a3e;box-shadow:0 8px 40px rgba(14,69,38,.14)}
-.ng-frame{aspect-ratio:4/3;background:#e8f1ec;overflow:hidden}
-.ng-frame img{display:block;width:100%;height:100%;object-fit:cover}
-.ng-card-body{padding:1.1rem 1.25rem 1.3rem}
-.ng-meta{font-size:.875rem;color:#6b7c72;margin:0 0 .35rem}
-.ng-card-title{font-family:'Merriweather',serif;font-size:1.1rem;font-weight:700;color:#0e4526;margin:0 0 .5rem;line-height:1.3}
-.ng-card-desc{font-size:.95rem;line-height:1.55;color:#0d2318;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ng-count{font-size:.875rem;font-weight:700;color:#1e7a3e;margin-top:.8rem;display:block}
-
-.ng-album-head{max-width:46rem;margin-bottom:2rem}
-.ng-back{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:1.5px solid #0e4526;border-radius:10px;background:#fff;color:#0e4526;font:600 1rem 'Outfit',sans-serif;cursor:pointer;margin-bottom:1.5rem}
-.ng-back:hover{background:#e8f5ed}
-.ng-album-desc{font-size:1rem;line-height:1.6;color:#0d2318;margin:.75rem 0 0}
-
-.ng-photos{display:grid;gap:clamp(.75rem,1.5vw,1.1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
-.ng-photo{display:block;padding:0;border:0;background:#e8f1ec;border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;box-shadow:0 2px 16px rgba(14,69,38,.08)}
-.ng-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.ng-photo:hover img{transform:scale(1.03)}
-
-.ng-lb{position:fixed;inset:0;z-index:2000;background:rgba(7,30,17,.94);display:none;align-items:center;justify-content:center;padding:1.5rem}
-.ng-lb.open{display:flex}
-.ng-lb figure{margin:0;max-width:min(1100px,100%);display:grid;gap:1rem;justify-items:center}
-.ng-lb img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:10px}
-.ng-lb figcaption{color:#d6eedf;font-size:1rem;text-align:center;max-width:44rem}
-.ng-lb-bar{position:absolute;top:1rem;right:1rem;display:flex;gap:.5rem}
-.ng-lb-nav{position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;width:calc(100% - 2rem);left:1rem;pointer-events:none}
-.ng-lb button{pointer-events:auto;min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff;font:600 1rem 'Outfit',sans-serif;cursor:pointer}
-.ng-lb button:hover{background:rgba(255,255,255,.18)}
-
 .ng-cta-band{background:linear-gradient(135deg,#0e4526,#1e7a3e);color:#fff;padding:3.5rem 2rem}
 .ng-cta-inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
 .ng-cta-inner h2{font-family:'Merriweather',serif;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .5rem;color:#fff}
@@ -65,9 +136,9 @@
 .ng-cta:hover{transform:translateY(-1px)}
 .ng-cta-link{color:#fff;font:600 1rem 'Outfit',sans-serif;text-decoration:underline;text-underline-offset:4px;align-self:center;min-height:44px;display:inline-flex;align-items:center}
 .ng-cta-link:hover{color:#d6eedf}
-
 @media (prefers-reduced-motion:reduce){.ng-photo img,.ng-card,.ng-cta{transition:none;transform:none}}
 @media (max-width:720px){.ng-section,.ng-cta-band{padding-left:1.25rem;padding-right:1.25rem}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -141,26 +212,50 @@
     </div>
   </section>
 
-  <!-- Album index -->
-  <section class="ng-section" id="ng-index" aria-labelledby="ng-albums-h">
-    <h2 id="ng-albums-h">Albums</h2>
-    <p class="ng-sub">Choose a category, then open an album to see its photographs.</p>
-    <div class="ng-tabs" id="ng-tabs" role="tablist" aria-label="Categories"></div>
-    <div class="ng-grid" id="ng-grid"></div>
-  </section>
-
-  <!-- Album view -->
-  <section class="ng-section" id="ng-album" hidden aria-labelledby="ng-album-title">
-    <button class="ng-back" id="ng-back" type="button">Back to all albums</button>
-    <div class="ng-album-head">
-      <p class="ng-meta" id="ng-album-meta"></p>
-      <h2 id="ng-album-title" tabindex="-1"></h2>
-      <p class="ng-album-desc" id="ng-album-desc"></p>
+  <section class="gg-section" id="gg-explore" aria-labelledby="gg-albums-h">
+    <div class="gg-wrap">
+      <div class="gg-head">
+        <div>
+          <h2 id="gg-albums-h">Albums</h2>
+          <p class="gg-sub">Choose a category or search for a place. Open an album to see every photograph, or read it as a book.</p>
+        </div>
+        <label class="gg-search">
+          <span class="sr-only">Search albums</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="gg-q" type="search" placeholder="Search albums" autocomplete="off"/>
+        </label>
+      </div>
+      <div class="gg-tabs" id="gg-tabs" role="tablist" aria-label="Categories"></div>
+      <p class="gg-count" id="gg-count" aria-live="polite"></p>
+      <div class="gg-grid" id="gg-grid"></div>
+      <p class="gg-empty" id="gg-empty" hidden>No albums match your search.</p>
     </div>
-    <div class="ng-photos" id="ng-photos"></div>
   </section>
 
-  <section class="ng-cta-band" aria-labelledby="ng-cta-h">
+  <section class="gg-section gg-album" id="gg-album" hidden aria-labelledby="gg-album-title">
+    <div class="gg-wrap">
+      <div class="gg-bar">
+        <button class="gg-btn" id="gg-back" type="button">All albums</button>
+      </div>
+      <div class="gg-story" id="gg-story">
+        <p class="gg-kicker" id="gg-album-meta"></p>
+        <h2 id="gg-album-title" tabindex="-1"></h2>
+        <p id="gg-album-desc"></p>
+        <div class="gg-story-actions">
+          <button class="gg-btn solid" id="gg-book" type="button">Read as a book</button>
+          <button class="gg-btn" id="gg-first" type="button">View photographs</button>
+        </div>
+        <div class="gg-prog" aria-hidden="true"><span id="gg-prog"></span></div>
+      </div>
+      <div class="gg-photos" id="gg-photos"></div>
+      <nav class="gg-nav" aria-label="Other albums">
+        <button class="gg-btn" id="gg-prev" type="button">Previous album</button>
+        <button class="gg-btn" id="gg-next" type="button">Next album</button>
+      </nav>
+    </div>
+  </section>
+
+    <section class="ng-cta-band" aria-labelledby="ng-cta-h">
     <div class="ng-cta-inner">
       <div>
         <h2 id="ng-cta-h">Ready to take the next step?</h2>
@@ -175,17 +270,19 @@
   </section>
 </main>
 
-<!-- Lightbox -->
-<div class="ng-lb" id="ng-lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-  <div class="ng-lb-bar"><button type="button" id="ng-lb-close" aria-label="Close photo viewer">Close</button></div>
-  <div class="ng-lb-nav">
-    <button type="button" id="ng-lb-prev" aria-label="Previous photo">Previous</button>
-    <button type="button" id="ng-lb-next" aria-label="Next photo">Next</button>
+<div class="gg-viewer" id="gg-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div class="gg-v-top">
+    <p class="gg-v-title" id="gg-v-title"></p>
+    <p class="gg-v-count" id="gg-v-count"></p>
+    <button class="gg-v-btn" id="gg-v-close" type="button">Close</button>
   </div>
-  <figure>
-    <img id="ng-lb-img" src="" alt=""/>
-    <figcaption id="ng-lb-cap"></figcaption>
-  </figure>
+  <div class="gg-v-stage" id="gg-v-stage">
+    <button class="gg-v-arrow prev" id="gg-v-prev" type="button" aria-label="Previous photograph">&#8249;</button>
+    <div class="gg-v-page" id="gg-v-page"><img id="gg-v-img" src="" alt=""/></div>
+    <button class="gg-v-arrow next" id="gg-v-next" type="button" aria-label="Next photograph">&#8250;</button>
+  </div>
+  <p class="gg-v-cap" id="gg-v-cap"></p>
+  <div class="gg-v-thumbs" id="gg-v-thumbs" role="group" aria-label="Photographs in this album"></div>
 </div>
 
 <footer class="ftr">
@@ -255,46 +352,31 @@
 <script src="js/main.js?v=20261101"></script>
 <script>
 (function(){
-  var SHOW = 'gallery';
-  var albums = [];
-  var tabsEl = document.getElementById('ng-tabs');
-  var gridEl = document.getElementById('ng-grid');
-  var indexEl = document.getElementById('ng-index');
-  var albumEl = document.getElementById('ng-album');
-  var photosEl = document.getElementById('ng-photos');
-  var lb = document.getElementById('ng-lb');
-  var lbImg = document.getElementById('ng-lb-img');
-  var lbCap = document.getElementById('ng-lb-cap');
-  var current = null, pIndex = 0, lastFocus = null;
-  var category = 'All';
+  document.documentElement.classList.add('js');
+  var albums = [], cat = 'All', query = '', current = null, idx = 0, busy = false, lastFocus = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
   function fmtDate(d){
     if(!d) return '';
-    var t = new Date(d+'T00:00:00');
-    if(isNaN(t)) return '';
-    return t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    var t = new Date(d + 'T00:00:00');
+    return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
   }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
 
   function build(data){
     var seen = {};
-    albums = ((data && data.items) || []).filter(function(a){
-      return a.status === 'published';
-    }).map(function(a){
-      var photos = (a.photos || []).filter(function(ph){
-        return (ph.showOn || []).indexOf(SHOW) > -1 && ph.image;
-      }).map(function(ph){
-        return {src: ph.image, alt: ph.alt || a.title || 'Photograph'};
-      });
-      var title = String(a.title || '').trim() || (a.category || 'Album');
-      var base = slug(title) || 'album';
-      var id = base; var n = 2;
-      while(seen[id]){ id = base + '-' + n++; }
+    albums = ((data && data.items) || []).filter(function(a){ return a.status === 'published'; }).map(function(a){
+      var photos = (a.photos || []).filter(function(ph){ return (ph.showOn || []).indexOf('gallery') > -1 && ph.image; })
+        .map(function(ph){ return {src: ph.image, alt: ph.alt || a.title || 'Photograph'}; });
+      var title = String(a.title || '').trim() || String(a.category || 'Album');
+      var base = slug(title) || 'album', id = base, n = 2;
+      while(seen[id]){ id = base + '-' + (n++); }
       seen[id] = true;
       return {
-        id: id,
-        title: title,
+        id: id, title: title,
         category: String(a.category || '').trim() || 'Other',
         description: a.description || '',
         date: a.date || '',
@@ -303,128 +385,218 @@
       };
     }).filter(function(a){ return a.photos.length > 0; });
   }
-
+  function find(id){ for(var i = 0; i < albums.length; i++){ if(albums[i].id === id) return i; } return -1; }
   function categories(){
     var list = ['All'];
     albums.forEach(function(a){ if(list.indexOf(a.category) === -1) list.push(a.category); });
     return list;
   }
+  function filtered(){
+    return albums.filter(function(a){
+      if(cat !== 'All' && a.category !== cat) return false;
+      if(!query) return true;
+      return (a.title + ' ' + a.description + ' ' + a.category).toLowerCase().indexOf(query) > -1;
+    });
+  }
 
   function renderTabs(){
     var cats = categories();
-    if(cats.length < 2){ tabsEl.hidden = true; return; }
-    tabsEl.hidden = false;
-    tabsEl.innerHTML = cats.map(function(c){
-      return '<button class="ng-tab" type="button" role="tab" aria-selected="' + (c === category) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    $('gg-tabs').hidden = cats.length < 2;
+    $('gg-tabs').innerHTML = cats.map(function(c){
+      return '<button class="gg-tab" type="button" role="tab" aria-selected="' + (c === cat) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
   }
-
   function renderGrid(){
-    var list = albums.filter(function(a){ return category === 'All' || a.category === category; });
-    if(!list.length){ gridEl.innerHTML = ''; indexEl.hidden = !albums.length; return; }
-    gridEl.innerHTML = list.map(function(a){
+    var list = filtered();
+    $('gg-grid').innerHTML = list.map(function(a, i){
       var date = fmtDate(a.date);
-      var count = a.photos.length + (a.photos.length === 1 ? ' photograph' : ' photographs');
-      return '<a class="ng-card" href="#album/' + esc(a.id) + '">' +
-        '<div class="ng-frame"><img src="' + esc(a.cover) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async"/></div>' +
-        '<div class="ng-card-body">' +
-          '<p class="ng-meta">' + esc(a.category) + (date ? ' &middot; ' + esc(date) : '') + '</p>' +
-          '<h3 class="ng-card-title">' + esc(a.title) + '</h3>' +
-          (a.description ? '<p class="ng-card-desc">' + esc(a.description) + '</p>' : '') +
-          '<span class="ng-count">' + esc(count) + '</span>' +
+      return '<a class="gg-card" style="--i:' + i + '" href="#album/' + esc(a.id) + '">' +
+        '<div class="gg-frame"><img src="' + esc(a.cover) + '" alt="" loading="lazy" decoding="async"/><span class="gg-view">View album</span></div>' +
+        '<div class="gg-card-body">' +
+          '<p class="gg-meta">' + esc(a.category) + (date ? ' \u00b7 ' + esc(date) : '') + '</p>' +
+          '<h3 class="gg-card-title">' + esc(a.title) + '</h3>' +
+          (a.description ? '<p class="gg-card-desc">' + esc(a.description) + '</p>' : '') +
+          '<span class="gg-n">' + esc(plural(a.photos.length, 'photograph', 'photographs')) + '</span>' +
         '</div></a>';
     }).join('');
+    $('gg-count').textContent = list.length ? plural(list.length, 'album', 'albums') : '';
+    $('gg-empty').hidden = list.length > 0;
   }
-
   function showIndex(){
-    albumEl.hidden = true;
-    indexEl.hidden = false;
+    $('gg-album').hidden = true;
+    $('gg-explore').hidden = !albums.length;
     renderTabs();
     renderGrid();
   }
 
-  function showAlbum(id){
-    var a = albums.filter(function(x){ return x.id === id; })[0];
-    if(!a){ showIndex(); return; }
-    current = a;
-    indexEl.hidden = true;
-    albumEl.hidden = false;
-    document.getElementById('ng-album-title').textContent = a.title;
-    var meta = [a.category, fmtDate(a.date)].filter(Boolean).join(' \u00b7 ');
-    document.getElementById('ng-album-meta').textContent = meta;
-    document.getElementById('ng-album-desc').textContent = a.description;
-    photosEl.innerHTML = a.photos.map(function(p, i){
-      return '<button class="ng-photo" type="button" data-i="' + i + '" aria-label="Open photograph ' + (i + 1) + ' of ' + a.photos.length + ': ' + esc(p.alt) + '">' +
+  function openAlbum(id){
+    var i = find(id);
+    if(i < 0){ showIndex(); return; }
+    current = albums[i];
+    $('gg-explore').hidden = true;
+    $('gg-album').hidden = false;
+    $('gg-album-meta').textContent = [current.category, fmtDate(current.date)].filter(Boolean).join(' \u00b7 ');
+    $('gg-album-title').textContent = current.title;
+    $('gg-album-desc').textContent = current.description;
+    $('gg-photos').innerHTML = current.photos.map(function(p, k){
+      return '<button class="gg-photo" type="button" style="--i:' + k + '" data-i="' + k + '" aria-label="Open photograph ' + (k + 1) + ' of ' + current.photos.length + '">' +
         '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"/></button>';
     }).join('');
-    window.scrollTo({top: albumEl.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'auto'});
-    document.getElementById('ng-album-title').focus({preventScroll: true});
+    $('gg-prog').style.width = '0%';
+    var n = albums.length;
+    $('gg-prev').textContent = 'Previous album';
+    $('gg-next').textContent = 'Next album';
+    $('gg-prev').dataset.to = albums[(i - 1 + n) % n].id;
+    $('gg-next').dataset.to = albums[(i + 1) % n].id;
+    $('gg-prev').hidden = n < 2;
+    $('gg-next').hidden = n < 2;
+    window.scrollTo({top: $('gg-album').getBoundingClientRect().top + window.pageYOffset - 24, behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(function(){ $('gg-album-title').focus({preventScroll: true}); }, 250);
   }
 
   function route(){
-    var h = location.hash || '';
-    var m = h.match(/^#album\/(.+)$/);
-    if(m){ showAlbum(decodeURIComponent(m[1])); }
-    else { showIndex(); }
+    var m = (location.hash || '').match(/^#album\/(.+)$/);
+    if(m) openAlbum(decodeURIComponent(m[1]));
+    else showIndex();
   }
 
-  function openLb(i){
+  /* ----- Viewer ----- */
+  function setImage(i, dir){
     if(!current) return;
-    pIndex = (i + current.photos.length) % current.photos.length;
-    var p = current.photos[pIndex];
-    lbImg.src = p.src;
-    lbImg.alt = p.alt;
-    lbCap.textContent = (pIndex + 1) + ' / ' + current.photos.length + '  ' + p.alt;
-    lastFocus = document.activeElement;
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden','false');
-    document.getElementById('ng-lb-close').focus();
+    var n = current.photos.length;
+    i = (i + n) % n;
+    var page = $('gg-v-page'), img = $('gg-v-img');
+    var next = current.photos[i];
+    var token = {};
+    busy = token;
+    function apply(){
+      if(busy !== token) return;
+      img.src = next.src; img.alt = next.alt;
+      $('gg-v-count').textContent = (i + 1) + ' of ' + n;
+      $('gg-v-cap').textContent = next.alt;
+      idx = i;
+      Array.prototype.forEach.call($('gg-v-thumbs').children, function(b, k){ b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      var t = $('gg-v-thumbs').children[i];
+      if(t && t.scrollIntoView) t.scrollIntoView({block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth'});
+      page.classList.remove('in-l', 'in-r');
+      void page.offsetWidth;
+      page.classList.remove('out-l', 'out-r');
+      busy = false;
+      var pre = new Image(); pre.src = current.photos[(i + 1) % n].src;
+    }
+    if(reduce || !img.src){ apply(); return; }
+    page.classList.add(dir >= 0 ? 'out-l' : 'out-r');
+    setTimeout(function(){
+      page.classList.remove('out-l', 'out-r');
+      page.classList.add(dir >= 0 ? 'in-r' : 'in-l');
+      apply();
+    }, 230);
   }
-  function closeLb(){
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden','true');
+
+  function openViewer(start){
+    if(!current || !current.photos.length) return;
+    lastFocus = document.activeElement;
+    var thumbs = $('gg-v-thumbs');
+    thumbs.innerHTML = current.photos.map(function(p, k){
+      return '<button class="gg-v-thumb" type="button" data-i="' + k + '" aria-label="Photograph ' + (k + 1) + '"><img src="' + esc(p.src) + '" alt="" loading="lazy"/></button>';
+    }).join('');
+    $('gg-v-title').textContent = current.title;
+    $('gg-v-img').removeAttribute('src');
+    var v = $('gg-viewer');
+    v.classList.add('open');
+    v.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    idx = -1;
+    setImage(start || 0, 0);
+    setTimeout(function(){ $('gg-v-close').focus(); }, 60);
+  }
+  function closeViewer(){
+    var v = $('gg-viewer');
+    v.classList.remove('open');
+    v.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    busy = false;
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  function step(d){ openLb(pIndex + d); }
+  function step(d){ if(busy === false || busy === undefined) setImage(idx + d, d); }
 
-  tabsEl.addEventListener('click', function(e){
-    var b = e.target.closest('.ng-tab');
+  /* Click and key handling */
+  $('gg-tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.gg-tab');
     if(!b) return;
-    category = b.getAttribute('data-cat');
-    renderTabs();
+    cat = b.getAttribute('data-cat');
+    renderTabs(); renderGrid();
+  });
+  $('gg-q').addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase();
     renderGrid();
   });
-  photosEl.addEventListener('click', function(e){
-    var b = e.target.closest('.ng-photo');
-    if(b) openLb(parseInt(b.getAttribute('data-i'), 10));
+  $('gg-photos').addEventListener('click', function(e){
+    var b = e.target.closest('.gg-photo');
+    if(b) openViewer(parseInt(b.getAttribute('data-i'), 10));
   });
-  document.getElementById('ng-back').addEventListener('click', function(){
+  $('gg-book').addEventListener('click', function(){ openViewer(0); });
+  $('gg-first').addEventListener('click', function(){
+    var first = $('gg-photos').querySelector('.gg-photo');
+    if(first) first.scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'});
+  });
+  $('gg-back').addEventListener('click', function(){
     history.pushState('', document.title, location.pathname + location.search);
     showIndex();
-    document.getElementById('ng-albums-h').scrollIntoView({block:'start'});
+    $('gg-albums-h').scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
   });
-  document.getElementById('ng-lb-close').addEventListener('click', closeLb);
-  document.getElementById('ng-lb-prev').addEventListener('click', function(){ step(-1); });
-  document.getElementById('ng-lb-next').addEventListener('click', function(){ step(1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  $('gg-prev').addEventListener('click', function(){ location.hash = 'album/' + this.dataset.to; });
+  $('gg-next').addEventListener('click', function(){ location.hash = 'album/' + this.dataset.to; });
+  $('gg-v-close').addEventListener('click', closeViewer);
+  $('gg-v-prev').addEventListener('click', function(){ step(-1); });
+  $('gg-v-next').addEventListener('click', function(){ step(1); });
+  $('gg-v-thumbs').addEventListener('click', function(e){
+    var b = e.target.closest('.gg-v-thumb');
+    if(b) setImage(parseInt(b.getAttribute('data-i'), 10), parseInt(b.getAttribute('data-i'), 10) >= idx ? 1 : -1);
+  });
+
   document.addEventListener('keydown', function(e){
-    if(!lb.classList.contains('open')) return;
-    if(e.key === 'Escape') closeLb();
-    if(e.key === 'ArrowRight') step(1);
-    if(e.key === 'ArrowLeft') step(-1);
+    if(!$('gg-viewer').classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeViewer(); return; }
+    if(e.key === 'ArrowRight'){ step(1); }
+    if(e.key === 'ArrowLeft'){ step(-1); }
+    if(e.key === 'Home'){ setImage(0, -1); }
+    if(e.key === 'End'){ setImage(current.photos.length - 1, 1); }
+    if(e.key === 'Tab'){
+      var f = Array.prototype.slice.call($('gg-viewer').querySelectorAll('button')).filter(function(b){ return b.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
+
+  var sx = null;
+  var page = $('gg-v-page');
+  page.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+  page.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if(Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+  });
+
+  window.addEventListener('scroll', function(){
+    var sec = $('gg-album');
+    if(sec.hidden) return;
+    var r = sec.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    $('gg-prog').style.width = (p * 100).toFixed(1) + '%';
+  }, {passive: true});
   window.addEventListener('hashchange', route);
 
   fetch('content/gallery.json', {cache: 'no-cache'})
     .then(function(r){ if(!r.ok) throw new Error('gallery ' + r.status); return r.json(); })
-    .then(function(data){ build(data); })
+    .then(build)
     .catch(function(){ albums = []; })
     .then(function(){
-      if(!albums.length){
-        indexEl.hidden = true;
-        albumEl.hidden = true;
-        return;
-      }
+      if(!albums.length){ $('gg-explore').hidden = true; $('gg-album').hidden = true; return; }
       route();
     });
 })();
