@@ -166,6 +166,23 @@
 .gg-section::before{top:-30px;right:-50px;transform:rotate(-8deg)}
 .gg-section::after{bottom:-60px;left:-70px;width:min(260px,34vw);transform:rotate(6deg) scaleX(-1);opacity:.08}
 @media (max-width:720px){.gg-section::before{width:200px;right:-70px;top:-20px;opacity:.08}.gg-section::after{display:none}}
+
+/* Filter pills, videos */
+.gg-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem}
+.gg-pill{min-height:44px;padding:.5rem 1.05rem;border-radius:999px;border:1.5px solid #c2dbc9;background:#fff;color:var(--gg-ink);font:600 .98rem 'Outfit',sans-serif;cursor:pointer;transition:background .35s var(--gg-ease),color .35s,border-color .35s,transform .25s}
+.gg-pill:hover{border-color:var(--gg-green);transform:translateY(-1px)}
+.gg-pill[aria-pressed="true"]{background:linear-gradient(135deg,var(--gg-deep),var(--gg-green));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(14,69,38,.25)}
+.gg-pill:focus-visible{outline:3px solid var(--gg-deep);outline-offset:3px}
+.gg-video{width:100%;text-align:left;font:inherit;cursor:pointer;padding:0}
+.gg-vgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr))}
+.gg-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s var(--gg-ease)}
+.gg-play::after{content:'';position:absolute;left:28px;top:22px;border-style:solid;border-width:12px 0 12px 18px;border-color:transparent transparent transparent var(--gg-deep);margin-left:4px}
+.gg-video:hover .gg-play{transform:scale(1.08)}
+.gg-video:focus-visible{outline:3px solid var(--gg-deep);outline-offset:3px;border-radius:18px}
+.gg-vid{position:fixed;inset:0;z-index:2100;display:none;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#1f5a36 0%,#06160d 100%);color:#fff}
+.gg-vid.open{display:flex;animation:ggFade .3s var(--gg-ease)}
+.gg-vid-box{flex:1;display:flex;align-items:center;justify-content:center;padding:0 clamp(1rem,4vw,3rem) 2rem;min-height:0}
+.gg-vid-box iframe{width:min(1100px,100%);aspect-ratio:16/9;max-height:100%;border:0;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -256,9 +273,30 @@
           <input id="gg-q" type="search" placeholder="Search stories" autocomplete="off"/>
         </label>
       </div>
+      <div class="gg-pills" id="gg-pills" role="group" aria-label="Filter by collection"></div>
       <p class="gg-count" id="gg-count" aria-live="polite"></p>
       <div class="gg-grid" id="gg-grid"></div>
       <p class="gg-empty" id="gg-empty" hidden>No stories match your search.</p>
+    </div>
+  </section>
+
+  <section class="gg-section" id="gg-videos" aria-labelledby="gg-videos-h">
+    <div class="gg-wrap">
+      <div class="gg-head">
+        <div>
+          <h2 id="gg-videos-h">Videos</h2>
+          <p class="gg-sub">Department films, shown on our own channel.</p>
+        </div>
+      </div>
+      <div class="gg-grid gg-vgrid">
+        <button class="gg-card gg-video" type="button" data-vid="1h3EhLBKmSY" aria-label="Play the department programs video">
+          <div class="gg-frame"><img src="https://i.ytimg.com/vi/1h3EhLBKmSY/hqdefault.jpg" alt="" loading="lazy" decoding="async"/><span class="gg-play" aria-hidden="true"></span></div>
+          <div class="gg-card-body">
+            <p class="gg-meta">Department of Occupational and Environmental Health</p>
+            <h3 class="gg-card-title">Programs overview</h3>
+          </div>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -313,6 +351,11 @@
   </section>
 </main>
 
+
+<div class="gg-vid" id="gg-vid" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <div class="gg-v-top"><p class="gg-v-title">Programs overview</p><button class="gg-v-btn" id="gg-vid-close" type="button">Close</button></div>
+  <div class="gg-vid-box" id="gg-vid-box"></div>
+</div>
 
 <div class="gg-viewer" id="gg-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
   <div class="gg-v-top">
@@ -493,9 +536,11 @@
       empty.hidden = matches.length > 0;
       grid.hidden = !matches.length;
     } else {
-      var list = collections();
+      var all = collections();
+      renderPills(all);
+      var list = pill === 'All' ? all : all.filter(function(c){ return c.name === pill; });
       grid.innerHTML = list.map(collectionCard).join('');
-      count.textContent = plural(list.length, 'collection', 'collections') + ' \u00b7 ' + plural(albums.length, 'story', 'stories');
+      count.textContent = plural(list.length, 'collection', 'collections') + ' \u00b7 ' + plural(photoCount(list.reduce(function(n,c){ return n.concat(c.stories); },[])), 'photograph', 'photographs');
       empty.hidden = true;
       grid.hidden = false;
     }
@@ -721,6 +766,48 @@
     var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
     $('gg-prog').style.width = (p * 100).toFixed(1) + '%';
   }, {passive: true});
+
+  /* Pills: one per collection, filter in place */
+  var pill = 'All';
+  function renderPills(list){
+    var names = ['All'].concat(list.map(function(c){ return c.name; }));
+    $('gg-pills').hidden = list.length < 2;
+    $('gg-pills').innerHTML = names.map(function(n){
+      return '<button class="gg-pill" type="button" aria-pressed="' + (n === pill) + '" data-pill="' + esc(n) + '">' + esc(n) + '</button>';
+    }).join('');
+  }
+  $('gg-pills').addEventListener('click', function(e){
+    var b = e.target.closest('.gg-pill');
+    if(!b) return;
+    pill = b.getAttribute('data-pill');
+    renderIndex();
+  });
+
+  /* Video overlay (YouTube, privacy-enhanced embed, loads only on click) */
+  function openVideo(id){
+    var box = $('gg-vid-box');
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="Department video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    lastFocus = document.activeElement;
+    $('gg-vid').classList.add('open');
+    $('gg-vid').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ $('gg-vid-close').focus(); }, 60);
+  }
+  function closeVideo(){
+    $('gg-vid').classList.remove('open');
+    $('gg-vid').setAttribute('aria-hidden', 'true');
+    $('gg-vid-box').innerHTML = '';
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('.gg-video').forEach(function(b){
+    b.addEventListener('click', function(){ openVideo(b.getAttribute('data-vid')); });
+  });
+  $('gg-vid-close').addEventListener('click', closeVideo);
+  $('gg-vid').addEventListener('click', function(e){ if(e.target.id === 'gg-vid') closeVideo(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && $('gg-vid').classList.contains('open')) closeVideo();
+  });
   window.addEventListener('hashchange', route);
 
   fetch('content/gallery.json', {cache: 'no-cache'})
