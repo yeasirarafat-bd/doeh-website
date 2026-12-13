@@ -10,11 +10,7 @@
 <link rel="stylesheet" href="css/style.css?v=20261101"/>
 <style>
 /* ---------- Gallery page: built on the shared type and token scale ---------- */
-.ng-hero{background:linear-gradient(135deg,#0e4526 0%,#156030 100%);color:#fff;padding:clamp(3rem,7vw,5.5rem) 2rem clamp(3rem,6vw,4.5rem)}
 .ng-wrap{max-width:1320px;margin:0 auto}
-.ng-eyebrow{display:inline-block;font-size:.875rem;font-weight:700;color:#a8e6bc;margin-bottom:1rem}
-.ng-hero h1{font-family:'Merriweather',serif;font-size:clamp(2rem,4vw,3.125rem);font-weight:900;line-height:1.1;color:#fff;margin:0 0 1rem;text-wrap:balance}
-.ng-hero .ng-lead{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;color:#d6eedf;max-width:40rem;margin:0}
 
 
 .ng-section{max-width:1320px;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) 2rem}
@@ -71,7 +67,7 @@
 .ng-cta-link:hover{color:#d6eedf}
 
 @media (prefers-reduced-motion:reduce){.ng-photo img,.ng-card,.ng-cta{transition:none;transform:none}}
-@media (max-width:720px){.ng-hero,.ng-section,.ng-cta-band{padding-left:1.25rem;padding-right:1.25rem}}
+@media (max-width:720px){.ng-section,.ng-cta-band{padding-left:1.25rem;padding-right:1.25rem}}
 </style>
 </head>
 <body>
@@ -135,11 +131,13 @@
 </header>
 
 <main id="main">
-  <section class="ng-hero" aria-labelledby="ng-title">
-    <div class="ng-wrap">
-      <span class="ng-eyebrow">DOEH visual archive</span>
-      <h1 id="ng-title">Gallery</h1>
-      <p class="ng-lead">Photographs from field visits and department activities.</p>
+  <section class="cover" aria-labelledby="ng-title">
+    <div class="cover-inner">
+      <div class="cover-text">
+        <p class="cover-eyebrow">DOEH / Visual archive</p>
+        <h1 id="ng-title">Life <em>at DOEH</em></h1>
+        <p class="cover-lead">Fieldwork, labs, workshops and the people who make up this department.</p>
+      </div>
     </div>
   </section>
 
