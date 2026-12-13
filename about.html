@@ -341,6 +341,11 @@ section[id]{scroll-margin-top:110px}
 .cta-btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.utility-nav .btn-apply,.cta-btn,.nav-item>a{transition:none}.utility-nav .btn-apply:hover,.cta-btn:hover{transform:none}}
 /* ===== END SITE HEADER AND FOOTER ===== */
+
+/* Orbit connectors: drawn from the sun to each card edge at runtime, so dots always meet the cards */
+.doeh-strengths .connector-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+.doeh-strengths .connector-line{fill:none;stroke:#f3ba16;stroke-width:1.6;stroke-linecap:round;opacity:.9}
+.doeh-strengths .connector-dot{fill:#f3ba16;filter:drop-shadow(0 0 4px rgba(243,186,22,.7))}
 </style>
 <script>document.documentElement.classList.add('pl')</script>
 
@@ -524,15 +529,7 @@ section[id]{scroll-margin-top:110px}
     </header>
 
     <div class="composition">
-      <svg class="connector-layer" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-        <path class="connector-line" d="M500 220 L500 82"/><circle class="connector-dot" cx="500" cy="82" r="4"/>
-        <path class="connector-line" d="M400 275 L250 150 L105 150"/><circle class="connector-dot" cx="105" cy="150" r="4"/>
-        <path class="connector-line" d="M600 275 L750 150 L895 150"/><circle class="connector-dot" cx="895" cy="150" r="4"/>
-        <path class="connector-line" d="M390 310 L105 310"/><circle class="connector-dot" cx="105" cy="310" r="4"/>
-        <path class="connector-line" d="M610 310 L895 310"/><circle class="connector-dot" cx="895" cy="310" r="4"/>
-        <path class="connector-line" d="M415 350 L275 505 L200 505"/><circle class="connector-dot" cx="200" cy="505" r="4"/>
-        <path class="connector-line" d="M585 350 L725 505 L800 505"/><circle class="connector-dot" cx="800" cy="505" r="4"/>
-      </svg>
+      <svg class="connector-layer" aria-hidden="true"></svg>
 
       <div class="visual-core"><div class="sun" aria-hidden="true"></div></div>
 
@@ -896,5 +893,54 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
+
+<script>
+(function(){
+  var comp = document.querySelector('.doeh-strengths .composition');
+  if(!comp) return;
+  var svg = comp.querySelector('.connector-layer');
+  var sun = comp.querySelector('.sun');
+  var cards = Array.prototype.slice.call(comp.querySelectorAll('.strength-card'));
+  var NS = 'http://www.w3.org/2000/svg';
+  function draw(){
+    var box = comp.getBoundingClientRect();
+    var W = box.width, H = box.height;
+    if(!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var sr = sun.getBoundingClientRect();
+    var sx = sr.left + sr.width/2 - box.left, sy = sr.top + sr.height/2 - box.top;
+    var sunR = sr.width/2;
+    cards.forEach(function(c){
+      var r = c.getBoundingClientRect();
+      var cx = r.left + r.width/2 - box.left, cy = r.top + r.height/2 - box.top;
+      var dx = sx - cx, dy = sy - cy;
+      var len = Math.sqrt(dx*dx + dy*dy) || 1;
+      // point on the card edge facing the sun
+      var tx = dx ? (r.width/2) / Math.abs(dx) : Infinity;
+      var ty = dy ? (r.height/2) / Math.abs(dy) : Infinity;
+      var t = Math.min(tx, ty);
+      var ex = cx + dx * t, ey = cy + dy * t;
+      // point on the sun's rim facing the card
+      var ux = (cx - sx) / len, uy = (cy - sy) / len;
+      var x1 = sx + ux * (sunR + 6), y1 = sy + uy * (sunR + 6);
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'connector-line');
+      path.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1));
+      svg.appendChild(path);
+      var dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('class', 'connector-dot');
+      dot.setAttribute('cx', ex.toFixed(1)); dot.setAttribute('cy', ey.toFixed(1)); dot.setAttribute('r', '5');
+      svg.appendChild(dot);
+    });
+  }
+  var raf = null;
+  function schedule(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
 </body>
 </html>
