@@ -310,6 +310,64 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 .hs-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e7a3e,#27a352);transition:width .1s linear}
 @media (max-width:720px){.hs-stage{aspect-ratio:4/3}.hs-arrow{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.hs-slide,.hs-slide figcaption{transition:none}.hs-slide.on img{animation:none;transform:none}}
+
+/* Home hero: YouTube video (the department channel video), with text and gradient */
+.hm-video-hero{background:#0b2a18}
+.hm-hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,30,17,.92) 0%,rgba(7,30,17,.66) 42%,rgba(7,30,17,.2) 100%),linear-gradient(0deg,rgba(7,30,17,.5) 0%,rgba(7,30,17,0) 35%)}
+.hm-hero-copy{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:min(1320px,92vw);color:#fff}
+.hm-hero-eyebrow{margin:0 0 1rem;font-size:clamp(.85rem,.95vw,1rem);font-weight:700;color:#a8e6bc;letter-spacing:.04em;text-transform:uppercase}
+.hm-hero-title{font-family:'Merriweather',serif;font-size:clamp(2.2rem,5vw,4.6rem);font-weight:900;line-height:1.08;color:#fff;margin:0 0 1.2rem;max-width:14ch;text-wrap:balance}
+.hm-hero-lead{font-size:clamp(1.02rem,1.3vw,1.25rem);line-height:1.65;color:#dcefe2;max-width:38rem;margin:0 0 2rem}
+.hm-hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.hm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.6rem;border-radius:12px;font:700 1rem 'Outfit',sans-serif;text-decoration:none;border:2px solid transparent;transition:background .3s,color .3s,transform .25s,box-shadow .3s}
+.hm-btn:hover{transform:translateY(-2px)}
+.hm-btn-solid{background:#fff;color:#0e4526;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.hm-btn-solid:hover{background:#a8e6bc}
+.hm-btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.hm-btn-line:hover{background:rgba(255,255,255,.12)}
+.hm-btn:focus-visible,.hm-hero-scroll:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hm-hero-scroll{position:absolute;z-index:2;left:50%;bottom:clamp(1rem,3vw,2rem);translate:-50% 0;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#dcefe2;text-decoration:none;padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center}
+.hm-hero-scroll:hover{color:#fff}
+@media (max-width:720px){.hm-hero-shade{background:linear-gradient(180deg,rgba(7,30,17,.55) 0%,rgba(7,30,17,.9) 100%)}.hm-hero-copy{top:auto;bottom:4.5rem;translate:-50% 0}.hm-hero-scroll{display:none}.hm-hero-cta .hm-btn{flex:1 1 100%}}
+
+/* Blend: the hero dissolves into the white page below, so video, text and content read as one flow */
+.hm-video-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 55%,#fff 100%)}
+.hm-hero-shade{background:linear-gradient(90deg,rgba(7,30,17,.92) 0%,rgba(7,30,17,.66) 42%,rgba(7,30,17,.2) 100%),linear-gradient(0deg,rgba(7,30,17,0) 0%,rgba(7,30,17,0) 100%)}
+/* Scroll storytelling: sections rise in as they enter the view (CSS only; content is visible without it) */
+@supports (animation-timeline:view()){
+  .hm-sec,.hm-progsec,.hm-join,.hm-fieldsec,.hm-alumni{animation:hmRise linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+}
+@keyframes hmRise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hm-sec,.hm-progsec,.hm-join,.hm-fieldsec,.hm-alumni{animation:none !important}}
+
+/* IOSH band */
+.hm-iosh{background:linear-gradient(120deg,#0e4526 0%,#156030 60%,#1e7a3e 100%);color:#fff;padding:clamp(3.5rem,7vw,6rem) 2rem;position:relative;overflow:hidden}
+.hm-iosh-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;max-width:var(--wrap,82.5rem);margin:0 auto}
+.hm-iosh-logo{background:#fff;border-radius:24px;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.hm-iosh-logo img{display:block;width:clamp(120px,14vw,180px);height:auto}
+.hm-iosh .hm-h2{color:#fff}
+.hm-iosh .hm-p{color:#dcefe2;max-width:40rem}
+@media (max-width:720px){.hm-iosh-in{grid-template-columns:1fr}}
+/* Research */
+.hm-research{background:#f6faf7}
+.hm-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.hm-rcard{background:#fff;border:1px solid var(--border,#d4e6da);border-radius:20px;padding:1.75rem;box-shadow:0 12px 30px rgba(14,69,38,.08);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.hm-rcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(14,69,38,.16)}
+.hm-rmeta{margin:0;font-size:.85rem;font-weight:700;color:#1e7a3e;letter-spacing:.02em}
+.hm-rtitle{font-family:'Merriweather',serif;font-size:clamp(1.02rem,1.15vw,1.18rem);line-height:1.4;color:#0e4526;margin:0;font-weight:700}
+.hm-rby{margin:auto 0 0;font-size:.92rem;line-height:1.5;color:#4f6b5c}
+@media (max-width:900px){.hm-rgrid{grid-template-columns:1fr}}
+/* Faculty */
+.hm-faculty{background:#fff}
+.hm-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;gap:clamp(.9rem,1.6vw,1.25rem)}
+.hm-fac{background:linear-gradient(180deg,#f6faf7 0%,#fff 100%);border:1px solid var(--border,#d4e6da);border-radius:20px;padding:1.5rem 1.35rem;display:flex;flex-direction:column;gap:.45rem;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;min-width:0}
+.hm-fac:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(14,69,38,.14)}
+.hm-fac-mono{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#0e4526,#1e7a3e);color:#fff;font:700 1.05rem 'Outfit',sans-serif;letter-spacing:.04em;margin-bottom:.4rem}
+.hm-fac-name{font-family:'Merriweather',serif;font-size:1.02rem;line-height:1.35;color:#0e4526;margin:0;font-weight:700}
+.hm-fac-role{margin:0;font-size:.92rem;line-height:1.45;color:#4f6b5c}
+@media (max-width:1100px){.hm-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.hm-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.hm-fgrid{grid-template-columns:1fr}}
 </style>
 
 <style>
@@ -428,16 +486,27 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <div class="legacy-nav-stub" aria-hidden="true"><button class="hamburger" id="hamburger" onclick="toggleMenu()" tabindex="-1"></button><div class="mobile-menu" id="mobile-menu"></div></div>
 <main id="main" tabindex="-1">
 <!-- HERO -->
-<section class="hm-video-hero" aria-label="DOEH video">
+<section class="hm-video-hero" aria-label="Department introduction">
   <div class="hm-video-frame" id="hmVideoFrame">
     <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1"
       src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1"
       allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
+  <div class="hm-hero-shade" aria-hidden="true"></div>
+  <div class="hm-hero-copy">
+    <p class="hm-hero-eyebrow">Dhaka, Bangladesh</p>
+    <h1 class="hm-hero-title">Occupational and Environmental Health</h1>
+    <p class="hm-hero-lead">The journey of the Department of Occupational and Environmental Health, built on education, research, and field-based learning that connects science with the realities of work and environment.</p>
+    <div class="hm-hero-cta">
+      <a class="hm-btn hm-btn-solid" href="academics.html">Explore programs</a>
+      <a class="hm-btn hm-btn-line" href="contact.html">Contact us</a>
+    </div>
+  </div>
   <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
     <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </button>
+  <a class="hm-hero-scroll" href="#hm-stats">Scroll</a>
 </section>
 
 <!-- FIELD VISIT LOOP: appears when photos are published in the CMS -->
@@ -490,6 +559,18 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  </div>
 </section>
 <!-- FIELD PRACTICE -->
+<!-- IOSH ACCREDITATION -->
+<section class="hm-iosh" aria-labelledby="iosh-h">
+ <div class="hm-in hm-iosh-in">
+  <div class="hm-iosh-logo" aria-hidden="false"><img src="assets/iosh-logo.png" alt="IOSH logo" width="180" height="180" loading="lazy" decoding="async"/></div>
+  <div class="hm-iosh-copy">
+   <div class="hm-eye lt">Accreditation</div>
+   <h2 id="iosh-h" class="hm-h2 lt">IOSH accredited programmes.</h2>
+   <p class="hm-p lt">The Bachelor of Public Health in Occupational and Environmental Health and Safety, and the Master of Public Health in Occupational Health and Safety, are IOSH accredited. The Master of Public Health in Environmental Health and Safety is not listed.</p>
+   <div class="hm-btnrow"><a class="hm-btn hm-btn-solid" href="academics.html#compare">Compare the programmes</a></div>
+  </div>
+ </div>
+</section>
 <section class="hm-sec hm-join" aria-labelledby="join-h">
   <div style="max-width:1100px;margin:0 auto;padding:0 1.25rem">
         <h2 class="hm-h2" id="join-h" data-r style="--d:.08s">Four steps to join.</h2>
@@ -519,6 +600,48 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    </div>
    <div class="hs-bar"><div class="hs-dots" id="hs-dots"><button type="button" class="hs-dot on" data-k="0" aria-label="Show field visit photograph 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Show field visit photograph 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Show field visit photograph 3"></button><button type="button" class="hs-dot" data-k="3" aria-label="Show field visit photograph 4"></button><button type="button" class="hs-dot" data-k="4" aria-label="Show field visit photograph 5"></button></div><div class="hs-track" aria-hidden="true"><span id="hs-prog"></span></div></div>
   </div>
+ </div>
+</section>
+<!-- RESEARCH -->
+<section class="hm-sec hm-research">
+ <div class="hm-in">
+  <div class="hm-head">
+   <div>
+    <div class="hm-eye">Research</div>
+    <h2 class="hm-h2">Evidence from the field and the lab.</h2>
+   </div>
+   <a class="btn btn-ghost" href="research.html">All research</a>
+  </div>
+  <div class="hm-rgrid">
+   <article class="hm-rcard">
+    <p class="hm-rmeta">Publication · 2013</p>
+    <h3 class="hm-rtitle">Enhanced carcinogenicity by co-exposure to arsenic and iron and a novel remediation system for the elements in well drinking water.</h3>
+    <p class="hm-rby">Archives of Toxicology · Dr Saika Nizam</p>
+   </article>
+   <article class="hm-rcard">
+    <p class="hm-rmeta">Publication · 2018</p>
+    <h3 class="hm-rtitle">Musculoskeletal disorders among weaving workers in Bangladesh.</h3>
+    <p class="hm-rby">JOPSOM · Dr. Md. Shafiur Rahman</p>
+   </article>
+   <article class="hm-rcard">
+    <p class="hm-rmeta">Publication · 2021</p>
+    <h3 class="hm-rtitle">Slips, trips and falls among the workers in a garment industry in Dhaka, Bangladesh.</h3>
+    <p class="hm-rby">International Journal of Occupational Safety and Health · Mr. A K M Masum Ul Alam</p>
+   </article>
+  </div>
+ </div>
+</section>
+<!-- FACULTY -->
+<section class="hm-sec hm-faculty">
+ <div class="hm-in">
+  <div class="hm-head">
+   <div>
+    <div class="hm-eye">Faculty</div>
+    <h2 class="hm-h2">The people who teach and research.</h2>
+   </div>
+   <a class="btn btn-ghost" href="academics.html#faculty">Full profiles</a>
+  </div>
+  <div class="hm-fgrid"><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">SA</span><h3 class="hm-fac-name">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-fac-role">Professor &amp; Advisor</p></article><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">MF</span><h3 class="hm-fac-name">Prof. Dr. M H Faruquee</h3><p class="hm-fac-role">Professor &amp; Head of Department</p></article><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">SN</span><h3 class="hm-fac-name">Dr Saika Nizam</h3><p class="hm-fac-role">Associate Professor</p></article></div>
  </div>
 </section>
 <!-- CAMPUS -->
