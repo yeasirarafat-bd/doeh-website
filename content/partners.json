@@ -83,6 +83,12 @@
       "name": "Universiti Sains Malaysia",
       "link": "https://www.usm.my/",
       "logo": "/assets/partners/universiti-sains-malaysia.png"
+    },
+    {
+      "status": "published",
+      "name": "See photos Map of Bangladesh Institute of Labour Studies-BILS    See outside Bangladesh Institute of Labour Studies-BILS",
+      "logo": "/assets/partners/bils.webp",
+      "link": "https://bilsbd.org/"
     }
   ]
 }
