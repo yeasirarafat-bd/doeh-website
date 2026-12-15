@@ -368,6 +368,72 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 @media (max-width:1100px){.hm-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.hm-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.hm-fgrid{grid-template-columns:1fr}}
+
+/* Distinctive hero: full-bleed video, one quiet call to action, statement band */
+.hm-solo-cta{position:absolute;z-index:3;left:clamp(1.25rem,4vw,3.5rem);bottom:clamp(2.5rem,7vh,4.5rem);display:inline-flex;align-items:center;min-height:50px;padding:.8rem 1.5rem;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);color:#fff;font:700 1rem 'Outfit',sans-serif;text-decoration:none;transition:background .3s,transform .25s}
+.hm-solo-cta:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.hm-solo-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hm-statement{background:linear-gradient(120deg,#0e4526 0%,#156030 70%,#1e7a3e 100%);color:#fff;padding:clamp(4rem,9vw,7.5rem) 2rem;position:relative;overflow:hidden}
+.hm-statement::before{content:'';position:absolute;right:-8%;top:-30%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(168,230,188,.18),rgba(168,230,188,0) 68%);pointer-events:none}
+.hm-statement-in{max-width:var(--wrap,82.5rem);margin:0 auto;position:relative;z-index:1}
+.hm-statement-text{font-family:'Merriweather',serif;font-size:clamp(1.6rem,3.2vw,2.9rem);line-height:1.3;font-weight:700;color:#fff;max-width:30ch;margin:0 0 2rem;text-wrap:balance}
+.hm-statement-link{display:inline-flex;align-items:center;min-height:44px;color:#a8e6bc;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(168,230,188,.5);padding-bottom:.2rem}
+.hm-statement-link:hover{color:#fff;border-color:#fff}
+.hm-statement-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:720px){.hm-solo-cta{left:1.25rem;right:auto;width:auto}}
+
+/* ===== IOSH: visual feature ===== */
+.hm-iosh{position:relative;overflow:hidden;color:#fff;padding:clamp(4.5rem,9vw,8rem) 2rem;background:linear-gradient(120deg,#0b3a20 0%,#0e4526 35%,#156030 70%,#1e7a3e 100%);background-size:220% 220%;animation:hmShift 16s ease-in-out infinite alternate}
+@keyframes hmShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.hm-iosh-aura{position:absolute;inset:-20% -10%;background:radial-gradient(40% 40% at 78% 30%,rgba(168,230,188,.22),rgba(168,230,188,0) 70%),radial-gradient(30% 30% at 12% 85%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
+.hm-iosh-in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem);align-items:center;max-width:var(--wrap,82.5rem);margin:0 auto}
+.hm-iosh-seal{position:relative;width:clamp(200px,22vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.hm-iosh-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(168,230,188,.55);animation:hmSpin 40s linear infinite}
+.hm-iosh-ring::after{content:'';position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+@keyframes hmSpin{to{transform:rotate(360deg)}}
+.hm-iosh-logo{position:relative;width:70%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:hmBreathe 6s ease-in-out infinite}
+.hm-iosh-logo img{width:62%;height:auto}
+@keyframes hmBreathe{50%{box-shadow:0 30px 90px rgba(168,230,188,.35)}}
+.hm-iosh .hm-h2{color:#fff}
+.hm-iosh .hm-p{color:#dcefe2;max-width:36rem;margin:.4rem 0 1.6rem;font-size:clamp(1.02rem,1.2vw,1.2rem)}
+.hm-iosh-list{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.85rem}
+.hm-iosh-item{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.3rem;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.hm-iosh-item:hover{transform:translateX(6px);background:rgba(255,255,255,.14)}
+.hm-iosh-item strong{display:block;font-family:'Merriweather',serif;font-size:1.02rem;line-height:1.4;color:#fff}
+.hm-iosh-item span{display:block;margin-top:.25rem;font-size:.9rem;color:#a8e6bc;font-weight:700}
+.hm-tick{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#a8e6bc;color:#0e4526;display:grid;place-items:center;font-weight:900;font-size:1rem;box-shadow:0 0 0 6px rgba(168,230,188,.18)}
+.hm-iosh-note{font-size:.95rem;color:#c9e7d3;margin:0 0 1.6rem;max-width:36rem}
+@media (max-width:820px){.hm-iosh-in{grid-template-columns:1fr;text-align:left}.hm-iosh-seal{margin:0 auto}}
+/* ===== Four steps: visual timeline ===== */
+.hm-steps{list-style:none;margin:2.5rem 0 0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.2rem)}
+.hm-rail{position:absolute;left:6%;right:6%;top:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,#1e7a3e,#a8e6bc);transform-origin:left;transform:scaleX(1)}
+.hm-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;min-width:0}
+.hm-step-node{position:relative;width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,#0e4526,#1e7a3e);display:grid;place-items:center;box-shadow:0 16px 34px rgba(14,69,38,.28);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hm-step:hover .hm-step-node{transform:translateY(-6px) rotate(-4deg)}
+.hm-step-node svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-step-node b{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;background:#fff;color:#0e4526;font:800 .9rem 'Outfit',sans-serif;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.hm-step-t{font-family:'Merriweather',serif;font-size:clamp(1.02rem,1.2vw,1.18rem);line-height:1.3;color:#0e4526;margin:.6rem 0 0;font-weight:700}
+.hm-step-d{margin:0;font-size:.98rem;line-height:1.55;color:#34503f}
+.hm-steps-more{display:inline-flex;margin-top:2.2rem;min-height:44px;align-items:center;color:#0e4526;font-weight:700;border-bottom:2px solid #a8e6bc;text-decoration:none}
+.hm-steps-more:hover{color:#1e7a3e}
+@media (max-width:900px){.hm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-rail{display:none}}
+@media (max-width:480px){.hm-steps{grid-template-columns:1fr}}
+/* ===== Faculty: sliding professor cards, like the collaborations ===== */
+.hm-pslider{overflow:hidden;padding:1rem 0 2.5rem;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.hm-ptrack{display:flex;gap:clamp(1rem,2vw,1.6rem);width:max-content;animation:hmSlide 34s linear infinite}
+.hm-pslider:hover .hm-ptrack{animation-play-state:paused}
+@keyframes hmSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hm-pcard{flex:0 0 clamp(250px,22vw,300px);background:#fff;border:1px solid var(--border,#d4e6da);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(14,69,38,.10);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.hm-pcard:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(14,69,38,.18)}
+.hm-pphoto{aspect-ratio:4/5;background:#e8f1ec;overflow:hidden}
+.hm-pphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hm-pcard:hover .hm-pphoto img{transform:scale(1.05)}
+.hm-pbody{padding:1.2rem 1.3rem 1.4rem}
+.hm-pname{font-family:'Merriweather',serif;font-size:1.05rem;line-height:1.35;color:#0e4526;margin:0 0 .35rem;font-weight:700}
+.hm-prole{margin:0 0 .8rem;font-size:.92rem;line-height:1.45;color:#4f6b5c}
+.hm-plink{display:inline-flex;min-height:40px;align-items:center;color:#1e7a3e;font-weight:700;text-decoration:none;border-bottom:2px solid #a8e6bc}
+.hm-plink:hover{color:#0e4526}
+@media (prefers-reduced-motion:reduce){.hm-ptrack,.hm-iosh,.hm-iosh-ring,.hm-iosh-logo{animation:none!important}}
 </style>
 
 <style>
@@ -493,6 +559,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
       allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div class="hm-hero-shade" aria-hidden="true"></div>
+  <a class="hm-solo-cta" href="academics.html">Explore programs</a>
   <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
     <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -513,12 +580,20 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   <div class="hm-stat"><span class="hm-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg></span><span class="hm-stat-n" data-to="2012" data-from="1990">2012</span><span class="hm-stat-l">Year established</span></div>
  </div>
 </section>
+<!-- STATEMENT -->
+<section class="hm-statement" aria-label="About the department">
+ <div class="hm-statement-in">
+  <p class="hm-statement-text">The journey of the Department of Occupational and Environmental Health, built on education, research, and field-based learning that connects science with the realities of work and environment.</p>
+  <a class="hm-statement-link" href="about.html">About the department</a>
+ </div>
+</section>
+
 <!-- STORY -->
 <section class="hm-sec hm-storysec">
  <div class="hm-in hm-story">
   <div>
    <div class="hm-eye" data-r>Who we are</div>
-   <h2 class="hm-h2" data-r style="--d:.08s">Protecting people where work happens.</h2>
+   <h2 class="hm-h2" data-r style="--d:.08s">Protecting people where work happens</h2>
    <p class="hm-p" data-r style="--d:.16s">The Department of Occupational and Environmental Health, established under the Faculty of Public Health at Bangladesh University of Health Sciences, prepares graduates to identify, evaluate, and control workplace and environmental health hazards through rigorous academic training and field research.</p>
    <a class="btn btn-green" data-r style="--d:.24s" href="about.html">Learn more about DOEH</a>
   </div>
@@ -539,7 +614,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <section class="hm-sec hm-progsec">
  <div class="hm-in">
   <div class="hm-eye" data-r>What we offer</div>
-  <h2 class="hm-h2" data-r style="--d:.08s">Three programs, one purpose.</h2>
+  <h2 class="hm-h2" data-r style="--d:.08s">Three programs, one purpose</h2>
   <p class="hm-p hm-lead" data-r style="--d:.16s">Three IOSH-recognized programs designed to build professionals in occupational and environmental health, combining theory, fieldwork, and research.</p>
   <div class="hm-progs" data-stagger>
   <article class="hm-prog" style="--w:100%"><span class="hm-prog-n" aria-hidden="true">01</span><div class="hm-prog-top"><span class="prog-code-badge">BPH</span><span class="prog-iosh-badge">IOSH Accredited</span></div><h3>Bachelor of Public Health</h3><p class="hm-prog-sp">Occupational &amp; Environmental Health &amp; Safety</p><div class="hm-prog-bar" role="img" aria-label="4 years"><i></i></div><ul class="hm-facts"><li><strong>4</strong> years</li><li><strong>8</strong> semesters</li><li><strong>160</strong> credits</li></ul><a class="btn btn-ghost" href="academics.html">View program</a></article>
@@ -551,34 +626,42 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <!-- FIELD PRACTICE -->
 <!-- IOSH ACCREDITATION -->
 <section class="hm-iosh" aria-labelledby="iosh-h">
+ <div class="hm-iosh-aura" aria-hidden="true"></div>
  <div class="hm-in hm-iosh-in">
-  <div class="hm-iosh-logo" aria-hidden="false"><img src="assets/iosh-logo.png" alt="IOSH logo" width="180" height="180" loading="lazy" decoding="async"/></div>
+  <div class="hm-iosh-seal">
+   <span class="hm-iosh-ring" aria-hidden="true"></span>
+   <div class="hm-iosh-logo"><img src="assets/iosh-logo.png" alt="IOSH, Institution of Occupational Safety and Health, UK" width="200" height="200" loading="lazy" decoding="async"/></div>
+  </div>
   <div class="hm-iosh-copy">
    <div class="hm-eye lt">Accreditation</div>
-   <h2 id="iosh-h" class="hm-h2 lt">IOSH accredited programmes.</h2>
-   <p class="hm-p lt">The Bachelor of Public Health in Occupational and Environmental Health and Safety, and the Master of Public Health in Occupational Health and Safety, are IOSH accredited. The Master of Public Health in Environmental Health and Safety is not listed.</p>
+   <h2 id="iosh-h" class="hm-h2 lt">IOSH accredited programmes</h2>
+   <p class="hm-p lt">Recognised by the Institution of Occupational Safety and Health, UK.</p>
+   <ul class="hm-iosh-list">
+    <li class="hm-iosh-item"><span class="hm-tick" aria-hidden="true">&#10003;</span><div><strong>Bachelor of Public Health in Occupational and Environmental Health and Safety</strong><span>BPH (Hons.)</span></div></li>
+    <li class="hm-iosh-item"><span class="hm-tick" aria-hidden="true">&#10003;</span><div><strong>Master of Public Health in Occupational Health and Safety</strong><span>MPH-OHS</span></div></li>
+   </ul>
+   <p class="hm-iosh-note">The MPH in Environmental Health and Safety is not listed as IOSH accredited.</p>
    <div class="hm-btnrow"><a class="hm-btn hm-btn-solid" href="academics.html#compare">Compare the programmes</a></div>
   </div>
  </div>
 </section>
 <section class="hm-sec hm-join" aria-labelledby="join-h">
-  <div style="max-width:1100px;margin:0 auto;padding:0 1.25rem">
-        <h2 class="hm-h2" id="join-h" data-r style="--d:.08s">Four steps to join.</h2>
-    <ol class="ac-steps" style="margin-top:1.5rem">
-      <li><div><strong>Choose a program</strong><span>Compare length, credits and courses on the Academics page.</span></div></li>
-      <li><div><strong>Choose an intake</strong><span>Spring starts in April. Fall starts in October.</span></div></li>
-      <li><div><strong>Apply online</strong><span>Use the BUHS admission portal. The Apply button in the header opens it.</span></div></li>
-      <li><div><strong>Follow the notices</strong><span>Admission notices appear on News and Events.</span></div></li>
-    </ol>
-    <p style="margin-top:1.25rem"><a href="faq.html" style="color:#0e4526;font-weight:700">Read the common questions</a></p>
-  </div>
+ <div class="hm-in">
+  <div class="hm-eye">Admissions</div>
+  <h2 id="join-h" class="hm-h2">Four steps to join DOEH</h2>
+  <ol class="hm-steps" aria-label="Four steps to join">
+   <span class="hm-rail" aria-hidden="true"></span>
+   <li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H4zM20 5h-6a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h7z"/></svg><b>1</b></span><h3 class="hm-step-t">Choose a program</h3><p class="hm-step-d">Compare length, credits and courses on the Academics page.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><b>2</b></span><h3 class="hm-step-t">Choose an intake</h3><p class="hm-step-d">Spring starts in April. Fall starts in October.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 6l6 6-6 6"/></svg><b>3</b></span><h3 class="hm-step-t">Apply online</h3><p class="hm-step-d">Use the BUHS admission portal. The Apply button in the header opens it.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 19a2 2 0 0 0 4 0"/></svg><b>4</b></span><h3 class="hm-step-t">Follow the notices</h3><p class="hm-step-d">Admission notices appear on News and Events.</p></li>
+  </ol>
+  <a class="hm-steps-more" href="faq.html">Read the common questions</a>
+ </div>
 </section>
 <section class="hm-sec hm-fieldsec">
  <div class="hm-in">
   <div class="hm-head">
    <div>
     <div class="hm-eye" data-r>Field practice</div>
-    <h2 class="hm-h2" data-r style="--d:.08s">Learning where the risk is.</h2>
+    <h2 class="hm-h2" data-r style="--d:.08s">Learning where the risk is</h2>
    </div>
    <a class="btn btn-ghost" data-r href="gallery.html">Open the gallery</a>
   </div>
@@ -598,7 +681,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   <div class="hm-head">
    <div>
     <div class="hm-eye">Research</div>
-    <h2 class="hm-h2">Evidence from the field and the lab.</h2>
+    <h2 class="hm-h2">Evidence from the field and the lab</h2>
    </div>
    <a class="btn btn-ghost" href="research.html">All research</a>
   </div>
@@ -622,16 +705,18 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  </div>
 </section>
 <!-- FACULTY -->
-<section class="hm-sec hm-faculty">
+<section class="hm-sec hm-faculty" aria-labelledby="fac-h">
  <div class="hm-in">
   <div class="hm-head">
    <div>
     <div class="hm-eye">Faculty</div>
-    <h2 class="hm-h2">The people who teach and research.</h2>
+    <h2 id="fac-h" class="hm-h2">The people who teach and research</h2>
    </div>
    <a class="btn btn-ghost" href="academics.html#faculty">Full profiles</a>
   </div>
-  <div class="hm-fgrid"><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">SA</span><h3 class="hm-fac-name">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-fac-role">Professor &amp; Advisor</p></article><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">MF</span><h3 class="hm-fac-name">Prof. Dr. M H Faruquee</h3><p class="hm-fac-role">Professor &amp; Head of Department</p></article><article class="hm-fac"><span class="hm-fac-mono" aria-hidden="true">SN</span><h3 class="hm-fac-name">Dr Saika Nizam</h3><p class="hm-fac-role">Associate Professor</p></article></div>
+ </div>
+ <div class="hm-pslider" role="region" aria-label="Professors">
+  <div class="hm-ptrack"><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="Portrait of Prof. Dr. Sk Akhtar Ahmad" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-prole">Professor and Advisor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/mh-faruquee.jpg" alt="Portrait of Prof. Dr. M H Faruquee" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. M H Faruquee</h3><p class="hm-prole">Professor and Head of Department</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/saika-nizam.jpg" alt="Portrait of Dr Saika Nizam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr Saika Nizam</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-prole">Professor and Advisor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/mh-faruquee.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. M H Faruquee</h3><p class="hm-prole">Professor and Head of Department</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/saika-nizam.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr Saika Nizam</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article></div>
  </div>
 </section>
 <!-- CAMPUS -->
@@ -639,7 +724,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  <div class="hm-in hm-campus">
   <div class="hm-campus-copy">
    <div class="hm-eye" data-r>Our campus</div>
-   <h2 class="hm-h2" data-r style="--d:.08s">BUHS permanent campus.</h2>
+   <h2 class="hm-h2" data-r style="--d:.08s">BUHS permanent campus</h2>
    <p class="hm-p" data-r style="--d:.16s">A concept model of the university's permanent campus.</p>
    <a class="btn btn-ghost" data-r style="--d:.24s" href="about.html#location">Campus and location</a>
   </div>
@@ -678,7 +763,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   <div class="hm-head">
    <div>
     <div class="hm-eye" data-r>News &amp; Events</div>
-    <h2 class="hm-h2" data-r style="--d:.08s">Latest from the department.</h2>
+    <h2 class="hm-h2" data-r style="--d:.08s">Latest from the department</h2>
    </div>
    <a class="btn btn-ghost" data-r href="news.html">View all news</a>
   </div>
@@ -689,7 +774,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <section class="hm-sec hm-partners" id="collaborations" hidden>
  <div class="hm-in">
   <div class="hm-eye" data-r>Collaborations</div>
-  <h2 class="hm-h2" data-r style="--d:.08s">Our collaborations.</h2>
+  <h2 class="hm-h2" data-r style="--d:.08s">Our collaborations</h2>
  </div>
  <div class="hm-marq" data-r style="--d:.16s" role="group" aria-label="Collaborating organizations"><div class="hm-marq-track" id="hmMarq"></div></div>
 </section>
