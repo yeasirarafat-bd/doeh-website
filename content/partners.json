@@ -95,6 +95,12 @@
       "link": "https://www.bangladesh-ccp.org/",
       "name": "BCCP",
       "logo": "/assets/partners/images.webp"
+    },
+    {
+      "status": "published",
+      "link": "https://aanbangladesh.org/",
+      "name": "Asia Arsenic Network (AAN)",
+      "logo": "/assets/partners/aan.webp"
     }
   ]
 }
