@@ -14,15 +14,21 @@
     },
     {
       "status": "published",
-      "name": "Institution of Occupational Safety and Health",
-      "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
-      "link": "https://iosh.com/"
+      "name": "Bangladesh Medical Research Council ",
+      "logo": "/assets/partners/bmrc.png",
+      "link": "https://www.bmrcbd.org/"
     },
     {
       "status": "published",
       "name": "DIFE",
       "logo": "/assets/partners/department-of-inspection-for-factories-and-establishments-bangladesh-dife.png",
       "link": "https://dife.gov.bd/"
+    },
+    {
+      "status": "published",
+      "name": "Institution of Occupational Safety and Health",
+      "logo": "/assets/partners/accredited-programme__colour-landscape.jpg",
+      "link": "https://iosh.com/"
     },
     {
       "status": "published",
@@ -44,6 +50,18 @@
     },
     {
       "status": "published",
+      "name": "See photos Map of Bangladesh Institute of Labour Studies-BILS    See outside Bangladesh Institute of Labour Studies-BILS",
+      "logo": "/assets/partners/bils.webp",
+      "link": "https://bilsbd.org/"
+    },
+    {
+      "status": "published",
+      "link": "https://noshtri.dife.gov.bd/",
+      "name": "NOSHTRI (National Occupational Safety and Health Training and Research Institute)",
+      "logo": "/assets/partners/logo-noshtri.jpg"
+    },
+    {
+      "status": "published",
       "name": "PSDRI",
       "link": "https://psd-ri.com/",
       "logo": "/assets/partners/psdri-with-text-logo-final-logo-scaled-1-768x234.png"
@@ -62,21 +80,9 @@
     },
     {
       "status": "published",
-      "link": "https://noshtri.dife.gov.bd/",
-      "name": "NOSHTRI (National Occupational Safety and Health Training and Research Institute)",
-      "logo": "/assets/partners/logo-noshtri.jpg"
-    },
-    {
-      "status": "published",
       "logo": "/assets/partners/probha-aurora.jpg",
       "name": "Probha Aurora",
       "link": "https://www.probhaaurora.com/"
-    },
-    {
-      "status": "published",
-      "name": "Bangladesh Medical Research Council ",
-      "logo": "/assets/partners/bmrc.png",
-      "link": "https://www.bmrcbd.org/"
     },
     {
       "status": "published",
@@ -86,9 +92,9 @@
     },
     {
       "status": "published",
-      "name": "See photos Map of Bangladesh Institute of Labour Studies-BILS    See outside Bangladesh Institute of Labour Studies-BILS",
-      "logo": "/assets/partners/bils.webp",
-      "link": "https://bilsbd.org/"
+      "link": "https://www.bangladesh-ccp.org/",
+      "name": "BCCP",
+      "logo": "/assets/partners/images.webp"
     }
   ]
 }
