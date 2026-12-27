@@ -37,35 +37,40 @@
       "photos": [
         {
           "showOn": [
-            "gallery"
+            "gallery",
+            "home"
           ],
           "image": "/assets/gallery/_field-visit-1.webp",
           "alt": "Field Visit 1"
         },
         {
           "showOn": [
-            "gallery"
+            "gallery",
+            "home"
           ],
           "image": "/assets/gallery/_field-visit-2.webp",
           "alt": "Field Visit 2"
         },
         {
           "showOn": [
-            "gallery"
+            "gallery",
+            "home"
           ],
           "image": "/assets/gallery/_field-visit-3.webp",
           "alt": "Field Visit 3"
         },
         {
           "showOn": [
-            "gallery"
+            "gallery",
+            "home"
           ],
           "image": "/assets/gallery/_field-visit-4.webp",
           "alt": "Field Visit 4"
         },
         {
           "showOn": [
-            "gallery"
+            "gallery",
+            "home"
           ],
           "image": "/assets/gallery/_field-visit-5.webp",
           "alt": "Field Visit 5"
