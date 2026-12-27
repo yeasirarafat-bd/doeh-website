@@ -545,6 +545,45 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 
 /* Empty illustration shapes stay hidden until the artwork is uploaded */
 .hm-collage.is-empty{display:none}
+
+/* Design tokens (design-system: primitive, semantic, component) */
+:root{
+  --p-green-900:#0e4526; --p-green-700:#1e7a3e; --p-green-500:#1D9E75; --p-mist:#f3f8f4; --p-ink:#1b2a20;
+  --s-brand:var(--p-green-900); --s-accent:var(--p-green-500); --s-surface-soft:var(--p-mist); --s-text:var(--p-ink);
+  --m-ease-out:cubic-bezier(.2,.7,.2,1); --m-fast:.2s; --m-base:.7s;
+  --r-card:20px; --r-media:16px; --r-pill:999px;
+  --focus-ring:3px solid var(--s-brand);
+}
+.is-empty{display:none!important}
+
+/* Research: field visit photos fill the space above the publications */
+.hm-research .hm-field-loop{background:none;padding:0 0 clamp(1.5rem,3vw,2.25rem)}
+.hm-research .fl-head{padding:0;margin:0 0 1rem;max-width:none}
+.hm-research .fl-track{padding:0 0 1rem;scroll-padding-inline:0}
+.hm-research .fl-prog{margin:.4rem 0 0}
+.hm-research .fl-item img{aspect-ratio:16/10}
+@media (max-width:700px){.hm-research .fl-item{width:82vw}.hm-research .fl-head{padding:0}}
+
+/* Entrance: photos rise in once, only when JavaScript is running */
+.hm-js .hm-field-loop:not(.in) .fl-item{opacity:0;transform:translateY(18px)}
+.hm-js .fl-item{transition:opacity var(--m-base) var(--m-ease-out),transform var(--m-base) var(--m-ease-out);transition-delay:calc(var(--i,0) * 90ms)}
+.hm-js .hm-field-loop.in .fl-item{opacity:1;transform:none}
+
+/* Focus rings and touch targets (ui-ux-pro-max: 44px, visible focus) */
+.fl-btn,.hm-play,.hm-video-sound,.hm-video-pause{min-width:44px;min-height:44px}
+.fl-btn:focus-visible,.hm-play:focus-visible,.hm-video-sound:focus-visible,.hm-video-pause:focus-visible,.fl-track:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+
+/* News: a swipeable row on tablet and phone, a 3-column grid on desktop, so no empty slot */
+@media (max-width:1000px){
+  .hm-news-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding:.25rem .1rem 1rem;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+  .hm-news-grid::-webkit-scrollbar{display:none}
+  .hm-news-grid>*{flex:0 0 min(80vw,340px);scroll-snap-align:start}
+}
+
+/* Reduced motion: no entrance transforms */
+@media (prefers-reduced-motion:reduce){
+  .hm-js .hm-field-loop .fl-item{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -640,18 +679,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   </button>
 </section>
 
-<!-- FIELD VISIT LOOP: appears when photos are published in the CMS -->
-<section class="hm-field-loop" id="fieldLoop" aria-label="Field visits" hidden>
-  <div class="fl-head">
-    <span class="fl-eye">Field visits</span>
-    <div class="fl-nav">
-      <button class="fl-btn" id="flPrev" type="button" aria-label="Previous field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button class="fl-btn" id="flNext" type="button" aria-label="Next field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-  <div class="fl-track" id="flTrack" tabindex="0" aria-label="Field visit photos"></div>
-  <div class="fl-prog" aria-hidden="true"><i id="flBar"></i></div>
-</section>
+
 
 <!-- STATS -->
 <section class="hm-stats" aria-label="DOEH at a glance">
@@ -768,7 +796,17 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    </div>
    <a class="btn btn-ghost" href="research.html">All research</a>
   </div>
-  <div class="hm-art-row"><img src="assets/illustrations/icons/black/bangladesh-contour-map.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
+  <div class="hm-field-loop" id="fieldLoop" aria-label="Field visits" hidden>
+  <div class="fl-head">
+    <span class="fl-eye">Field visits</span>
+    <div class="fl-nav">
+      <button class="fl-btn" id="flPrev" type="button" aria-label="Previous field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="fl-btn" id="flNext" type="button" aria-label="Next field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="fl-track" id="flTrack" tabindex="0" aria-label="Field visit photos"></div>
+  <div class="fl-prog" aria-hidden="true"><i id="flBar"></i></div>
+</div>
   <div class="hm-rgrid">
    <article class="hm-rcard">
     <p class="hm-rmeta">Publication · 2013</p>
@@ -1129,6 +1167,18 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   var conn=navigator.connection||{};
   var lite=!!conn.saveData||/2g/.test(conn.effectiveType||'');
 
+  // Any illustration whose file is missing collapses its wrapper, so no empty gap shows
+  [].forEach.call(document.querySelectorAll('img[src*="assets/illustrations"]'),function(im){
+    function gone(){
+      var w=im.closest('.hm-art-row,.hm-under,.hm-hero-art,.hm-collage');
+      if(!w){ im.style.display='none'; return; }
+      var all=[].slice.call(w.querySelectorAll('img[src*="assets/illustrations"]'));
+      if(all.every(function(x){return x.complete&&x.naturalWidth===0;})) w.classList.add('is-empty');
+    }
+    if(im.complete&&im.naturalWidth===0) gone();
+    im.addEventListener('error',gone);
+  });
+
   // Collage art: if none of its images load, hide the empty shape
   [].forEach.call(document.querySelectorAll('.hm-collage'),function(c){
     var imgs=[].slice.call(c.querySelectorAll('img')),bad=0;
@@ -1217,6 +1267,11 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
         f.appendChild(im); track.appendChild(f);
       });
       sec.hidden=false;
+      [].forEach.call(track.querySelectorAll('.fl-item'),function(f,i){ f.style.setProperty('--i',i); });
+      if('IntersectionObserver' in window){
+        var rio=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ sec.classList.add('in'); rio.disconnect(); } },{threshold:0.2});
+        rio.observe(sec);
+      } else { sec.classList.add('in'); }
       function step(){ var first=track.querySelector('.fl-item'); var gap=parseFloat(getComputedStyle(track).columnGap)||20; return first?first.getBoundingClientRect().width+gap:300; }
       function go(dir){
         var max=track.scrollWidth-track.clientWidth, x=track.scrollLeft+dir*step();
