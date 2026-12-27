@@ -501,6 +501,13 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 .hm-video-pause:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hm-video-pause svg{width:18px;height:18px;fill:currentColor}
 .hm-video-pause .ic-play{display:none}
+.hm-video-sound{position:absolute;right:calc(clamp(1rem,3vw,2.25rem) + 60px);bottom:clamp(1rem,3vw,2.25rem);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(14,69,38,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.hm-video-sound:hover{background:rgba(14,69,38,.6);transform:scale(1.06)}
+.hm-video-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hm-video-sound svg{width:20px;height:20px}
+.hm-video-sound .ic-sound{display:none}
+.hm-video-sound.is-on .ic-sound{display:block}
+.hm-video-sound.is-on .ic-mute{display:none}
 .hm-video-hero.is-paused .ic-pause{display:none}
 .hm-video-hero.is-paused .ic-play{display:block}
 .hm-video-hero.is-still{background:#0e4526}
@@ -605,6 +612,10 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
     <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <button class="hm-video-sound" id="hmSound" type="button" aria-label="Turn on video sound" aria-pressed="false">
+    <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 </section>
 
@@ -766,7 +777,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  </div>
 </section>
 <!-- CAMPUS -->
-<section class="hm-sec hm-campussec" hidden>
+<section class="hm-sec hm-campussec">
  <div class="hm-in hm-campus">
   <div class="hm-campus-copy">
    <div class="hm-eye" data-r>Our campus</div>
@@ -804,7 +815,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   </div>
 </section>
 <!-- LATEST NEWS -->
-<section class="hm-sec hm-newssec" hidden>
+<section class="hm-sec hm-newssec">
  <div class="hm-in">
   <div class="hm-head">
    <div>
@@ -930,7 +941,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 
 
 
-<script src="js/main.js?v=20261101"></script>
+<script src="js/main.js?v=20261227"></script>
 
 <script>
 /* Home motion: scroll progress, reveal, count-up, parallax. Everything is skipped for visitors who prefer reduced motion. */
@@ -1100,6 +1111,18 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
       btn.setAttribute('aria-pressed',paused?'true':'false');
       btn.setAttribute('aria-label',paused?'Play video':'Pause video');
       send(paused?'pauseVideo':'playVideo');
+    });
+  }
+  // Optional sound: the loop starts muted; a visitor can switch sound on or off
+  var snd=document.getElementById('hmSound');
+  if(snd&&iframe){
+    var soundOn=false;
+    snd.addEventListener('click',function(){
+      soundOn=!soundOn;
+      send(soundOn?'unMute':'mute');
+      snd.classList.toggle('is-on',soundOn);
+      snd.setAttribute('aria-pressed',soundOn?'true':'false');
+      snd.setAttribute('aria-label',soundOn?'Turn off video sound':'Turn on video sound');
     });
   }
   // Scroll depth: the video settles slightly as the visitor scrolls past it
