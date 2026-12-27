@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://doeh.buhs.ac.bd/news.html"/>
 <link rel="icon" type="image/png" href="assets/logo.png"/>
 <link rel="stylesheet" href="css/style.css?v=20261101"/>
+<link rel="stylesheet" href="css/illustrations.css?v=20261226"/>
 <style>
 :root{--nw-deep:#0e4526;--nw-mid:#156030;--nw-green:#1e7a3e;--nw-light:#27a352;--nw-mint:#a8e6bc;--nw-ink:#0d2318;--nw-muted:#5b6f63;--nw-line:#d4e6da;--nw-ease:cubic-bezier(.2,.7,.2,1)}
 .nw-wrap{max-width:min(1560px,94vw);margin:0 auto}
@@ -215,11 +216,11 @@ body .nw-progress{height:3px;border-radius:0}
 @media (max-width:720px){.ng-section,.ng-cta-band{padding-left:1.25rem;padding-right:1.25rem}}
 
 /* Supplied line-art collages, converted to transparent WebP (dark ink for pale sections, light ink for deep green) */
-.nw-hero::after{content:'';position:absolute;right:-2%;top:0;bottom:0;width:min(62%,980px);background:url(assets/illustrations/collage-banners-light.webp) right center/contain no-repeat;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);z-index:0}
-#nw-stories::before{content:'';position:absolute;right:0;top:0;bottom:0;width:min(54%,760px);background:url(assets/illustrations/collage-banners-dark.webp) right 30%/contain no-repeat;opacity:.055;pointer-events:none;-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 100%);mask-image:linear-gradient(270deg,#000 40%,transparent 100%);z-index:-1}
-#nw-events::after{content:'';position:absolute;left:0;right:0;bottom:0;height:clamp(110px,16vw,210px);background:url(assets/illustrations/panorama-dark.webp) center bottom/auto 100% repeat-x;opacity:.09;pointer-events:none;z-index:-1}
+.nw-hero::after{content:'';position:absolute;right:-2%;top:0;bottom:0;width:min(62%,980px);background:url(assets/illustrations/collage-banners-white.webp) right center/contain no-repeat;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%);z-index:0}
+#nw-stories::before{content:'';position:absolute;right:0;top:0;bottom:0;width:min(54%,760px);background:url(assets/illustrations/collage-banners-black.webp) right 30%/contain no-repeat;opacity:.055;pointer-events:none;-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 100%);mask-image:linear-gradient(270deg,#000 40%,transparent 100%);z-index:-1}
+#nw-events::after{content:'';position:absolute;left:0;right:0;bottom:0;height:clamp(110px,16vw,210px);background:url(assets/illustrations/panorama-black.webp) center bottom/auto 100% repeat-x;opacity:.09;pointer-events:none;z-index:-1}
 .ng-cta-band{position:relative;overflow:hidden}
-.ng-cta-band::after{content:'';position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vw,170px);background:url(assets/illustrations/panorama-light.webp) center bottom/auto 100% repeat-x;opacity:.14;pointer-events:none}
+.ng-cta-band::after{content:'';position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vw,170px);background:url(assets/illustrations/panorama-white.webp) center bottom/auto 100% repeat-x;opacity:.14;pointer-events:none}
 .ng-cta-inner{position:relative;z-index:1}
 .nw-accent{display:inline-flex;width:clamp(40px,4.2vw,58px);color:var(--nw-green);opacity:.75;margin:0 0 .6rem}
 .nw-accent svg{width:100%;height:auto;display:block}
@@ -243,6 +244,8 @@ body .nw-progress{height:3px;border-radius:0}
 .nw-head{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8);border-radius:18px;box-shadow:0 10px 36px rgba(20,40,60,.12),inset 0 1px 0 rgba(255,255,255,.9);padding:clamp(1.25rem,2.6vw,2rem) clamp(1.25rem,2.6vw,2.25rem)}
 .nw-card,.nw-feature,.nw-ev{background:rgba(255,255,255,.94)}
 @media (max-width:760px){.nw-section{background-size:100% auto,auto,auto,auto;background-attachment:scroll}}
+.nw-art img{width:100%;height:auto;display:block}
+.nw-hero::after,.ng-cta-band::after{content:none!important}
 </style>
 </head>
 <body>
@@ -297,8 +300,8 @@ body .nw-progress{height:3px;border-radius:0}
           </div>
         </div>
         <div class="nav-item"><a href="research.html">Research</a></div>
-        <div class="nav-item"><a href="news.html">News &amp; Events</a></div>
-        <div class="nav-item active"><a href="gallery.html">Gallery</a></div>
+        <div class="nav-item active"><a href="news.html">News &amp; Events</a></div>
+        <div class="nav-item"><a href="gallery.html">Gallery</a></div>
         <div class="nav-item"><a href="alumni.html">Alumni</a></div>
       </div>
     </div>
@@ -338,25 +341,7 @@ body .nw-progress{height:3px;border-radius:0}
       <div class="nw-grid" id="nw-grid"></div>
       <p class="nw-empty" id="nw-empty" hidden>No stories in this category yet.</p>
     </div>
-    <span class="nw-art nw-art-r" aria-hidden="true"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" role="img" aria-label="Sustainable city and department report illustration">
-<title>Sustainable city and department report illustration</title><style>
-.p{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.s{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.t{fill:none;stroke:#111;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<path class="p" d="M25 470H675"/>
-<path class="p" d="M60 470V265H145V470M165 470V190H260V470M280 470V235H365V470M385 470V150H485V470"/>
-<path class="s" d="M78 295H128M78 335H128M78 375H128M185 220H240M185 265H240M185 310H240M300 265H345M300 305H345M405 185H465M405 230H465M405 275H465"/>
-<path class="p" d="M535 470V355M535 380Q495 350 510 320Q535 295 560 320Q575 350 535 380Z"/>
-<path class="s" d="M535 355L515 330M535 345L558 325"/>
-
-<path class="p" d="M485 95L590 70L635 245L530 270Z"/>
-<path class="s" d="M505 112L575 95M512 137L590 118M519 162L597 143M526 187L604 168M533 212L611 193"/>
-<path class="t" d="M515 105L525 145M535 100L545 140M555 94L565 135"/>
-
-<path class="s" d="M30 420Q80 395 130 420T230 420T330 420T430 420T530 420T650 420"/>
-<path class="s" d="M30 440Q80 415 130 440T230 440T330 440T430 440T530 440T650 440"/>
-</svg></span>
+    <span class="nw-art nw-art-r" aria-hidden="true"><img src="assets/illustrations/icons/black/sustainable-city.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></span>
   </section>
 
   <section class="nw-section" id="nw-events" aria-labelledby="nw-events-h" hidden>
@@ -379,29 +364,7 @@ body .nw-progress{height:3px;border-radius:0}
       </div>
       <div class="nw-events" id="nw-ev-grid"></div>
     </div>
-    <span class="nw-art nw-art-l" aria-hidden="true"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" role="img" aria-label="Field visit, environmental monitoring and sample collection">
-<title>Field visit, environmental monitoring and sample collection</title><style>
-.p{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.s{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.t{fill:none;stroke:#111;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<path class="p" d="M25 470H675"/>
-
-<path class="s" d="M25 385Q110 350 195 385T365 385T535 385T675 385"/>
-<path class="p" d="M80 470V320M80 350Q45 325 58 295Q80 270 105 295Q118 325 80 350Z"/>
-<path class="s" d="M80 320L60 300M80 315L103 296"/>
-
-<path class="p" d="M310 470L360 220L410 470M360 220V175M340 175H380"/>
-<path class="p" d="M342 170H378L372 145H348Z"/>
-<path class="s" d="M360 220L440 185M440 185L425 184M440 185L433 198"/>
-
-<path class="p" d="M495 275H545V295L558 315V415Q558 430 543 430H497Q482 430 482 415V315L495 295Z"/>
-<path class="s" d="M490 355H550M495 375H545M495 395H545"/>
-<path class="p" d="M590 270H650V370H590Z"/>
-<path class="s" d="M603 290H637M603 310H637M603 330H630M603 350H637"/>
-
-<path class="s" d="M25 425Q95 400 165 425T305 425T445 425T585 425T675 425"/>
-</svg></span>
+    <span class="nw-art nw-art-l" aria-hidden="true"><img src="assets/illustrations/icons/black/surveyor-tripod.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></span>
   </section>
 
     <section class="ng-cta-band" aria-labelledby="ng-cta-h">
