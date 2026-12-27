@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/style.css?v=20261101"/>
+<link rel="stylesheet" href="css/illustrations.css?v=20261226"/>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png"/>
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
 <meta name="theme-color" content="#156030"/>
@@ -434,6 +435,46 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 .hm-plink{display:inline-flex;min-height:40px;align-items:center;color:#1e7a3e;font-weight:700;text-decoration:none;border-bottom:2px solid #a8e6bc}
 .hm-plink:hover{color:#0e4526}
 @media (prefers-reduced-motion:reduce){.hm-ptrack,.hm-iosh,.hm-iosh-ring,.hm-iosh-logo{animation:none!important}}
+
+/* Illustration library on the Home page: one stroke system, currentColor */
+.hm-hero-art{position:absolute;z-index:2;right:clamp(1.5rem,6vw,6rem);top:clamp(5.5rem,14vh,8rem);width:clamp(140px,16vw,240px);color:#fff;opacity:.5;pointer-events:none}
+.hm-hero-art svg{width:100%;height:auto;display:block}
+.hm-art svg,svg.hm-art{display:block;width:100%;height:auto}
+.hm-pattern{position:absolute;inset:0;color:#fff;opacity:.10;pointer-events:none;z-index:0}
+.hm-pattern svg{width:100%;height:100%;display:block}
+.hm-statement-in{position:relative;z-index:1}
+.hm-art-row{display:flex;justify-content:flex-start;margin:0 0 1.5rem;color:#1e7a3e}
+.hm-art-row svg{width:clamp(150px,18vw,220px);height:auto;opacity:.9}
+.hm-art-inline{display:inline-flex;color:#1e7a3e;width:clamp(120px,12vw,170px);margin:0 0 .8rem 0;vertical-align:middle}
+.hm-art-inline svg{width:100%;height:auto}
+.ftr-art{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem);padding:clamp(2rem,4vw,3rem) clamp(1.25rem,3vw,2.5rem) 0;color:#1e7a3e;opacity:.85}
+.ftr-art svg{width:100%;height:auto;display:block}
+@media (max-width:900px){.ftr-art{grid-template-columns:repeat(3,minmax(0,1fr))}.hm-hero-art{width:120px;top:auto;bottom:6rem;right:1.25rem}}
+@media (max-width:480px){.ftr-art{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Illustration treatments: edge line-art, under-card row, gradient-and-collage panel. Low opacity, never behind running text. */
+.hm-progsec{position:relative;overflow:hidden}
+.hm-progsec>.hm-in{position:relative;z-index:1}
+.hm-edge{position:absolute;left:0;top:clamp(3rem,6vw,5rem);bottom:clamp(3rem,6vw,5rem);width:clamp(90px,9vw,150px);display:flex;flex-direction:column;justify-content:space-between;color:#1e7a3e;opacity:.13;pointer-events:none;z-index:0}
+.hm-edge-art{width:100%;height:auto;display:block}
+.hm-under{display:flex;justify-content:center;gap:clamp(1.5rem,5vw,4rem);margin:clamp(1.5rem,3vw,2.5rem) auto 0;color:#1e7a3e;opacity:.14;pointer-events:none}
+.hm-under-art{width:clamp(90px,10vw,140px);height:auto;display:block}
+.hm-collage{position:relative;display:flex;justify-content:center;align-items:center;gap:0;margin:0 auto 2rem;padding:clamp(1.5rem,3vw,2.5rem) 0;max-width:760px;color:#1e7a3e}
+.hm-col-shape{position:absolute;inset:8% 6%;border-radius:40px 120px 40px 120px;background:linear-gradient(135deg,rgba(168,230,188,.45) 0%,rgba(234,244,237,.25) 55%,rgba(30,122,62,0) 100%);z-index:0}
+.hm-col-art{position:relative;z-index:1;width:clamp(120px,16vw,190px);height:auto;display:block;opacity:.85;background:rgba(255,255,255,.55);border-radius:24px;padding:clamp(.5rem,1.2vw,.9rem);box-shadow:0 14px 34px rgba(14,69,38,.10);margin:0 -.4rem}
+.hm-col-art:nth-of-type(2){transform:translateY(-14px) rotate(-2deg)}
+.hm-col-art:nth-of-type(3){transform:translateY(12px) rotate(2deg)}
+@media (max-width:900px){.hm-edge{display:none}.hm-col-art{width:clamp(96px,28vw,140px)}}
+@media (prefers-reduced-motion:reduce){.hm-col-art{transform:none!important}}
+
+/* Illustration files (black and white line art from the icon sheet) */
+.hm-hero-art img,.hm-art-row img,.hm-art-inline img,.ftr-art img{width:100%;height:auto;display:block}
+.hm-hero-art{width:clamp(110px,12vw,190px);opacity:.55}
+.hm-pattern{background:url(assets/illustrations/icons/white/contour-pattern.webp) right center/auto 130% no-repeat;opacity:.1}
+.hm-art-row,.hm-art-inline{opacity:.14}
+.hm-edge,.hm-under{opacity:.12}
+.hm-col-art{object-fit:contain}
+.ftr-art{opacity:.14}
 </style>
 
 <style>
@@ -560,6 +601,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   </div>
   <div class="hm-hero-shade" aria-hidden="true"></div>
   <a class="hm-solo-cta" href="academics.html">Explore programs</a>
+  <div class="hm-hero-art" aria-hidden="true"><img src="assets/illustrations/icons/white/university-building.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
   <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
     <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -582,6 +624,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 </section>
 <!-- STATEMENT -->
 <section class="hm-statement" aria-label="About the department">
+ <div class="hm-pattern" aria-hidden="true"></div>
  <div class="hm-statement-in">
   <p class="hm-statement-text">The journey of the Department of Occupational and Environmental Health, built on education, research, and field-based learning that connects science with the realities of work and environment.</p>
   <a class="hm-statement-link" href="about.html">About the department</a>
@@ -612,6 +655,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 </section>
 <!-- PROGRAMS -->
 <section class="hm-sec hm-progsec">
+ <div class="hm-edge" aria-hidden="true"><img src="assets/illustrations/icons/black/safety-vest.webp" alt="" class=" hm-edge-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/factory-chimney.webp" alt="" class=" hm-edge-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/lab-flask-tubes.webp" alt="" class=" hm-edge-art" width="240" height="240" loading="lazy" decoding="async"/></div>
  <div class="hm-in">
   <div class="hm-eye" data-r>What we offer</div>
   <h2 class="hm-h2" data-r style="--d:.08s">Three programs, one purpose</h2>
@@ -640,8 +684,6 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
     <li class="hm-iosh-item"><span class="hm-tick" aria-hidden="true">&#10003;</span><div><strong>Bachelor of Public Health in Occupational and Environmental Health and Safety</strong><span>BPH (Hons.)</span></div></li>
     <li class="hm-iosh-item"><span class="hm-tick" aria-hidden="true">&#10003;</span><div><strong>Master of Public Health in Occupational Health and Safety</strong><span>MPH-OHS</span></div></li>
    </ul>
-   <p class="hm-iosh-note">The MPH in Environmental Health and Safety is not listed as IOSH accredited.</p>
-   <div class="hm-btnrow"><a class="hm-btn hm-btn-solid" href="academics.html#compare">Compare the programmes</a></div>
   </div>
  </div>
 </section>
@@ -658,6 +700,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 </section>
 <section class="hm-sec hm-fieldsec">
  <div class="hm-in">
+  <div class="hm-collage" aria-hidden="true"><span class="hm-col-shape"></span><img src="assets/illustrations/icons/black/graduation.webp" alt="" class=" hm-col-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/scientist-microscope.webp" alt="" class=" hm-col-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/weather-station.webp" alt="" class=" hm-col-art" width="240" height="240" loading="lazy" decoding="async"/></div>
   <div class="hm-head">
    <div>
     <div class="hm-eye" data-r>Field practice</div>
@@ -685,6 +728,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    </div>
    <a class="btn btn-ghost" href="research.html">All research</a>
   </div>
+  <div class="hm-art-row"><img src="assets/illustrations/icons/black/bangladesh-contour-map.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
   <div class="hm-rgrid">
    <article class="hm-rcard">
     <p class="hm-rmeta">Publication · 2013</p>
@@ -701,6 +745,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
     <h3 class="hm-rtitle">Slips, trips and falls among the workers in a garment industry in Dhaka, Bangladesh.</h3>
     <p class="hm-rby">International Journal of Occupational Safety and Health · Mr. A K M Masum Ul Alam</p>
    </article>
+  <div class="hm-under" aria-hidden="true"><img src="assets/illustrations/icons/black/sustainable-city.webp" alt="" class=" hm-under-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/botanical-pattern.webp" alt="" class=" hm-under-art" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/sample-bottle-drop.webp" alt="" class=" hm-under-art" width="240" height="240" loading="lazy" decoding="async"/></div>
   </div>
  </div>
 </section>
@@ -712,6 +757,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
     <div class="hm-eye">Faculty</div>
     <h2 id="fac-h" class="hm-h2">The people who teach and research</h2>
    </div>
+   <div class="hm-art-inline"><img src="assets/illustrations/icons/black/graduation.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
    <a class="btn btn-ghost" href="academics.html#faculty">Full profiles</a>
   </div>
  </div>
@@ -808,6 +854,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 
 <!-- FOOTER -->
 <footer class="ftr">
+ <div class="ftr-art" aria-hidden="true"><img src="assets/illustrations/icons/black/hard-hat.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/scientist-microscope.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/factory-chimney.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/surveyor-tripod.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/weather-station.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/><img src="assets/illustrations/icons/black/sustainable-city.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
   <div class="ftr-inner">
     <div class="ftr-grid">
       <div class="ftr-contact">
