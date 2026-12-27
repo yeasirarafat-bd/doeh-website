@@ -663,12 +663,10 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <section class="hm-video-hero" id="hmHero" aria-label="Department introduction">
   <img class="hm-poster" src="assets/hero/hero-1.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"/>
   <div class="hm-video-frame" id="hmVideoFrame">
-    <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1" data-src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1" data-src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div class="hm-hero-shade" aria-hidden="true"></div>
   <a class="hm-solo-cta" href="academics.html">Explore programs</a>
-  <div class="hm-hero-art" aria-hidden="true"><img src="assets/illustrations/icons/white/university-building.webp" alt="" width="240" height="240" loading="lazy" decoding="async" onerror="this.style.display='none'"/></div>
-  <button class="hm-play" id="hmPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Play video</button>
   <button class="hm-video-sound" id="hmSound" type="button" aria-label="Turn on video sound" aria-pressed="false">
     <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -797,15 +795,17 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    <a class="btn btn-ghost" href="research.html">All research</a>
   </div>
   <div class="hm-field-loop" id="fieldLoop" aria-label="Field visits" hidden>
-  <div class="fl-head">
-    <span class="fl-eye">Field visits</span>
-    <div class="fl-nav">
-      <button class="fl-btn" id="flPrev" type="button" aria-label="Previous field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button class="fl-btn" id="flNext" type="button" aria-label="Next field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="sl" id="flSlider" data-slider="step" data-auto="5200" role="region" aria-roledescription="carousel" aria-label="Field visit photos">
+    <div class="fl-head">
+      <span class="fl-eye">Field visits</span>
+      <div class="sl-ctrl fl-nav">
+        <button class="sl-btn" type="button" data-prev aria-label="Previous field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="sl-btn" type="button" data-next aria-label="Next field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
     </div>
+    <div class="sl-view"><div class="sl-track" id="flTrack"></div></div>
+    <div class="fl-prog" aria-hidden="true"><i></i></div>
   </div>
-  <div class="fl-track" id="flTrack" tabindex="0" aria-label="Field visit photos"></div>
-  <div class="fl-prog" aria-hidden="true"><i id="flBar"></i></div>
 </div>
   <div class="hm-rgrid">
    <article class="hm-rcard">
@@ -839,9 +839,10 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
    <a class="btn btn-ghost" href="academics.html#faculty">Full profiles</a>
   </div>
  </div>
- <div class="hm-pslider" role="region" aria-label="Faculty profiles">
-  <div class="hm-ptrack"><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="Portrait of Prof. Dr. Sk Akhtar Ahmad" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-prole">Professor and Advisor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/mh-faruquee.jpg" alt="Portrait of Prof. Dr. M H Faruquee" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. M H Faruquee</h3><p class="hm-prole">Professor and Head of Department</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/saika-nizam.jpg" alt="Portrait of Dr Saika Nizam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr Saika Nizam</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-sarwar.jpg" alt="Portrait of Prof. A F M Sarwar" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. A F M Sarwar</h3><p class="hm-prole">Honorary Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/abu-nayeem-shahidullah.jpg" alt="Portrait of Mr. Abu Nayeem Md Shahidullah" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. Abu Nayeem Md Shahidullah</h3><p class="hm-prole">Ex Director General, Fire Service &amp; Civil Defence</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/shafiur-rahman.jpg" alt="Portrait of Dr. Md. Shafiur Rahman" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Shafiur Rahman</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/abul-ehsan.jpg" alt="Portrait of Dr. Md. Abul Ehsan" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Abul Ehsan</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/masum-ul-alam.jpg" alt="Portrait of Mr. A K M Masum Ul Alam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. A K M Masum Ul Alam</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-wali-islam.jpg" alt="Portrait of Dr. AFM Wali Islam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. AFM Wali Islam</h3><p class="hm-prole">Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/tanzir-nawaz-khan.jpg" alt="Portrait of Tanzir Nawaz Khan" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Tanzir Nawaz Khan</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/maliha-farzana.jpg" alt="Portrait of Dr. Maliha Farzana" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Maliha Farzana</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-prole">Professor and Advisor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/mh-faruquee.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. M H Faruquee</h3><p class="hm-prole">Professor and Head of Department</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/saika-nizam.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr Saika Nizam</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-sarwar.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. A F M Sarwar</h3><p class="hm-prole">Honorary Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/abu-nayeem-shahidullah.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. Abu Nayeem Md Shahidullah</h3><p class="hm-prole">Ex Director General, Fire Service &amp; Civil Defence</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/shafiur-rahman.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Shafiur Rahman</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/abul-ehsan.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Abul Ehsan</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/masum-ul-alam.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. A K M Masum Ul Alam</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-wali-islam.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. AFM Wali Islam</h3><p class="hm-prole">Professor</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/tanzir-nawaz-khan.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Tanzir Nawaz Khan</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article><article class="hm-pcard" aria-hidden="true"><div class="hm-pphoto"><img src="assets/faculty/photos/maliha-farzana.jpg" alt="" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Maliha Farzana</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty" tabindex="-1">View profile</a></div></article></div>
- </div>
+ <div class="sl" data-slider="step" data-auto="6200" role="region" aria-roledescription="carousel" aria-label="Faculty profiles">
+  <div class="sl-view"><div class="hm-ptrack sl-track"><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/sk-akhtar-ahmad.jpg" alt="Portrait of Prof. Dr. Sk Akhtar Ahmad" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. Sk Akhtar Ahmad</h3><p class="hm-prole">Professor and Advisor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/mh-faruquee.jpg" alt="Portrait of Prof. Dr. M H Faruquee" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. Dr. M H Faruquee</h3><p class="hm-prole">Professor and Head of Department</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/saika-nizam.jpg" alt="Portrait of Dr Saika Nizam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr Saika Nizam</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-sarwar.jpg" alt="Portrait of Prof. A F M Sarwar" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Prof. A F M Sarwar</h3><p class="hm-prole">Honorary Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/abu-nayeem-shahidullah.jpg" alt="Portrait of Mr. Abu Nayeem Md Shahidullah" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. Abu Nayeem Md Shahidullah</h3><p class="hm-prole">Ex Director General, Fire Service &amp; Civil Defence</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/shafiur-rahman.jpg" alt="Portrait of Dr. Md. Shafiur Rahman" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Shafiur Rahman</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/abul-ehsan.jpg" alt="Portrait of Dr. Md. Abul Ehsan" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Md. Abul Ehsan</h3><p class="hm-prole">Associate Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/masum-ul-alam.jpg" alt="Portrait of Mr. A K M Masum Ul Alam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Mr. A K M Masum Ul Alam</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/afm-wali-islam.jpg" alt="Portrait of Dr. AFM Wali Islam" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. AFM Wali Islam</h3><p class="hm-prole">Professor</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/tanzir-nawaz-khan.jpg" alt="Portrait of Tanzir Nawaz Khan" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Tanzir Nawaz Khan</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article><article class="hm-pcard"><div class="hm-pphoto"><img src="assets/faculty/photos/maliha-farzana.jpg" alt="Portrait of Dr. Maliha Farzana" loading="lazy" decoding="async"/></div><div class="hm-pbody"><h3 class="hm-pname">Dr. Maliha Farzana</h3><p class="hm-prole">Adjunct Faculty</p><a class="hm-plink" href="academics.html#faculty">View profile</a></div></article></div></div>
+  <div class="sl-ctrl"><button class="sl-btn" type="button" data-prev aria-label="Previous faculty profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="sl-btn" type="button" data-next aria-label="Next faculty profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+</div>
 </section>
 <!-- CAMPUS -->
 <section class="hm-sec hm-campussec">
@@ -1004,6 +1005,40 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
  .footer-bottom{flex-direction:column;text-align:center}
 }
+
+/* Shared slider: field visits and faculty */
+.sl{position:relative;--sl-gap:clamp(1rem,2vw,1.6rem)}
+.sl-view{overflow:hidden;touch-action:pan-y;border-radius:var(--r-card)}
+.sl-track{display:flex;gap:var(--sl-gap);width:max-content;will-change:transform;transition:transform .9s var(--m-ease-out)}
+.sl-ctrl{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem}
+.sl-btn{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--s-brand);background:#fff;color:var(--s-brand);display:grid;place-items:center;cursor:pointer;transition:background var(--m-fast) ease,color var(--m-fast) ease,transform var(--m-fast) ease}
+.sl-btn:hover{background:var(--s-brand);color:#fff;transform:translateY(-1px)}
+.sl-btn:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.sl-btn svg{width:18px;height:18px}
+.sl-btn[hidden]{display:none}
+.hm-ptrack.sl-track{animation:none;width:max-content}
+.hm-field-loop .fl-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.1rem}
+.hm-field-loop .fl-nav{margin:0}
+.hm-field-loop .sl-view{border-radius:var(--r-media)}
+.fl-prog{height:3px;margin:1rem 0 0;border-radius:3px;background:rgba(14,69,38,.12);overflow:hidden}
+.fl-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--p-green-900),var(--p-green-500));transform:scaleX(var(--sl-p,0));transform-origin:0 50%;transition:transform .6s ease}
+.hm-research .hm-field-loop{background:none;padding:0 0 clamp(1.5rem,3vw,2.25rem)}
+.hm-research .fl-head{margin-bottom:1rem}
+
+/* Collaborations: continuous slide, paused on hover, focus or off screen */
+.hm-marq-track{animation:hmMarq var(--dur,40s) linear infinite;padding-right:clamp(2.6rem,5vw,4.8rem)}
+.hm-marq.is-paused .hm-marq-track,.hm-marq.off .hm-marq-track{animation-play-state:paused}
+@keyframes hmMarq{to{transform:translate3d(-50%,0,0)}}
+
+/* Scroll-linked headings: they glide up as you scroll, driven by --sp */
+.hm-js .hm-head{transform:translate3d(0,calc((1 - var(--sp,1)) * 22px),0);opacity:calc(.4 + var(--sp,1) * .6)}
+
+@media (prefers-reduced-motion:reduce){
+  .sl-track{transition:none}
+  .hm-marq-track{animation:none}
+  .hm-js .hm-head{transform:none;opacity:1}
+  .fl-prog i{transition:none}
+}
 </style>
 
 
@@ -1069,6 +1104,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   }
   var sec=document.getElementById('collaborations'),track=document.getElementById('hmMarq');
   if(!sec||!track)return;
+  var wrap=track.parentNode;
   fetch('content/partners.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
     var items=(d&&Array.isArray(d.items))?d.items.filter(function(x){return x&&x.name&&x.logo&&x.status!=='hidden'&&x.status!=='draft';}):[];
     if(!items.length)return;
@@ -1084,27 +1120,17 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
     sec.hidden=false;
     if(window.hmReveal)window.hmReveal(sec);
     if(reduce)return;
+    // One identical copy: the track moves exactly half its width, so the loop is seamless
+    items.forEach(function(it){track.appendChild(logo(it,true));});
+    function setDur(){ var half=track.scrollWidth/2; track.style.setProperty('--dur',Math.max(30,Math.round(half/50))+'s'); }
     var imgs=[].slice.call(track.querySelectorAll('img'));
-    Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(function(){
-      var gap=parseFloat(getComputedStyle(track).columnGap)||0;
-      var setW=track.scrollWidth+gap;if(!setW)return;
-      var copies=Math.max(1,Math.ceil((window.innerWidth*2)/setW));
-      for(var c=0;c<copies;c++){items.forEach(function(it){track.appendChild(logo(it,true));});}
-      var x=0,last=performance.now(),boost=0,lastY=window.pageYOffset,slow=1,hover=false,visible=true,focusIn=false;
-      var BASE=42;
-      track.parentNode.addEventListener('pointerenter',function(){hover=true;});
-      track.parentNode.addEventListener('pointerleave',function(){hover=false;});
-      track.addEventListener('focusin',function(){focusIn=true;});track.addEventListener('focusout',function(){focusIn=false;});
-      if('IntersectionObserver' in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(track.parentNode);}
-      function tick(now){
-        var dt=Math.min(.05,(now-last)/1000);last=now;
-        var y=window.pageYOffset;boost=boost*Math.pow(.04,dt)+Math.min(Math.abs(y-lastY)*.05,5);lastY=y;
-        var target=focusIn?0:(hover?.18:1);slow+=(target-slow)*Math.min(1,dt*6);
-        if(visible){x-=BASE*(1+boost)*slow*dt;if(-x>=setW)x+=setW;track.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';}
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
+    Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(setDur);
+    window.addEventListener('resize',setDur);
+    wrap.addEventListener('pointerenter',function(){wrap.classList.add('is-paused');});
+    wrap.addEventListener('pointerleave',function(){wrap.classList.remove('is-paused');});
+    track.addEventListener('focusin',function(){wrap.classList.add('is-paused');});
+    track.addEventListener('focusout',function(){wrap.classList.remove('is-paused');});
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ wrap.classList.toggle('off',!en[0].isIntersecting); },{threshold:0}).observe(wrap);
   });
 })();
 </script>
@@ -1161,16 +1187,16 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 })();
 </script>
 <script>
-/* Home: hero video (poster first), field visit strip, collage fallback */
+/* Home: video hero that starts itself, one shared slider (field visits, faculty), scroll-linked headings */
 (function(){
   var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var conn=navigator.connection||{};
-  var lite=!!conn.saveData||/2g/.test(conn.effectiveType||'');
+  var saveData=!!conn.saveData;
 
-  // Any illustration whose file is missing collapses its wrapper, so no empty gap shows
+  // Illustrations whose file is missing collapse their wrapper, so no empty gap shows
   [].forEach.call(document.querySelectorAll('img[src*="assets/illustrations"]'),function(im){
     function gone(){
-      var w=im.closest('.hm-art-row,.hm-under,.hm-hero-art,.hm-collage');
+      var w=im.closest('.hm-art-row,.hm-under,.hm-hero-art,.hm-collage,.hm-art-inline');
       if(!w){ im.style.display='none'; return; }
       var all=[].slice.call(w.querySelectorAll('img[src*="assets/illustrations"]'));
       if(all.every(function(x){return x.complete&&x.naturalWidth===0;})) w.classList.add('is-empty');
@@ -1179,51 +1205,27 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
     im.addEventListener('error',gone);
   });
 
-  // Collage art: if none of its images load, hide the empty shape
-  [].forEach.call(document.querySelectorAll('.hm-collage'),function(c){
-    var imgs=[].slice.call(c.querySelectorAll('img')),bad=0;
-    function check(){ if(bad>=imgs.length) c.classList.add('is-empty'); }
-    imgs.forEach(function(im){
-      if(im.complete&&im.naturalWidth===0) bad++;
-      im.addEventListener('error',function(){ bad++; check(); });
-    });
-    check();
-  });
-
-  // Hero
+  // Hero video: starts by itself (muted, looping). Sound and pause are optional controls.
   var hero=document.getElementById('hmHero');
   if(hero){
     var hdr=document.querySelector('.site-header');
     function setHdr(){ if(hdr) document.documentElement.style.setProperty('--hdr-h',hdr.getBoundingClientRect().height+'px'); }
     setHdr(); window.addEventListener('resize',setHdr);
-    var frame=document.getElementById('hmVideoFrame'), iframe=document.getElementById('hmVideo'),
-        pauseBtn=document.getElementById('hmPause'), soundBtn=document.getElementById('hmSound'), playBtn=document.getElementById('hmPlay');
-    var started=false, userPaused=false, soundOn=false, shown=false;
+    var iframe=document.getElementById('hmVideo'), frame=document.getElementById('hmVideoFrame'),
+        pauseBtn=document.getElementById('hmPause'), soundBtn=document.getElementById('hmSound');
+    var started=false, userPaused=false, soundOn=false;
     function send(fn){ if(started&&iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*'); }
-    function reveal(){ if(shown) return; shown=true; hero.classList.add('is-on'); }
     window.addEventListener('message',function(e){
       if(!/youtube/.test(e.origin)||typeof e.data!=='string') return;
-      try{ var m=JSON.parse(e.data); if(m.event==='infoDelivery'&&m.info&&m.info.playerState===1) reveal(); }catch(err){}
+      try{ var m=JSON.parse(e.data); if(m.event==='infoDelivery'&&m.info&&m.info.playerState===1) hero.classList.add('is-on'); }catch(err){}
     });
     function start(){
-      if(started||!iframe.getAttribute('data-src')) return;
-      started=true; userPaused=false;
-      hero.classList.remove('needs-play');
-      iframe.addEventListener('load',function(){
-        try{ iframe.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*'); }catch(err){}
-      });
-      iframe.setAttribute('src',iframe.getAttribute('data-src')+'&autoplay=1');
+      if(started||saveData||!iframe.getAttribute('data-src')) return;
+      started=true;
+      iframe.addEventListener('load',function(){ try{ iframe.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*'); }catch(err){} });
+      iframe.setAttribute('src',iframe.getAttribute('data-src'));
     }
-    if(playBtn) playBtn.addEventListener('click',start);
-    if(reduce||lite){ hero.classList.add('needs-play'); }
-    else if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(en){
-        var vis=en[0].isIntersecting;
-        if(!started){ if(vis) start(); return; }
-        if(!userPaused) send(vis?'playVideo':'pauseVideo');
-      },{threshold:0.2});
-      io.observe(hero);
-    } else { start(); }
+    if(document.readyState==='complete') start(); else window.addEventListener('load',start);
     if(pauseBtn) pauseBtn.addEventListener('click',function(){
       userPaused=!userPaused; send(userPaused?'pauseVideo':'playVideo');
       hero.classList.toggle('is-paused',userPaused);
@@ -1236,22 +1238,86 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
       soundBtn.setAttribute('aria-pressed',soundOn?'true':'false');
       soundBtn.setAttribute('aria-label',soundOn?'Turn off video sound':'Turn on video sound');
     });
+    // Pause while the hero is off screen (saves battery and data)
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){
+      if(started&&!userPaused) send(en[0].isIntersecting?'playVideo':'pauseVideo');
+    },{threshold:0.15}).observe(hero);
     if(!reduce&&frame){
       var ticking=false;
-      function depth(){
-        var r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height||1)));
-        frame.style.setProperty('--vo',(1-p*0.6).toFixed(3));
-        ticking=false;
-      }
-      window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(depth); } },{passive:true});
-      depth();
+      window.addEventListener('scroll',function(){
+        if(ticking) return; ticking=true;
+        requestAnimationFrame(function(){
+          var r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height||1)));
+          frame.style.setProperty('--vo',(1-p*0.6).toFixed(3)); ticking=false;
+        });
+      },{passive:true});
     }
   }
 
-  // Field visits: swipeable strip, gentle auto-advance, pauses on hover, focus or when off screen
-  var sec=document.getElementById('fieldLoop'), track=document.getElementById('flTrack');
-  if(sec&&track){
-    var prev=document.getElementById('flPrev'), next=document.getElementById('flNext'), bar=document.getElementById('flBar');
+  // One slider for every step carousel (field visits, faculty)
+  function initStep(root){
+    var view=root.querySelector('.sl-view'), track=root.querySelector('.sl-track');
+    if(!view||!track) return;
+    var orig=[].slice.call(track.children), n=orig.length;
+    if(n<2){ [].forEach.call(root.querySelectorAll('.sl-btn'),function(b){b.hidden=true;}); return; }
+    orig.forEach(function(el){
+      var c=el.cloneNode(true); c.setAttribute('aria-hidden','true');
+      [].forEach.call(c.querySelectorAll('a,button'),function(x){ x.tabIndex=-1; });
+      track.appendChild(c);
+    });
+    var idx=0, step=1, held=false, dragging=false, sx=0, dx=0, visible=true, holdT=null, dragMoved=false;
+    function measure(){ var a=orig[0].getBoundingClientRect(), b=orig[1].getBoundingClientRect(); step=a.width+(b.left-a.right); }
+    function snap(x){ track.style.transition='none'; track.style.transform='translate3d('+x+'px,0,0)'; void track.offsetWidth; track.style.transition=''; }
+    function move(animate){
+      if(animate) track.style.transform='translate3d('+(-idx*step)+'px,0,0)'; else snap(-idx*step);
+      root.style.setProperty('--sl-p',((idx%n)+1)/n);
+    }
+    function next(){ idx++; move(true); }
+    function prev(){ if(idx===0){ idx=n; snap(-idx*step); } idx--; move(true); }
+    track.addEventListener('transitionend',function(e){
+      if(e.target!==track||e.propertyName!=='transform') return;
+      if(idx>=n){ idx-=n; snap(-idx*step); }
+    });
+    function hold(ms){ held=true; clearTimeout(holdT); holdT=setTimeout(function(){ held=false; },ms); }
+    var bp=root.querySelector('[data-prev]'), bn=root.querySelector('[data-next]');
+    if(bp) bp.addEventListener('click',function(){ prev(); hold(9000); });
+    if(bn) bn.addEventListener('click',function(){ next(); hold(9000); });
+    root.addEventListener('pointerenter',function(){ held=true; });
+    root.addEventListener('pointerleave',function(){ if(!dragging) held=false; });
+    root.addEventListener('focusin',function(){ held=true; });
+    root.addEventListener('focusout',function(){ held=false; });
+    // Touch and mouse drag
+    view.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0) return;
+      dragging=true; dragMoved=false; sx=e.clientX; dx=0; track.style.transition='none';
+      try{ view.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    view.addEventListener('pointermove',function(e){
+      if(!dragging) return; dx=e.clientX-sx; if(Math.abs(dx)>6) dragMoved=true;
+      track.style.transform='translate3d('+(-idx*step+dx)+'px,0,0)';
+    });
+    function endDrag(){
+      if(!dragging) return; dragging=false; track.style.transition='';
+      if(dx<-40) next(); else if(dx>40) prev(); else move(true);
+      dx=0;
+    }
+    view.addEventListener('pointerup',endDrag);
+    view.addEventListener('pointercancel',endDrag);
+    // Auto-advance: paused by hover, focus, drag, off screen, hidden tab, or reduced motion
+    var auto=parseInt(root.getAttribute('data-auto'),10)||0;
+    if(auto&&!reduce){
+      setInterval(function(){ if(!held&&!dragging&&visible&&!document.hidden) next(); },auto);
+    }
+    var rt=null;
+    window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ measure(); move(false); },120); });
+    measure(); move(false);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.2}).observe(root);
+  }
+  [].forEach.call(document.querySelectorAll('[data-slider="step"]'),function(r){ if(r.id!=='flSlider') initStep(r); });
+
+  // Field visits: photos come from the CMS (showOn: home), then the shared slider takes over
+  var sec=document.getElementById('fieldLoop'), track=document.getElementById('flTrack'), fieldSlider=document.getElementById('flSlider');
+  if(sec&&track&&fieldSlider){
     fetch('content/gallery.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
       var items=[];
       ((d&&Array.isArray(d.items))?d.items:[]).forEach(function(a){
@@ -1261,37 +1327,35 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
         });
       });
       if(!items.length) return;
-      items.forEach(function(it){
-        var f=document.createElement('figure'); f.className='fl-item';
+      items.forEach(function(it,i){
+        var f=document.createElement('figure'); f.className='fl-item'; f.style.setProperty('--i',i);
         var im=document.createElement('img'); im.src=it.image; im.alt=it.alt; im.loading='lazy'; im.decoding='async';
         f.appendChild(im); track.appendChild(f);
       });
       sec.hidden=false;
-      [].forEach.call(track.querySelectorAll('.fl-item'),function(f,i){ f.style.setProperty('--i',i); });
       if('IntersectionObserver' in window){
         var rio=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ sec.classList.add('in'); rio.disconnect(); } },{threshold:0.2});
         rio.observe(sec);
       } else { sec.classList.add('in'); }
-      function step(){ var first=track.querySelector('.fl-item'); var gap=parseFloat(getComputedStyle(track).columnGap)||20; return first?first.getBoundingClientRect().width+gap:300; }
-      function go(dir){
-        var max=track.scrollWidth-track.clientWidth, x=track.scrollLeft+dir*step();
-        if(x>max-4) x=0; else if(x<0) x=max;
-        track.scrollTo({left:x,behavior:reduce?'auto':'smooth'});
-      }
-      function progress(){ var w=track.scrollWidth; bar.style.width=(w?Math.min(100,(track.scrollLeft+track.clientWidth)/w*100):0)+'%'; }
-      var hold=false,holdT=null,visible=true;
-      function pause(ms){ hold=true; clearTimeout(holdT); holdT=setTimeout(function(){hold=false;},ms); }
-      if(prev) prev.addEventListener('click',function(){ go(-1); pause(9000); });
-      if(next) next.addEventListener('click',function(){ go(1); pause(9000); });
-      track.addEventListener('scroll',progress,{passive:true});
-      track.addEventListener('pointerenter',function(){ hold=true; });
-      track.addEventListener('pointerleave',function(){ hold=false; });
-      track.addEventListener('focusin',function(){ hold=true; });
-      track.addEventListener('focusout',function(){ hold=false; });
-      if('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.3}).observe(sec);
-      if(!reduce) setInterval(function(){ if(!hold&&visible&&!document.hidden) go(1); },5500);
-      progress();
+      initStep(fieldSlider);
     });
+  }
+
+  // Headings glide into place as they scroll past (scroll-linked, no timers)
+  var heads=[].slice.call(document.querySelectorAll('.hm-sec .hm-head'));
+  if(!reduce&&heads.length){
+    var tick=false;
+    function sync(){
+      var vh=window.innerHeight||800;
+      heads.forEach(function(h){
+        var t=(h.parentElement||h).getBoundingClientRect().top;
+        h.style.setProperty('--sp',Math.min(1,Math.max(0,(vh-t)/(vh*0.5))).toFixed(3));
+      });
+      tick=false;
+    }
+    window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(sync); } },{passive:true});
+    window.addEventListener('resize',sync);
+    sync();
   }
 })();
 </script>
