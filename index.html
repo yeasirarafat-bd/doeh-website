@@ -284,7 +284,7 @@ a.hm-logo:hover,a.hm-logo:focus-visible,.hm-logo:hover{filter:none;opacity:1;tra
 a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;border-radius:10px}
 @media(max-width:1000px){.hm-campus{grid-template-columns:1fr}}
 @media(max-width:768px){.hm-partners .hm-in{padding:0 1.25rem}.hm-logo{width:140px;height:66px;padding:.45rem .6rem}.hm-helmet{width:150px;top:-3.2rem;right:-.4rem}}
-@media(prefers-reduced-motion:reduce){.hm-helmet img{animation:none}.hm-campus-tilt{transition:none;transform:none}.hm-marq{-webkit-mask-image:none;mask-image:none}.hm-marq-track{width:auto;flex-wrap:wrap;justify-content:center;transform:none!important}.hm-helmet{transform:rotate(-7deg)!important}.hm-campus-img{transform:scale(1.04)!important}}
+@media(prefers-reduced-motion:reduce){.hm-helmet img{animation:none}.hm-campus-tilt{transition:none;transform:none}.hm-marq{-webkit-mask-image:none;mask-image:none}.hm-marq-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:1.1rem 1.4rem;width:100%;max-width:var(--wrap,82.5rem);margin:0 auto;transform:none!important;padding:0;box-sizing:border-box}.hm-marq .hm-logo{width:100%;min-width:0}.hm-marq{padding:0 2rem}.hm-helmet{transform:rotate(-7deg)!important}.hm-campus-img{transform:scale(1.04)!important}}
 
 /* Home: field practice slideshow */
 .hs{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem)}
@@ -335,9 +335,6 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 .hm-video-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 55%,#fff 100%)}
 .hm-hero-shade{background:none}
 /* Scroll storytelling: sections rise in as they enter the view (CSS only; content is visible without it) */
-@supports (animation-timeline:view()){
-  .hm-sec,.hm-progsec,.hm-join,.hm-fieldsec,.hm-alumni{animation:hmRise linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
-}
 @keyframes hmRise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hm-sec,.hm-progsec,.hm-join,.hm-fieldsec,.hm-alumni{animation:none !important}}
 
@@ -494,8 +491,6 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <style>
 /* Home hero: full-screen video, nothing on top of it */
 .hm-video-hero{position:relative;height:calc(100vh - var(--hdr-h,97px));height:calc(100svh - var(--hdr-h,97px));min-height:420px;overflow:hidden;background:#0e4526}
-.hm-video-frame{position:absolute;inset:0;overflow:hidden;opacity:var(--vo,1);transition:opacity .2s linear}
-.hm-video-frame iframe{position:absolute;top:50%;left:50%;width:max(100%,calc((100svh - var(--hdr-h,97px))*16/9));height:max(100%,calc(100vw*9/16));min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(var(--s,1));border:0;pointer-events:none;will-change:transform}
 .hm-video-pause{position:absolute;right:clamp(1rem,3vw,2.25rem);bottom:clamp(1rem,3vw,2.25rem);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(14,69,38,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,transform .2s ease}
 .hm-video-pause:hover{background:rgba(14,69,38,.6);transform:scale(1.06)}
 .hm-video-pause:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -510,20 +505,46 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 .hm-video-sound.is-on .ic-mute{display:none}
 .hm-video-hero.is-paused .ic-pause{display:none}
 .hm-video-hero.is-paused .ic-play{display:block}
-.hm-video-hero.is-still{background:#0e4526}
-.hm-video-hero.is-still .hm-video-frame,.hm-video-hero.is-still .hm-video-pause{display:none}
-/* Field visit loop: continuous, pauses on hover and focus */
-.hm-field-loop{background:#f3f8f4;padding:clamp(2.5rem,5vw,4rem) 0;overflow:hidden}
-.fl-track{display:flex;gap:1.25rem;width:max-content;animation:fl-scroll var(--fl-dur,48s) linear infinite;will-change:transform}
-.hm-field-loop:hover .fl-track,.hm-field-loop:focus-within .fl-track{animation-play-state:paused}
-.fl-item{flex:0 0 auto;width:clamp(260px,30vw,420px);margin:0}
-.fl-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#e8f1ec}
-.fl-item figcaption{font-size:15px;line-height:1.5;color:#1b2a20;margin-top:.6rem}
-@keyframes fl-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - .625rem))}}
-@media (prefers-reduced-motion:reduce){
-  .fl-track{animation:none;width:auto;overflow-x:auto}
-  .hm-video-frame{opacity:1!important}
-}
+/* Hero: poster first, video only when it can play. No scale transform (lighter on slow devices). */
+.hm-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0;transition:opacity 1.1s ease}
+.hm-video-hero .hm-poster{opacity:1;filter:none;position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none;max-width:none}
+.hm-video-hero.is-on .hm-poster{opacity:0}
+.hm-video-frame{position:absolute;inset:0;overflow:hidden;z-index:0;opacity:var(--vo,1);transition:opacity .2s linear}
+.hm-video-frame iframe{position:absolute;top:50%;left:50%;width:max(100%,calc((100svh - var(--hdr-h,97px))*16/9));height:max(100%,calc(100vw*9/16));min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.hm-video-hero.is-on .hm-video-frame iframe{opacity:1}
+.hm-video-pause,.hm-video-sound{opacity:0;pointer-events:none;transition:opacity .5s ease,background .2s ease,transform .2s ease}
+.hm-video-hero.is-on .hm-video-pause,.hm-video-hero.is-on .hm-video-sound{opacity:1;pointer-events:auto}
+.hm-play{position:absolute;z-index:3;left:clamp(1.25rem,4vw,3.5rem);bottom:calc(clamp(2.5rem,7vh,4.5rem) + 64px);display:none;align-items:center;gap:.55rem;min-height:50px;padding:.8rem 1.5rem;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(14,69,38,.55);color:#fff;font:inherit;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s ease,transform .2s ease}
+.hm-play svg{width:16px;height:16px;fill:currentColor}
+.hm-play:hover{background:rgba(14,69,38,.78);transform:translateY(-2px)}
+.hm-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hm-video-hero.needs-play .hm-play{display:inline-flex}
+.hm-solo-cta{background:#0e4526;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600}
+.hm-video-pause{right:96px;bottom:clamp(2.5rem,7vh,4.5rem)}
+.hm-video-sound{right:152px;bottom:clamp(2.5rem,7vh,4.5rem)}
+.hm-solo-cta:hover{background:#0b3a20}
+
+/* Field visits: a calm swipeable strip with arrows and a progress line. No looping animation. */
+.hm-field-loop{background:#f3f8f4;padding:clamp(2.5rem,5vw,4rem) 0}
+.fl-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--wrap,82.5rem);margin:0 auto 1.4rem;padding:0 2rem}
+.fl-eye{display:flex;align-items:center;gap:.6rem;font-size:.95rem;font-weight:600;color:#1e7a3e}
+.fl-eye::before{content:'';width:28px;height:2px;border-radius:2px;background:currentColor}
+.fl-nav{display:flex;gap:.6rem}
+.fl-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #0e4526;background:#fff;color:#0e4526;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.fl-btn:hover{background:#0e4526;color:#fff;transform:translateY(-1px)}
+.fl-btn:focus-visible{outline:3px solid #0e4526;outline-offset:3px}
+.fl-btn svg{width:18px;height:18px}
+.fl-track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:0 2rem 1rem;scroll-padding-inline:2rem;overscroll-behavior-x:contain}
+.fl-track::-webkit-scrollbar{display:none}
+.fl-track:focus-visible{outline:3px solid #0e4526;outline-offset:4px;border-radius:16px}
+.fl-item{flex:0 0 auto;width:clamp(260px,30vw,420px);margin:0;scroll-snap-align:start}
+.fl-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#e8f1ec;box-shadow:0 12px 30px rgba(14,69,38,.10)}
+.fl-prog{height:3px;margin:.4rem 2rem 0;border-radius:3px;background:rgba(14,69,38,.12);overflow:hidden}
+.fl-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e4526,#1D9E75);transition:width .4s ease}
+@media (max-width:700px){.fl-head{padding:0 1.25rem}.fl-track{padding:0 1.25rem 1rem;scroll-padding-inline:1.25rem}.fl-prog{margin:.4rem 1.25rem 0}.fl-item{width:78vw}}
+
+/* Empty illustration shapes stay hidden until the artwork is uploaded */
+.hm-collage.is-empty{display:none}
 </style>
 </head>
 <body>
@@ -600,28 +621,36 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <div class="legacy-nav-stub" aria-hidden="true"><button class="hamburger" id="hamburger" onclick="toggleMenu()" tabindex="-1"></button><div class="mobile-menu" id="mobile-menu"></div></div>
 <main id="main" tabindex="-1">
 <!-- HERO -->
-<section class="hm-video-hero" aria-label="Department introduction">
+<section class="hm-video-hero" id="hmHero" aria-label="Department introduction">
+  <img class="hm-poster" src="assets/hero/hero-1.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"/>
   <div class="hm-video-frame" id="hmVideoFrame">
-    <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1"
-      src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1"
-      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe id="hmVideo" title="Department of Occupational and Environmental Health video" tabindex="-1" data-src="https://www.youtube-nocookie.com/embed/1h3EhLBKmSY?mute=1&amp;loop=1&amp;playlist=1h3EhLBKmSY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div class="hm-hero-shade" aria-hidden="true"></div>
   <a class="hm-solo-cta" href="academics.html">Explore programs</a>
-  <div class="hm-hero-art" aria-hidden="true"><img src="assets/illustrations/icons/white/university-building.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/></div>
-  <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
-    <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-  </button>
+  <div class="hm-hero-art" aria-hidden="true"><img src="assets/illustrations/icons/white/university-building.webp" alt="" width="240" height="240" loading="lazy" decoding="async" onerror="this.style.display='none'"/></div>
+  <button class="hm-play" id="hmPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Play video</button>
   <button class="hm-video-sound" id="hmSound" type="button" aria-label="Turn on video sound" aria-pressed="false">
     <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <button class="hm-video-pause" id="hmPause" type="button" aria-label="Pause video" aria-pressed="false">
+    <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </button>
 </section>
 
 <!-- FIELD VISIT LOOP: appears when photos are published in the CMS -->
 <section class="hm-field-loop" id="fieldLoop" aria-label="Field visits" hidden>
-  <div class="fl-track" id="flTrack"></div>
+  <div class="fl-head">
+    <span class="fl-eye">Field visits</span>
+    <div class="fl-nav">
+      <button class="fl-btn" id="flPrev" type="button" aria-label="Previous field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="fl-btn" id="flNext" type="button" aria-label="Next field visit photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="fl-track" id="flTrack" tabindex="0" aria-label="Field visit photos"></div>
+  <div class="fl-prog" aria-hidden="true"><i id="flBar"></i></div>
 </section>
 
 <!-- STATS -->
@@ -1094,74 +1123,119 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 })();
 </script>
 <script>
-/* Home hero: video control, scroll-linked depth, field visit loop */
+/* Home: hero video (poster first), field visit strip, collage fallback */
 (function(){
-  var hero=document.querySelector('.hm-video-hero'); if(!hero) return;
-  // Keep the hero exactly under the header, at every width
-  var hdr=document.querySelector('.site-header');
-  function setHdr(){ if(hdr) document.documentElement.style.setProperty('--hdr-h',hdr.getBoundingClientRect().height+'px'); }
-  setHdr(); window.addEventListener('resize',setHdr);
-  var frame=document.getElementById('hmVideoFrame'), iframe=document.getElementById('hmVideo'), btn=document.getElementById('hmPause');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ hero.classList.add('is-still'); }
-  function send(fn){ if(iframe&&iframe.contentWindow){ iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*'); } }
-  if(btn&&!reduce){
-    btn.addEventListener('click',function(){
-      var paused=hero.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed',paused?'true':'false');
-      btn.setAttribute('aria-label',paused?'Play video':'Pause video');
-      send(paused?'pauseVideo':'playVideo');
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var conn=navigator.connection||{};
+  var lite=!!conn.saveData||/2g/.test(conn.effectiveType||'');
+
+  // Collage art: if none of its images load, hide the empty shape
+  [].forEach.call(document.querySelectorAll('.hm-collage'),function(c){
+    var imgs=[].slice.call(c.querySelectorAll('img')),bad=0;
+    function check(){ if(bad>=imgs.length) c.classList.add('is-empty'); }
+    imgs.forEach(function(im){
+      if(im.complete&&im.naturalWidth===0) bad++;
+      im.addEventListener('error',function(){ bad++; check(); });
     });
-  }
-  // Optional sound: the loop starts muted; a visitor can switch sound on or off
-  var snd=document.getElementById('hmSound');
-  if(snd&&iframe){
-    var soundOn=false;
-    snd.addEventListener('click',function(){
-      soundOn=!soundOn;
-      send(soundOn?'unMute':'mute');
-      snd.classList.toggle('is-on',soundOn);
-      snd.setAttribute('aria-pressed',soundOn?'true':'false');
-      snd.setAttribute('aria-label',soundOn?'Turn off video sound':'Turn on video sound');
+    check();
+  });
+
+  // Hero
+  var hero=document.getElementById('hmHero');
+  if(hero){
+    var hdr=document.querySelector('.site-header');
+    function setHdr(){ if(hdr) document.documentElement.style.setProperty('--hdr-h',hdr.getBoundingClientRect().height+'px'); }
+    setHdr(); window.addEventListener('resize',setHdr);
+    var frame=document.getElementById('hmVideoFrame'), iframe=document.getElementById('hmVideo'),
+        pauseBtn=document.getElementById('hmPause'), soundBtn=document.getElementById('hmSound'), playBtn=document.getElementById('hmPlay');
+    var started=false, userPaused=false, soundOn=false, shown=false;
+    function send(fn){ if(started&&iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*'); }
+    function reveal(){ if(shown) return; shown=true; hero.classList.add('is-on'); }
+    window.addEventListener('message',function(e){
+      if(!/youtube/.test(e.origin)||typeof e.data!=='string') return;
+      try{ var m=JSON.parse(e.data); if(m.event==='infoDelivery'&&m.info&&m.info.playerState===1) reveal(); }catch(err){}
     });
-  }
-  // Scroll depth: the video settles slightly as the visitor scrolls past it
-  if(!reduce){
-    var ticking=false;
-    function depth(){
-      var r=hero.getBoundingClientRect(), h=r.height||1;
-      var p=Math.min(1,Math.max(0,-r.top/h));
-      if(iframe) iframe.style.setProperty('--s',(1+p*0.08).toFixed(4));
-      if(frame) frame.style.setProperty('--vo',(1-p*0.6).toFixed(3));
-      ticking=false;
+    function start(){
+      if(started||!iframe.getAttribute('data-src')) return;
+      started=true; userPaused=false;
+      hero.classList.remove('needs-play');
+      iframe.addEventListener('load',function(){
+        try{ iframe.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*'); }catch(err){}
+      });
+      iframe.setAttribute('src',iframe.getAttribute('data-src')+'&autoplay=1');
     }
-    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(depth);} },{passive:true});
-    depth();
+    if(playBtn) playBtn.addEventListener('click',start);
+    if(reduce||lite){ hero.classList.add('needs-play'); }
+    else if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){
+        var vis=en[0].isIntersecting;
+        if(!started){ if(vis) start(); return; }
+        if(!userPaused) send(vis?'playVideo':'pauseVideo');
+      },{threshold:0.2});
+      io.observe(hero);
+    } else { start(); }
+    if(pauseBtn) pauseBtn.addEventListener('click',function(){
+      userPaused=!userPaused; send(userPaused?'pauseVideo':'playVideo');
+      hero.classList.toggle('is-paused',userPaused);
+      pauseBtn.setAttribute('aria-pressed',userPaused?'true':'false');
+      pauseBtn.setAttribute('aria-label',userPaused?'Play video':'Pause video');
+    });
+    if(soundBtn) soundBtn.addEventListener('click',function(){
+      soundOn=!soundOn; send(soundOn?'unMute':'mute');
+      soundBtn.classList.toggle('is-on',soundOn);
+      soundBtn.setAttribute('aria-pressed',soundOn?'true':'false');
+      soundBtn.setAttribute('aria-label',soundOn?'Turn off video sound':'Turn on video sound');
+    });
+    if(!reduce&&frame){
+      var ticking=false;
+      function depth(){
+        var r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height||1)));
+        frame.style.setProperty('--vo',(1-p*0.6).toFixed(3));
+        ticking=false;
+      }
+      window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(depth); } },{passive:true});
+      depth();
+    }
   }
-  // Field visit loop: built from the CMS list, hidden when empty
+
+  // Field visits: swipeable strip, gentle auto-advance, pauses on hover, focus or when off screen
   var sec=document.getElementById('fieldLoop'), track=document.getElementById('flTrack');
   if(sec&&track){
+    var prev=document.getElementById('flPrev'), next=document.getElementById('flNext'), bar=document.getElementById('flBar');
     fetch('content/gallery.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
       var items=[];
       ((d&&Array.isArray(d.items))?d.items:[]).forEach(function(a){
         if(!a||a.status==='hidden')return;
         (a.photos||[]).forEach(function(p){
-          if(p&&p.image&&Array.isArray(p.showOn)&&p.showOn.indexOf('home')!==-1){items.push({image:p.image,alt:p.alt||'',caption:p.caption||''});}
+          if(p&&p.image&&Array.isArray(p.showOn)&&p.showOn.indexOf('home')!==-1) items.push({image:p.image,alt:p.alt||''});
         });
       });
       if(!items.length) return;
-      function slide(it,clone){
+      items.forEach(function(it){
         var f=document.createElement('figure'); f.className='fl-item';
-        var im=document.createElement('img'); im.src=it.image; im.loading='lazy'; im.decoding='async';
-        im.alt=clone?'':(it.alt||''); if(clone) im.setAttribute('aria-hidden','true');
-        f.appendChild(im);
-        if(it.caption&&!clone){ var c=document.createElement('figcaption'); c.textContent=it.caption; f.appendChild(c); }
-        return f;
-      }
-      items.forEach(function(it){track.appendChild(slide(it,false));});
-      items.forEach(function(it){track.appendChild(slide(it,true));});
-      track.style.setProperty('--fl-dur',Math.max(24,items.length*7)+'s');
+        var im=document.createElement('img'); im.src=it.image; im.alt=it.alt; im.loading='lazy'; im.decoding='async';
+        f.appendChild(im); track.appendChild(f);
+      });
       sec.hidden=false;
+      function step(){ var first=track.querySelector('.fl-item'); var gap=parseFloat(getComputedStyle(track).columnGap)||20; return first?first.getBoundingClientRect().width+gap:300; }
+      function go(dir){
+        var max=track.scrollWidth-track.clientWidth, x=track.scrollLeft+dir*step();
+        if(x>max-4) x=0; else if(x<0) x=max;
+        track.scrollTo({left:x,behavior:reduce?'auto':'smooth'});
+      }
+      function progress(){ var w=track.scrollWidth; bar.style.width=(w?Math.min(100,(track.scrollLeft+track.clientWidth)/w*100):0)+'%'; }
+      var hold=false,holdT=null,visible=true;
+      function pause(ms){ hold=true; clearTimeout(holdT); holdT=setTimeout(function(){hold=false;},ms); }
+      if(prev) prev.addEventListener('click',function(){ go(-1); pause(9000); });
+      if(next) next.addEventListener('click',function(){ go(1); pause(9000); });
+      track.addEventListener('scroll',progress,{passive:true});
+      track.addEventListener('pointerenter',function(){ hold=true; });
+      track.addEventListener('pointerleave',function(){ hold=false; });
+      track.addEventListener('focusin',function(){ hold=true; });
+      track.addEventListener('focusout',function(){ hold=false; });
+      if('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.3}).observe(sec);
+      if(!reduce) setInterval(function(){ if(!hold&&visible&&!document.hidden) go(1); },5500);
+      progress();
     });
   }
 })();
