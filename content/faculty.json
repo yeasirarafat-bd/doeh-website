@@ -111,17 +111,6 @@
       "research": ""
     },
     {
-      "education": "",
-      "experience": "",
-      "name": "Dr. ABM Rafiqul Islam",
-      "initials": "",
-      "photo": "assets/faculty/photos/rafique-for-buhs-dhaka.webp",
-      "status": "published",
-      "title": "Adjunct Faculty",
-      "overview": "",
-      "research": ""
-    },
-    {
       "education": "<ul><li>Dental studies, University of Dhaka</li><li>Public health coursework including epidemiology, biostatistics, environmental toxicology and environmental risk analysis, BUHS</li><li>Post-graduation training in Periodontology and in Oral and Maxillofacial Surgery, Dhaka Dental College</li><li>Training in GIS, BUHS</li></ul>",
       "experience": "<ul><li>Guest lecturer, BUHS (from July 2025)</li><li>Junior Dental Surgeon (from May 2023)</li></ul>",
       "name": "Dr. Maliha Farzana",
@@ -131,6 +120,12 @@
       "title": "Adjunct Faculty",
       "overview": "Dentist and public health specialist in environmental health and safety, and guest lecturer at BUHS.",
       "research": "<ul><li>Environmental risk and hazard analysis</li><li>Dental public health</li><li>Data analysis with SPSS and GIS training</li></ul>"
+    },
+    {
+      "status": "published",
+      "name": "Dr. ABM Rafiqul Islam",
+      "title": "Adjunct Faculty",
+      "photo": "assets/faculty/photos/rafique-for-buhs-dhaka.webp"
     }
   ]
 }
