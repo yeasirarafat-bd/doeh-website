@@ -283,3 +283,35 @@ document.addEventListener('error', function(e){
     if(first && first.nextElementSibling){ first.insertAdjacentElement('afterend',nav); } else { main.insertBefore(nav,main.firstChild); }
   }
 })();
+
+/* Shared refresh: short menus, page heroes, footer (covers every page) */
+(function(){
+  var M={'about.html':['About',[['Why study at DOEH','#our-strengths-title'],['Our journey','#history'],['Leadership','#leadership']]],
+    'academics.html':['Academics',[['Programmes','#bph-body'],['Faculty','#faculty'],['Academic calendar','#calendar']]]};
+  [].forEach.call(document.querySelectorAll('.nav-item'),function(n){
+    var a=n.querySelector(':scope > a'),d=n.querySelector('.dropdown'),k=a&&a.getAttribute('href'),m=M[k];
+    if(!d||!m)return;
+    d.innerHTML=m[1].map(function(x){return '<a class="nx" href="'+k+x[1]+'">'+x[0]+'</a>';}).join('')+'<a class="nx nx-all" href="'+k+'">Explore '+m[0]+' <span aria-hidden="true">&rarr;</span></a>';
+  });
+  var c=document.createElement('style');c.textContent=[
+  '.dropdown a.nx{display:block;padding:.7rem 1rem;border:0;border-radius:10px;font:500 1rem/1.3 Outfit,sans-serif;color:#1b2a20;white-space:nowrap;letter-spacing:0;text-transform:none}',
+  '.dropdown a.nx:hover,.dropdown a.nx:focus-visible{background:#eaf5ee;color:#0e4526}',
+  '.dropdown a.nx-all{margin-top:.35rem;background:#0e4526;color:#fff;font-weight:600}.dropdown a.nx-all:hover{background:#1e7a3e;color:#fff}',
+  '@media(min-width:1001px){.nav-item .dropdown{min-width:240px;padding:.5rem;border-radius:16px;border:1px solid #e3efe7;box-shadow:0 18px 40px rgba(14,69,38,.14)}}',
+  '.cover{position:relative!important;overflow:hidden;min-height:clamp(420px,33vw,600px)!important;display:flex!important;align-items:center;padding:3.5rem 0!important;background:#0e4526 url(assets/statement-bg.webp) right bottom/cover no-repeat!important}',
+  '.cover::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;opacity:1!important;transform:none!important;background:linear-gradient(90deg,rgba(10,52,29,.97) 0%,rgba(10,52,29,.9) 42%,rgba(10,52,29,0) 68%)!important}',
+  '.cover::after,.cover .ac-cover-bg,.cover .ac-cover-shade{display:none!important}',
+  '.cover .cover-inner{position:relative!important;z-index:2!important;display:block!important;width:100%;max-width:82.5rem!important;margin:0 auto!important;padding:0 2rem!important;text-align:left}',
+  '.cover .cover-text{max-width:36rem!important;margin:0!important;text-align:left}',
+  '.cover h1{color:#fff!important;font:700 clamp(2rem,3.4vw,3.1rem)/1.2 Merriweather,serif!important;text-wrap:balance}.cover h1 em{color:#a8e6c3!important}',
+  '.cover .cover-lead,.cover .cover-eyebrow{color:#e3f3ea!important}',
+  '.cover .ac-chips li{color:#fff!important;background:transparent!important;border:1px solid rgba(255,255,255,.45)!important}',
+  '.cover .cover-media{display:block!important;max-width:36rem;margin:1.5rem 0 0!important}',
+  '.cover .cover-glass{position:static!important;transform:none!important;animation:none!important;display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;align-items:baseline;width:auto!important;max-width:none!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}',
+  '.cover .cover-glass p{margin:0!important;color:#fff!important}.cover .cg-desc,.cover .cg-divider{display:none}.cover .cg-val{font-size:1.5rem!important}',
+  '@media(max-width:900px){.cover{display:block!important;padding:2.5rem 0 0!important;background-size:auto 250px!important}.cover .cover-inner{padding:0 1.25rem 260px!important}.cover::before{background:linear-gradient(180deg,#0e4526 0,#0e4526 62%,rgba(14,69,38,0) 82%)!important}}',
+  'footer.ftr{background:linear-gradient(160deg,#0e4526,#082a17)!important;border-top:0!important;color:#fff!important}',
+  'footer.ftr .ftr-title{color:#fff!important}footer.ftr p,footer.ftr .ftr-copy,footer.ftr .ftr-link,footer.ftr a{color:#d6eadd!important}footer.ftr a:hover{color:#fff!important}',
+  'footer.ftr .ftr-bottom{border-top-color:rgba(255,255,255,.18)!important}footer.ftr .ftr-map{border-color:rgba(255,255,255,.2)!important}'
+  ].join('\n');document.head.appendChild(c);
+})();
