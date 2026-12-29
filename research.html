@@ -553,5 +553,44 @@ main .rs-cite{font-size:17px!important;line-height:1.5!important}
   }).catch(function(){draw();});
 })();
 </script>
+<style>
+main .rs-hero{position:relative;min-height:clamp(360px,38vw,520px);display:flex;align-items:center;text-align:center;padding:3rem 1.25rem!important;background:linear-gradient(rgba(6,30,17,.62),rgba(6,30,17,.72)),url(assets/hero/hero-3.webp) center 60%/cover!important}
+.rs-hero .pg-wrap{margin:0 auto}
+.rs-hero h1{color:#fff!important;font-size:clamp(2.4rem,5vw,3.6rem)!important;margin:0 0 1rem!important}
+.rs-hero p{color:#fff!important;max-width:40rem;margin:0 auto 1.5rem!important;font-size:1.15rem}
+.rx-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.6rem;border-radius:8px;background:#0e4526;color:#fff!important;font:600 1rem Outfit,sans-serif;text-decoration:none;transition:transform .2s}
+.rs-hero .rx-btn{background:#fff;color:#0e4526!important}.rx-btn:hover{transform:translateY(-2px)}
+.rx-intro{text-align:center;padding:4rem 1.25rem;background:#fff}
+.rx-intro small{display:block;font:600 .95rem Outfit,sans-serif;color:#1e7a3e;margin-bottom:1rem}
+.rx-intro p{max-width:40rem;margin:0 auto 2rem;font:400 clamp(1.2rem,1.8vw,1.5rem)/1.7 Merriweather,serif;color:#1b2a20}
+.rx-row{max-width:74rem;margin:0 auto;padding:1rem 1.25rem 3.5rem}
+.rx-row h2{text-align:center;font:700 1.8rem Merriweather,serif;color:#0e4526;margin:0 0 2rem}
+.rx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem}
+.rx-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d7e6dc;border-radius:12px;overflow:hidden;text-decoration:none;color:#1b2a20;text-align:left;padding:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.rx-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(14,69,38,.14)}
+.rx-card:focus-visible,.rx-btn:focus-visible{outline:3px solid #0e4526;outline-offset:3px}
+.rx-card img,.rx-year{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rx-year{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e4526,#1e7a3e);color:#fff;font:700 3rem Merriweather,serif}
+.rx-card b{font:700 1.1rem/1.45 Merriweather,serif;margin:1.1rem 1.2rem .5rem;text-decoration:underline;text-decoration-color:#1D9E75;text-decoration-thickness:2px;text-underline-offset:5px}
+.rx-card span{margin:0 1.2rem 1.2rem;font:400 .95rem Outfit,sans-serif;color:#4b5a51}
+main .sec:not(.rs-hero) .pg-wrap{max-width:74rem;margin-inline:auto;padding-inline:1.25rem;box-sizing:border-box}
+@media(max-width:800px){.rx-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var hero=document.querySelector('.rs-hero');if(!hero)return;
+hero.querySelector('.pg-wrap').insertAdjacentHTML('beforeend','<a class="rx-btn" href="#rsQ">Browse publications</a>');
+var field=[['assets/hero/hero-2.webp','Padma Bridge field visit'],['assets/hero/hero-4.webp','Into My Lungs exhibition, Alliance Fran\u00e7aise de Dhaka'],['assets/gallery/_field-visit-1.webp','Shibchar, Madaripur field visit']];
+hero.insertAdjacentHTML('afterend','<section class="rx-intro"><small>Our mission</small><p>To develop skilled public health professionals capable of effectively and efficiently addressing occupational and environmental health issues at both national and global levels.</p><a class="rx-btn" href="about.html">About the department</a></section><section class="rx-row" id="rxPub" hidden><h2>Selected publications</h2><div class="rx-grid"></div></section><section class="rx-row"><h2>From the field</h2><div class="rx-grid">'+field.map(function(f){return '<a class="rx-card" href="gallery.html"><img src="'+f[0]+'" alt="" loading="lazy"><b>'+f[1]+'</b><span>View the gallery &rarr;</span></a>';}).join('')+'</div></section>');
+fetch('content/research.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+ var L=(d.items||[]).filter(function(x){return x.status==='published'&&x.type==='Publication'&&x.citation;}).sort(function(a,b){return String(b.year).localeCompare(String(a.year));}).slice(0,3);
+ if(!L.length)return;var sec=document.getElementById('rxPub'),g=sec.lastChild;
+ L.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='rx-card';
+  [['div','rx-year',x.year],['b','',x.citation],['span','',x.faculty+' \u2192']].forEach(function(t){var e=document.createElement(t[0]);e.className=t[1];e.textContent=t[2]||'';b.appendChild(e);});
+  b.onclick=function(){var q=document.getElementById('rsQ');q.value=x.citation.trim();q.dispatchEvent(new Event('input',{bubbles:true}));q.scrollIntoView({block:'center'});q.focus({preventScroll:true});};
+  g.appendChild(b);});
+ sec.hidden=false;}).catch(function(){});
+})();
+</script>
 </body>
 </html>
