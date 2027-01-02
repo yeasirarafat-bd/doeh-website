@@ -766,7 +766,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
   <h2 id="join-h" class="hm-h2">Four steps to join DOEH</h2>
   <ol class="hm-steps" aria-label="Four steps to join">
    <span class="hm-rail" aria-hidden="true"></span>
-   <li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H4zM20 5h-6a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h7z"/></svg><b>1</b></span><h3 class="hm-step-t">Choose a program</h3><p class="hm-step-d">Compare length, credits and courses on the Academics page.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><b>2</b></span><h3 class="hm-step-t">Choose an intake</h3><p class="hm-step-d">Spring starts in April. Fall starts in October.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 6l6 6-6 6"/></svg><b>3</b></span><h3 class="hm-step-t">Apply online</h3><p class="hm-step-d">Use the BUHS admission portal. The Apply button in the header opens it.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 19a2 2 0 0 0 4 0"/></svg><b>4</b></span><h3 class="hm-step-t">Follow the notices</h3><p class="hm-step-d">Admission notices appear on News and Events.</p></li>
+   <li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a4 4 0 0 1 4 4v10a3 3 0 0 0-3-3H4zM20 5h-6a4 4 0 0 0-4 4v10a3 3 0 0 1 3-3h7z"/></svg><b>1</b></span><h3 class="hm-step-t">Choose a program</h3><p class="hm-step-d">BPH-OEHS, MPH-OHS or MPH-EHS.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><b>2</b></span><h3 class="hm-step-t">Choose an intake</h3><p class="hm-step-d">Spring starts in April. Fall starts in October.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 6l6 6-6 6"/></svg><b>3</b></span><h3 class="hm-step-t">Apply online</h3><p class="hm-step-d">Use the BUHS admission portal. The Apply button in the header opens it.</p></li><li class="hm-step"><span class="hm-step-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 19a2 2 0 0 0 4 0"/></svg><b>4</b></span><h3 class="hm-step-t">Follow the notices</h3><p class="hm-step-d">Admission notices appear on News and Events.</p></li>
   </ol>
   <a class="hm-steps-more" href="faq.html">Read the common questions</a>
  </div>
@@ -855,7 +855,6 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <section class="hm-sec hm-campussec">
  <div class="hm-in hm-campus">
   <div class="hm-campus-copy">
-   <div class="hm-eye" data-r>Our campus</div>
    <h2 class="hm-h2" data-r style="--d:.08s" aria-label="BUHS permanent campus"><span class="ct-a">BUHS</span><span class="ct-b">permanent</span><span class="ct-c">campus</span></h2>
    <a class="btn btn-ghost" data-r style="--d:.24s" href="about.html#location">Campus and location</a>
   </div>
@@ -1516,7 +1515,7 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
  (steps.closest('section')||steps.parentNode).classList.add('adm-x');
  var items=[].slice.call(steps.querySelectorAll('.hm-step'));items.forEach(function(x,i){x.setAttribute('data-n',i+1);});
  function sync(){var r=steps.getBoundingClientRect(),vh=innerHeight,
-  p=Math.min(1,Math.max(0,(vh*.85-r.top)/(innerWidth>700?vh*.55:r.height)));
+  q=steps.closest('section').getBoundingClientRect(),pin=innerWidth>900&&vh>=600,p=Math.min(1,Math.max(0,pin?(90-q.top)/(q.height-vh+90)*1.15:(vh*.85-r.top)/r.height));
   steps.style.setProperty('--pr',p.toFixed(3));items.forEach(function(x,i){x.classList.toggle('on',p>(i+.15)/items.length);});}
  addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});addEventListener('resize',sync);sync();
 })();
@@ -1546,6 +1545,59 @@ a.hm-logo:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #0e4526;bord
 <script>
 (function(){var s=document.querySelector('.cm-stage');if(!s||!('IntersectionObserver'in window))return;s.classList.add('cm-wait');
 new IntersectionObserver(function(l,o){if(l[0].isIntersecting){s.classList.add('cm-in');s.classList.remove('cm-wait');o.disconnect();}},{threshold:.25}).observe(s);})();
+</script>
+<style>
+[class*="eye"]::before,.mv .mission-label::before{display:none!important}
+/* statement band flows into the mission section */
+.st-wave{position:absolute;left:0;bottom:-1px;width:200%;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 40C240 90 480 0 720 30S1200 90 1440 40V90H0Z'/%3E%3C/svg%3E") repeat-x;background-size:50% 100%;animation:stW 18s linear infinite;pointer-events:none;z-index:1}
+@keyframes stW{to{translate:-50% 0}}
+.hm-statement{overflow:hidden}
+.hm-storysec{background:radial-gradient(rgba(29,158,117,.16) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(180deg,#fff 0,#f1f9f4 55%,#f6faf8 100%)!important}
+.hm-storysec .hm-p{font-size:1.18rem!important;line-height:1.85!important;color:#2c3d33!important}
+.mv{background:linear-gradient(145deg,#0e4526,#1e7a3e 70%,#1D9E75)}
+.mv+.mv{background:linear-gradient(145deg,#fff,#eef8f2)}
+.mv .mission-quote,.mv .vision-text,.mv p:not(.mission-label),.mv blockquote{font-size:1.12rem!important;line-height:1.8!important;text-wrap:pretty}
+@media(min-width:901px){
+ /* campus: map spreads towards the title and sits under a larger building */
+ .hm-campussec .cm-stage{overflow:visible}
+ .cm-stage .cm-map{left:-32%;top:0;height:96%}
+ .cm-stage .hm-campus-fig{width:114%!important;right:-9%!important}
+ .hm-campus-copy{position:relative;z-index:4}
+}
+@media(min-width:901px) and (min-height:600px){
+ /* admissions stay in view while the steps go 1 to 4 */
+ .adm-x{height:260vh;overflow:clip!important;padding-block:0!important}
+ .adm-x>*:not(.hm-pattern){position:sticky;top:90px;padding-block:2.5rem}
+ .hm-steps .hm-step{opacity:.35;transform:translateY(28px) scale(.96)}
+ .hm-steps .hm-step.on{opacity:1;transform:none}
+ .hm-steps .hm-step.now{transform:translateY(-14px) scale(1.04);box-shadow:0 34px 60px rgba(14,69,38,.24)}
+}
+.hm-steps .hm-step.now .hm-step-node{animation:nowP 1.4s ease-in-out infinite}
+@keyframes nowP{50%{box-shadow:0 0 0 14px rgba(29,158,117,.16)}}
+/* IOSH: orbiting safety icons and icon badges */
+.hm-iosh .hm-iosh-seal{position:relative}
+.io-orb{position:absolute;inset:-6px;pointer-events:none;animation:ioS 22s linear infinite}
+.io-orb i{position:absolute;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 10px 22px rgba(14,69,38,.18);display:flex;align-items:center;justify-content:center;animation:ioS 22s linear infinite reverse}
+.io-orb i:nth-child(1){left:calc(50% - 24px);top:-14px}.io-orb i:nth-child(2){right:2%;bottom:12%}.io-orb i:nth-child(3){left:2%;bottom:12%}
+@keyframes ioS{to{rotate:360deg}}
+.io-ic{width:26px;height:26px;fill:none;stroke:#0e4526;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-iosh .hm-iosh-item .hm-tick{display:flex!important;align-items:center;justify-content:center;width:52px!important;height:52px!important;flex:none;border-radius:14px!important}
+.hm-iosh .hm-tick .io-ic{stroke:#fff;stroke-dasharray:100;animation:ioD 3.5s ease-in-out infinite}
+@keyframes ioD{0%{stroke-dashoffset:100}45%,100%{stroke-dashoffset:0}}
+.hm-iosh .hm-iosh-item{transition:transform .35s,box-shadow .35s}.hm-iosh .hm-iosh-item:hover{transform:translateX(10px)}
+body{overflow-x:clip!important;overflow-y:visible!important}
+</style>
+<script>
+(function(){
+ function ic(d){return '<svg class="io-ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="'+d+'"/></svg>';}
+ var hat='M3 17c0-5 3.5-9 9-9s9 4 9 9M2 17h20v3H2zM10 8V5h4v3',cap='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M21 10v5',shield='M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8 12l3 3 5-6',leaf='M5 20C4 10 11 4 20 4c0 9-6 16-15 16zM5 20l9-10';
+ var seal=document.querySelector('.hm-iosh-seal');if(seal)seal.insertAdjacentHTML('beforeend','<div class="io-orb" aria-hidden="true"><i>'+ic(shield)+'</i><i>'+ic(hat)+'</i><i>'+ic(leaf)+'</i></div>');
+ [].forEach.call(document.querySelectorAll('.hm-iosh-item .hm-tick'),function(t,i){t.innerHTML=ic(i?hat:cap);});
+ var st=document.querySelector('.hm-statement');if(st)st.insertAdjacentHTML('beforeend','<div class="st-wave" aria-hidden="true"></div>');
+ var items=[].slice.call(document.querySelectorAll('.hm-steps .hm-step'));
+ function now(){var on=items.filter(function(x){return x.classList.contains('on');});items.forEach(function(x){x.classList.toggle('now',x===on[on.length-1]&&on.length<items.length+1);});}
+ addEventListener('scroll',function(){requestAnimationFrame(function(){requestAnimationFrame(now);});},{passive:true});now();
+})();
 </script>
 </body>
 </html>
